@@ -192,6 +192,7 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
 summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
 .wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+#dbs .tones{grid-template-columns:repeat(auto-fit,minmax(min(230px,46%),1fr));margin-top:8px}
 .foot,.top{margin:0;border:0}.top{padding-bottom:0}
 @media(max-width:480px){.top h1{font-size:40px}}
 </style>
@@ -222,8 +223,10 @@ summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
   <p>We count this way for two reasons. Our ears work in steps like this, so going from 1 to 2 volts sounds like the same size jump as going from 2 to 4. And you can add them up. A preamp at +40 dB into a fader at &#8722;10 dB is +30 dB altogether.</p>
   <div class="hear" id="dbs">
     <p class="lh">Hear it</p>
-    <p>Each button plays a tone, then the same tone turned down by that much.</p>
+    <p>Start with your volume low and press play. The tone keeps going, and each button changes its level straight away. Go back to 0 dB to compare.</p>
+    <button type="button" class="play">Play</button>
     <div class="tones">
+      <button type="button" data-db="0"><strong>0 dB</strong><span>full level</span></button>
       <button type="button" data-db="1"><strong>&#8722;1 dB</strong><span>can you hear it?</span></button>
       <button type="button" data-db="3"><strong>&#8722;3 dB</strong><span>a small step</span></button>
       <button type="button" data-db="6"><strong>&#8722;6 dB</strong><span>half the voltage</span></button>
@@ -303,9 +306,14 @@ document.querySelectorAll('[data-demo]').forEach(function(box){
     set(n,true);var o=lines(c,pre),last=pre;n.forEach(function(f){last.connect(f);last=f;});last.connect(lim).connect(g).connect(c.destination);live=n;btn.textContent='Stop';
     stopNow=function(){live=null;btn.textContent='Play';g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(0,c.currentTime,.03);o.forEach(function(x){x.stop(c.currentTime+.3);});};});
 });
-document.querySelectorAll('#dbs button').forEach(function(b){b.addEventListener('click',function(){halt();var c=get();if(!c)return;var o=c.createOscillator(),g=c.createGain(),t=c.currentTime+.05,v=.16,w=v*Math.pow(10,-b.dataset.db/20);
-  o.frequency.value=440;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.setValueAtTime(v,t+.97);g.gain.linearRampToValueAtTime(w,t+1);g.gain.setValueAtTime(w,t+2);g.gain.linearRampToValueAtTime(0,t+2.05);
-  o.connect(g).connect(c.destination);o.start(t);o.stop(t+2.1);b.classList.add('on');stopNow=function(){try{o.stop();}catch(e){}};o.onended=function(){b.classList.remove('on');};});});
+var DB=document.getElementById('dbs');
+if(DB){var dp=DB.querySelector('.play'),dbt=DB.querySelectorAll('[data-db]'),dg=null,dv=.16,dn=0;
+  var dshow=function(){dbt.forEach(function(b){var on=!!dg&&+b.dataset.db===dn;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});dp.textContent=dg?'Stop':'Play';};
+  var dstart=function(){halt();var c=get();if(!c)return;var o=c.createOscillator(),g=c.createGain();o.frequency.value=440;g.gain.value=0;g.gain.setTargetAtTime(dv*Math.pow(10,-dn/20),c.currentTime,.02);o.connect(g).connect(c.destination);o.start();dg=g;
+    stopNow=function(){dg=null;g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(0,c.currentTime,.02);o.stop(c.currentTime+.2);dshow();};};
+  dp.addEventListener('click',function(){if(dg)halt();else{dn=0;dstart();dshow();}});
+  dbt.forEach(function(b){b.addEventListener('click',function(){dn=+b.dataset.db;if(!dg)dstart();else dg.gain.setTargetAtTime(dv*Math.pow(10,-dn/20),ctx.currentTime,.015);dshow();});});
+  dshow();}
 var S={clean:function(x){return x;},lop:function(x){return x-.35*x*x;},even:function(x){return Math.tanh(2.2*x);},hard:function(x){return Math.max(-1,Math.min(1,4*x));}};
 document.querySelectorAll('#sat button').forEach(function(b){b.addEventListener('click',function(){halt();var c=get();if(!c)return;var fn=S[b.dataset.s],n=2048,m=0,r=0,i,y=[],curveA=new Float32Array(n);
   for(i=0;i<n;i++)y.push(fn(Math.sin(2*Math.PI*i/n)));m=y.reduce(function(a,q){return a+q;},0)/n;r=Math.sqrt(y.reduce(function(a,q){return a+(q-m)*(q-m);},0)/n);
