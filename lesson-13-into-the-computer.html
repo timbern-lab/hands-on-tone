@@ -192,7 +192,11 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
 summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
 .wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
-#dbs .tones{grid-template-columns:repeat(auto-fit,minmax(min(230px,46%),1fr));margin-top:8px}
+.play.alt{background:none;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}.tpw{stroke:var(--deep);stroke-width:2.2;fill:none}.tpb{fill:#E6E1D3;stroke:var(--deep);stroke-width:2.2}.tpl{fill:#CFC8B4;stroke:var(--deep);stroke-width:1.4}.tpt,.tpu{fill:none;stroke:#BDB6A2;stroke-width:9}.tpu{stroke:#E08A4F}.tpa{stroke:var(--deep);stroke-width:5;stroke-linecap:round}#tp-can,.knb{cursor:grab;touch-action:none}.spb{stroke:#D8D1BE;stroke-width:17;fill:none;stroke-linejoin:round}.spc{stroke:var(--deep);stroke-width:3}#split .tpt,#split .tpu{stroke-width:15}#split .tpu{stroke:#F3CDB2}#split .lo{stroke:#C98A00}#split i.lo{background:#C98A00}#sp-flow{pointer-events:none}.tpf{fill:none;stroke-width:4;stroke-dasharray:6 6;animation:tpgo .9s linear infinite}.tpf.hi{stroke:#2FB58A}.tpf.lo{stroke:#E0A02C}.tpf.mi{stroke:#C2557E}@keyframes tpgo{to{stroke-dashoffset:-24}}@media (prefers-reduced-motion:reduce){.tpf{animation:none}}#tpot svg,#split svg{max-width:560px;display:block;margin:0 auto}.tpx text{font:12px "IBM Plex Mono",monospace;fill:#5b524b}.tpx .big{font-size:15px;fill:var(--copper)}.tpk{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.95em}.tpk i{display:inline-block;width:20px;height:4px;margin-right:7px;vertical-align:middle;background:#2FB58A}.tpk i.lo{background:#E0A02C}.tpk i.mi{background:#C2557E}.gst{font:600 14px Poppins,sans-serif;fill:var(--deep)}.gsc{fill:none;stroke:#E2572B;stroke-width:4.5;stroke-linecap:round}.gsm{fill:none;stroke:var(--copper);stroke-width:2}#gst svg{max-width:560px;display:block;margin:0 auto}.gss{min-height:3.2em}.gsl rect{fill:#D8D1BE}#gsv .gsl rect{fill:#54332B}#gsv .gsl .g{fill:#45D08A}#gsv .gsl .a{fill:#FFB62E}#gsv .gsl .r{fill:#FF4A32}.gsl .g{fill:#2FB58A}.gsl .a{fill:#F0A51E}.gsl .r{fill:#D8321C}.pkw{stroke:var(--teal);stroke-width:3;fill:none;stroke-linejoin:round}.pkf{stroke:var(--copper);stroke-width:1.2;stroke-dasharray:2 3;fill:none;opacity:.75}
+.pk-s,.pk-g{fill:var(--water)}.pkk{fill:var(--deep)}.pkp{stroke:var(--mustard);stroke-width:3;stroke-linecap:round}.pkc{fill:var(--paper);stroke:var(--ink);stroke-width:1.7}
+#pick svg .slbl{font-size:9.5px}#pick svg .sname{font-size:12px}
+@media(max-width:600px){#pick svg .slbl,#pick svg .sname{font-size:16px}}
+.fdw{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;margin:10px 0}.fdw svg{width:250px;max-width:100%;flex:none}.fdw>div{flex:1 1 170px}.fdn{font:600 2.3em/1.1 Poppins,sans-serif;color:var(--deep);margin:0}#fd-say{margin:4px 0 16px;min-height:3.2em}.fdt{font:600 14px Poppins,sans-serif;fill:#F6DDD1}.fds{font:11px Poppins,sans-serif;fill:#C9A79A}.fdp{font:14px Poppins,sans-serif;fill:#34150F}#fd{cursor:grab;touch-action:none;outline:none}#fd:focus-visible #fd-cap rect{stroke:#E3AE43;stroke-width:4}#fd-cap{transition:transform .11s cubic-bezier(.3,1.7,.6,1)}#fd-leds rect{fill:#54332B}#fd-leds .g{fill:#45D08A}#fd-leds .a{fill:#FFB62E}@media (prefers-reduced-motion:reduce){#fd-cap{transition:none}}
 .foot,.top{margin:0;border:0}.top{padding-bottom:0}
 @media(max-width:480px){.top h1{font-size:40px}}
 </style>
@@ -245,6 +249,31 @@ summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
     <li><strong>Turn the level down afterwards,</strong> before the converter. Use the meter for this one.</li>
   </ol>
   <p>It depends on where the preamp has its controls. The MP512 and MP599 have an output control after everything else, so you can push hard and still turn it down. The MP573 doesn't have one after its last stage, so its level and its tone go up together. If it's too hot, turn it down with the next box in the chain.</p>
+  <div class="demo" id="gst" data-kind="pre">
+    <p class="lh">Turn it</p>
+    <p>The gain knob makes a small signal big. The fader then sets how much of it you send on, like the output knob on a preamp. Move each one and watch the two meters.</p>
+    <svg viewBox="0 0 420 328" class="plot" role="img" aria-label="A small wave made bigger by the gain knob, then turned down by the fader.">
+      <path d="M112 24H308M112 116H308" stroke="var(--copper)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <g class="tpx"><text x="14" y="16">in</text><text x="210" y="16" text-anchor="middle">the preamp's limit</text><text x="406" y="16" text-anchor="end">out</text></g>
+      <path d="M112 34V136M308 34V136" stroke="#BDB6A2" stroke-width="1.5" stroke-dasharray="2 4"/>
+      <path id="gs-w" class="pkw"/><path id="gs-c" class="gsc"/>
+      <g class="knb" id="gs-gk"><circle cx="112" cy="176" r="38" fill="transparent"/><path transform="rotate(-140 112 176)" d="M112 142v-5" stroke="#5b524b" stroke-width="1.5"/><path transform="rotate(-112 112 176)" d="M112 142v-5" stroke="#5b524b" stroke-width="1.5"/><path transform="rotate(-84 112 176)" d="M112 142v-5" stroke="#5b524b" stroke-width="1.5"/><path transform="rotate(-56 112 176)" d="M112 142v-5" stroke="#5b524b" stroke-width="1.5"/><path transform="rotate(-28 112 176)" d="M112 142v-5" stroke="#5b524b" stroke-width="1.5"/><path transform="rotate(0 112 176)" d="M112 142v-5" stroke="#5b524b" stroke-width="1.5"/><path transform="rotate(28 112 176)" d="M112 142v-5" stroke="#5b524b" stroke-width="1.5"/><path transform="rotate(56 112 176)" d="M112 142v-5" stroke="#5b524b" stroke-width="1.5"/><path transform="rotate(84 112 176)" d="M112 142v-5" stroke="#5b524b" stroke-width="1.5"/><path transform="rotate(112 112 176)" d="M112 142v-5" stroke="#5b524b" stroke-width="1.5"/><path transform="rotate(140 112 176)" d="M112 142v-5" stroke="#5b524b" stroke-width="1.5"/><circle cx="112" cy="176" r="27" fill="var(--deep)"/><path id="gs-gp" d="M112 170V152" stroke="#F6DDD1" stroke-width="4" stroke-linecap="round"/></g><text x="112" y="228" text-anchor="middle" class="gst">Gain</text><g id="gs-ok" class="knb"><rect x="280" y="136" width="56" height="164" fill="transparent"/><path d="M288 288H324" stroke="#5b524b" stroke-width="2"/><path d="M292 274H324" stroke="#5b524b" stroke-width="1.2"/><path d="M292 260H324" stroke="#5b524b" stroke-width="1.2"/><path d="M292 246H324" stroke="#5b524b" stroke-width="1.2"/><path d="M292 232H324" stroke="#5b524b" stroke-width="1.2"/><path d="M288 218H324" stroke="#5b524b" stroke-width="2"/><path d="M292 204H324" stroke="#5b524b" stroke-width="1.2"/><path d="M292 190H324" stroke="#5b524b" stroke-width="1.2"/><path d="M292 176H324" stroke="#5b524b" stroke-width="1.2"/><path d="M292 162H324" stroke="#5b524b" stroke-width="1.2"/><path d="M288 148H324" stroke="#5b524b" stroke-width="2"/><rect x="305" y="142" width="6" height="152" rx="3" fill="var(--deep)"/><g id="gs-op"><rect x="287" y="-13" width="42" height="26" rx="4" fill="var(--deep)" stroke="var(--panel)" stroke-width="1.5"/><path d="M288 0H328" stroke="#F6DDD1" stroke-width="3"/></g></g><text x="308" y="318" text-anchor="middle" class="gst">Fader</text><path class="gsm" d="M210 70V136"/><circle cx="210" cy="70" r="4.5" fill="var(--copper)"/><rect x="195" y="136" width="30" height="164" rx="6" fill="var(--panel)" stroke="var(--deep)" stroke-width="2"/><g id="gs-pre" class="gsl"><rect x="201" y="285" width="18" height="9" rx="2"/><rect x="201" y="272" width="18" height="9" rx="2"/><rect x="201" y="259" width="18" height="9" rx="2"/><rect x="201" y="246" width="18" height="9" rx="2"/><rect x="201" y="233" width="18" height="9" rx="2"/><rect x="201" y="220" width="18" height="9" rx="2"/><rect x="201" y="207" width="18" height="9" rx="2"/><rect x="201" y="194" width="18" height="9" rx="2"/><rect x="201" y="181" width="18" height="9" rx="2"/><rect x="201" y="168" width="18" height="9" rx="2"/><rect x="201" y="155" width="18" height="9" rx="2"/><rect x="201" y="142" width="18" height="9" rx="2"/></g><text x="210" y="318" text-anchor="middle" class="gst">Pre-fader</text><path class="gsm" d="M380 70V136"/><circle cx="380" cy="70" r="4.5" fill="var(--copper)"/><rect x="365" y="136" width="30" height="164" rx="6" fill="var(--panel)" stroke="var(--deep)" stroke-width="2"/><g id="gs-post" class="gsl"><rect x="371" y="285" width="18" height="9" rx="2"/><rect x="371" y="272" width="18" height="9" rx="2"/><rect x="371" y="259" width="18" height="9" rx="2"/><rect x="371" y="246" width="18" height="9" rx="2"/><rect x="371" y="233" width="18" height="9" rx="2"/><rect x="371" y="220" width="18" height="9" rx="2"/><rect x="371" y="207" width="18" height="9" rx="2"/><rect x="371" y="194" width="18" height="9" rx="2"/><rect x="371" y="181" width="18" height="9" rx="2"/><rect x="371" y="168" width="18" height="9" rx="2"/><rect x="371" y="155" width="18" height="9" rx="2"/><rect x="371" y="142" width="18" height="9" rx="2"/></g><text x="380" y="318" text-anchor="middle" class="gst">Post-fader</text>
+    </svg>
+    <p id="gs-say" class="gss" aria-live="polite"></p>
+    <label>Gain <input type="range" id="gs-g" min="0" max="10" step="0.1" value="5"><output></output></label>
+    <label>Fader <input type="range" id="gs-o" min="0" max="10" step="0.1" value="7"><output></output></label>
+    <button type="button" class="play">Play</button>
+  </div>
+  <div class="demo" id="gsv">
+    <p class="lh">The same thing as a channel strip</p>
+    <p>Follow the signal from top to bottom. This one's linked to the one above, so moving either moves both.</p>
+    <div class="fdw"><svg viewBox="0 0 340 514" class="plot" style="width:340px" role="img" aria-label="A channel strip from top to bottom: gain knob, pre-fader meter, fader and post-fader meter, with the wave running down beside it."><rect x="150" y="6" width="180" height="500" rx="12" fill="#34150F"/><path d="M29 92V318M121 92V318" stroke="var(--copper)" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M29 92H200M29 318H208" stroke="#BDB6A2" stroke-width="1.5" stroke-dasharray="2 4"/><g class="tpx"><text x="75" y="16" text-anchor="middle">in</text><text x="75" y="508" text-anchor="middle">out</text><text transform="translate(18 205) rotate(-90)" text-anchor="middle">the preamp's limit</text></g><path id="gv-w" class="pkw"/><path id="gv-c" class="gsc"/><g id="gv-gk" class="knb"><circle cx="240" cy="78" r="46" fill="transparent"/><path transform="rotate(-140 240 78)" d="M240 40v-6" stroke="#C9A79A" stroke-width="1.5"/><path transform="rotate(-112 240 78)" d="M240 40v-6" stroke="#C9A79A" stroke-width="1.5"/><path transform="rotate(-84 240 78)" d="M240 40v-6" stroke="#C9A79A" stroke-width="1.5"/><path transform="rotate(-56 240 78)" d="M240 40v-6" stroke="#C9A79A" stroke-width="1.5"/><path transform="rotate(-28 240 78)" d="M240 40v-6" stroke="#C9A79A" stroke-width="1.5"/><path transform="rotate(0 240 78)" d="M240 40v-6" stroke="#C9A79A" stroke-width="1.5"/><path transform="rotate(28 240 78)" d="M240 40v-6" stroke="#C9A79A" stroke-width="1.5"/><path transform="rotate(56 240 78)" d="M240 40v-6" stroke="#C9A79A" stroke-width="1.5"/><path transform="rotate(84 240 78)" d="M240 40v-6" stroke="#C9A79A" stroke-width="1.5"/><path transform="rotate(112 240 78)" d="M240 40v-6" stroke="#C9A79A" stroke-width="1.5"/><path transform="rotate(140 240 78)" d="M240 40v-6" stroke="#C9A79A" stroke-width="1.5"/><circle cx="240" cy="78" r="31" fill="#F6DDD1" stroke="#120605" stroke-width="2"/><path id="gv-gp" d="M240 70V50" stroke="#A3431F" stroke-width="4.5" stroke-linecap="round"/></g><text x="240" y="132" text-anchor="middle" class="fdt">Gain</text><path class="gsm" style="stroke:#E2572B" d="M75 188H160"/><circle cx="75" cy="188" r="4.5" fill="var(--copper)"/><text x="240" y="171" text-anchor="middle" class="fdt">Pre-fader</text><rect x="160" y="177" width="160" height="22" rx="5" fill="#120605"/><g id="gv-pre" class="gsl"><rect x="165.5" y="182" width="10" height="12" rx="2"/><rect x="178.1" y="182" width="10" height="12" rx="2"/><rect x="190.7" y="182" width="10" height="12" rx="2"/><rect x="203.3" y="182" width="10" height="12" rx="2"/><rect x="215.9" y="182" width="10" height="12" rx="2"/><rect x="228.5" y="182" width="10" height="12" rx="2"/><rect x="241.1" y="182" width="10" height="12" rx="2"/><rect x="253.7" y="182" width="10" height="12" rx="2"/><rect x="266.3" y="182" width="10" height="12" rx="2"/><rect x="278.9" y="182" width="10" height="12" rx="2"/><rect x="291.5" y="182" width="10" height="12" rx="2"/><rect x="304.1" y="182" width="10" height="12" rx="2"/></g><g id="gv-ok" class="knb"><rect x="195" y="230" width="90" height="176" fill="transparent"/><path d="M208 388H272" stroke="#C9A79A" stroke-width="2"/><path d="M214 374H266" stroke="#C9A79A" stroke-width="1.2"/><path d="M214 360H266" stroke="#C9A79A" stroke-width="1.2"/><path d="M214 346H266" stroke="#C9A79A" stroke-width="1.2"/><path d="M214 332H266" stroke="#C9A79A" stroke-width="1.2"/><path d="M208 318H272" stroke="#C9A79A" stroke-width="2"/><path d="M214 304H266" stroke="#C9A79A" stroke-width="1.2"/><path d="M214 290H266" stroke="#C9A79A" stroke-width="1.2"/><path d="M214 276H266" stroke="#C9A79A" stroke-width="1.2"/><path d="M214 262H266" stroke="#C9A79A" stroke-width="1.2"/><path d="M208 248H272" stroke="#C9A79A" stroke-width="2"/><rect x="237" y="242" width="6" height="152" rx="3" fill="#120605"/><g id="gv-op"><rect x="213" y="-16" width="54" height="32" rx="5" fill="#F6DDD1" stroke="#120605" stroke-width="2"/><path d="M214 0H266" stroke="#A3431F" stroke-width="3"/></g></g><text x="300" y="323" text-anchor="middle" class="fdt">Fader</text><path class="gsm" style="stroke:#E2572B" d="M75 444H160"/><circle cx="75" cy="444" r="4.5" fill="var(--copper)"/><text x="240" y="427" text-anchor="middle" class="fdt">Post-fader</text><rect x="160" y="433" width="160" height="22" rx="5" fill="#120605"/><g id="gv-post" class="gsl"><rect x="165.5" y="438" width="10" height="12" rx="2"/><rect x="178.1" y="438" width="10" height="12" rx="2"/><rect x="190.7" y="438" width="10" height="12" rx="2"/><rect x="203.3" y="438" width="10" height="12" rx="2"/><rect x="215.9" y="438" width="10" height="12" rx="2"/><rect x="228.5" y="438" width="10" height="12" rx="2"/><rect x="241.1" y="438" width="10" height="12" rx="2"/><rect x="253.7" y="438" width="10" height="12" rx="2"/><rect x="266.3" y="438" width="10" height="12" rx="2"/><rect x="278.9" y="438" width="10" height="12" rx="2"/><rect x="291.5" y="438" width="10" height="12" rx="2"/><rect x="304.1" y="438" width="10" height="12" rx="2"/></g><rect x="170" y="470" width="140" height="24" rx="2" fill="#F1E9D6"/><text x="240" y="487" text-anchor="middle" class="fdp">guitar</text></svg>
+    <div><p id="gv-say" class="gss"></p>
+    <label>Gain <input type="range" id="gv-g" min="0" max="10" step="0.1" value="5"><output></output></label>
+    <label>Fader <input type="range" id="gv-o" min="0" max="10" step="0.1" value="7"><output></output></label>
+    <button type="button" class="play">Play</button></div></div>
+  </div>
+  <p>A meter before the fader is called <em class="term">pre-fader</em>, and one after it is <em class="term">post-fader</em>. In Logic, the mixer's meters are post-fader unless you change them. So pulling a fader down makes the meter drop, even if the recording itself is too hot.</p>
   <p>Watch both sets of lights. The one on the preamp tells you if the preamp's clipping. The converter's meter tells you about the converter. Either one can clip while the other looks fine.</p>
 </section>
 <section id="done">
@@ -262,7 +291,200 @@ summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
 </main>
 <footer class="foot"><div><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer>
 <script>
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());(function(){
+var AC=window.AudioContext||window.webkitAudioContext,ctx,stopNow;
+function get(){if(!AC)return null;ctx=ctx||new AC();ctx.resume();return ctx;}
+function halt(){if(stopNow){var s=stopNow;stopNow=null;s();}}
+// an open E chord made from six plucked strings (Karplus-Strong)
+function strum(c,secs){var R=c.sampleRate,len=Math.round(R*secs),b=c.createBuffer(1,len,R),out=b.getChannelData(0),top=0,i,S=.12;
+  [82.41,123.47,164.81,207.65,246.94,329.63].forEach(function(f,s){var P=R/f-S,N=Math.floor(P),fr=P-N,y=new Float32Array(len),x=new Float32Array(N),st=Math.round(R*.03*s),g=Math.pow(.001,1/(f*(6.5-s*.5))),lp=0,mean=0,cb=Math.round(N*.18);
+    for(i=0;i<N;i++){lp+=.5*(Math.random()*2-1-lp);x[i]=lp;mean+=lp/N;}
+    for(i=0;i<N;i++)y[i]=x[i]-mean-.8*(x[(i+N-cb)%N]-mean);
+    for(i=N+2;i<len;i++){var a=(1-S)*y[i-N]+S*y[i-N-1],d=(1-S)*y[i-N-1]+S*y[i-N-2];y[i]=g*((1-fr)*a+fr*d);}
+    for(i=0;i+st<len;i++)out[i+st]+=y[i]*Math.min(1,i/60);});
+  for(i=0;i<len;i++)top=Math.max(top,Math.abs(out[i]));for(i=0;i<len;i++)out[i]*=.4/top*Math.min(1,(len-i)/(R*.4));return b;}
+function lines(c,out){ // a held chord with plenty of harmonics
+  return [110,164.8,220,277.2,329.6].map(function(f,i){var o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;o.detune.value=i*3-6;g.gain.value=.2;o.connect(g).connect(out);o.start();return o;});}
+var hz=function(v){return 40*Math.pow(400,v);},fmt=function(f){return f<1000?Math.round(f)+' Hz':(f/1000).toFixed(1)+' kHz';};
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;p.appendChild(e);return e;}
+function grid(svg,h,lo,hi,zero){
+  [[100,'100'],[1000,'1k'],[10000,'10k Hz']].forEach(function(m){var x=40+560*Math.log(m[0]/lo)/Math.log(hi/lo);el('line',{x1:x,x2:x,y1:12,y2:h-26,'class':'pipe hair'},svg);el('text',{x:x,y:h-10,'text-anchor':'middle','class':'slbl'},svg,m[1]);});
+  el('line',{x1:40,x2:600,y1:zero,y2:zero,'class':'pipe hair','stroke-dasharray':'3 4'},svg);el('text',{x:34,y:zero+4,'text-anchor':'end','class':'slbl'},svg,'0 dB');
+  return el('path',{'class':'sigt',d:''},svg);}
+function curve(path,fn,lo,hi,zero,sc,max,min){var d='';for(var i=0;i<=200;i++){var y=zero-fn(lo*Math.pow(hi/lo,i/200),i)*sc;d+=(i?'L':'M')+(40+2.8*i).toFixed(1)+' '+Math.max(min,Math.min(max,y)).toFixed(1);}path.setAttribute('d',d);}
+document.querySelectorAll('[data-demo]').forEach(function(box){
+  var kind=box.dataset.demo,svg=box.querySelector('.plot'),btn=box.querySelector('.play'),zero=kind==='bell'?72:40,path=grid(svg,170,40,16000,zero),live=null;
+  if(!AC||!window.OfflineAudioContext){btn.disabled=true;return;}
+  var off=new OfflineAudioContext(1,1,48000),freqs=new Float32Array(201);for(var i=0;i<=200;i++)freqs[i]=40*Math.pow(400,i/200);
+  function make(c){return kind==='bell'?[c.createBiquadFilter()]:[c.createBiquadFilter(),c.createBiquadFilter()];}
+  function val(p){return +box.querySelector('[data-p="'+p+'"]').value;}
+  function say(p,t){box.querySelector('[data-p="'+p+'"]').nextElementSibling.textContent=t;}
+  function set(n,now){function s(a,v){if(now)a.value=v;else a.setTargetAtTime(v,ctx.currentTime,.02);}
+    if(kind==='bell'){n[0].type='peaking';s(n[0].frequency,hz(val('f')));s(n[0].gain,val('g'));s(n[0].Q,.4*Math.pow(25,val('q')));}
+    else{n[0].type='lowpass';n[1].type='highpass';s(n[0].frequency,val('lp')>=.999?20000:hz(val('lp')));s(n[1].frequency,val('hp')<=.001?10:hz(val('hp')));s(n[0].Q,-3);s(n[1].Q,-3);}}
+  function draw(){var n=make(off);set(n,true);var tot=new Float32Array(201).fill(1);n.forEach(function(f){var m=new Float32Array(201),p=new Float32Array(201);f.getFrequencyResponse(freqs,m,p);for(var i=0;i<201;i++)tot[i]*=m[i];});
+    curve(path,function(f,i){return 20*Math.log10(tot[i]+1e-6);},40,16000,zero,kind==='bell'?3.4:3,144,14);
+    if(kind==='bell'){say('f',fmt(hz(val('f'))));var g=val('g');say('g',(g>0?'+':g<0?'\u2212':'')+Math.abs(g)+' dB');say('q',val('q')>.6?'narrow':val('q')<.25?'wide':'medium');}
+    else{say('lp',val('lp')>=.999?'off':fmt(hz(val('lp'))));say('hp',val('hp')<=.001?'off':fmt(hz(val('hp'))));}
+    if(live)set(live);}
+  box.querySelectorAll('input').forEach(function(x){x.addEventListener('input',draw);});draw();
+  btn.addEventListener('click',function(){if(live){halt();return;}halt();var c=get(),g=c.createGain(),n=make(c),pre=c.createGain(),lim=c.createDynamicsCompressor();g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.16,c.currentTime+.1);
+    set(n,true);var o=lines(c,pre),last=pre;n.forEach(function(f){last.connect(f);last=f;});last.connect(lim).connect(g).connect(c.destination);live=n;btn.textContent='Stop';
+    stopNow=function(){live=null;btn.textContent='Play';g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(0,c.currentTime,.03);o.forEach(function(x){x.stop(c.currentTime+.3);});};});
+});
+var DB=document.getElementById('dbs');
+if(DB){var dp=DB.querySelector('.play'),did=function(i){return document.getElementById('fd'+i);},dfd=did(''),dled=DB.querySelectorAll('#fd-leds rect'),dst=[[0,'full level'],[1,'can you hear it?'],[3,'a small step'],[6,'half the voltage'],[10,'about half as loud to most people'],[20,'a tenth of the voltage']],
+    dg=null,dv=.16,di=0,dlev=-60,draf=0,dlast=0,don=false,dstill=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // the lights follow the level, with a little fall time like a real meter
+  var dlit=function(n){draf=0;var to=dg?-dst[di][0]:-60,dt=Math.min(.05,(n-dlast)/1000);dlast=n;dlev=dstill||Math.abs(to-dlev)<.05?to:dlev+(to-dlev)*(1-Math.exp(-dt/.07));
+    dled.forEach(function(r){var l=+r.dataset.l;r.setAttribute('class',dlev>=-l-.06?(l<3?'a':'g'):'');});if(dlev!==to)draf=requestAnimationFrame(dlit);};
+  var dshow=function(){var d=dst[di],t=(d[0]?'\u2212':'')+d[0]+' dB';did('-cap').style.transform='translateY('+(52+46*di)+'px)';did('-n').textContent=t;did('-say').textContent=d[1];dfd.setAttribute('aria-valuenow',-d[0]);dfd.setAttribute('aria-valuetext',t+', '+d[1]);dp.textContent=dg?'Stop':'Play';if(!draf){dlast=performance.now();draf=requestAnimationFrame(dlit);}};
+  var damp=function(){return dv*Math.pow(10,-dst[di][0]/20);};
+  var dstart=function(){halt();var c=get();if(!c)return;var o=c.createOscillator(),g=c.createGain();o.frequency.value=440;g.gain.value=0;g.gain.setTargetAtTime(damp(),c.currentTime,.02);o.connect(g).connect(c.destination);o.start();dg=g;
+    stopNow=function(){dg=null;g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(0,c.currentTime,.02);o.stop(c.currentTime+.2);dshow();};};
+  var dto=function(i){i=Math.max(0,Math.min(5,i));if(i===di)return;di=i;if(dg)dg.gain.setTargetAtTime(damp(),ctx.currentTime,.015);dshow();};
+  var dmv=function(e){var p=did('-svg'),q=p.createSVGPoint();q.x=e.clientX;q.y=e.clientY;dto(Math.round((q.matrixTransform(p.getScreenCTM().inverse()).y-52)/46));};
+  dp.addEventListener('click',function(){if(dg)halt();else{dstart();dshow();}});
+  dfd.addEventListener('pointerdown',function(e){don=true;dfd.setPointerCapture(e.pointerId);dmv(e);});dfd.addEventListener('pointermove',function(e){if(don)dmv(e);});
+  ['pointerup','pointercancel'].forEach(function(n){dfd.addEventListener(n,function(){don=false;});});
+  dfd.addEventListener('keydown',function(e){var k={ArrowDown:1,ArrowLeft:1,ArrowUp:-1,ArrowRight:-1,Home:-9,End:9}[e.key];if(k){dto(di+k);e.preventDefault();}});
+  dshow();}
+var S={clean:function(x){return x;},lop:function(x){return x-.35*x*x;},even:function(x){return Math.tanh(2.2*x);},hard:function(x){return Math.max(-1,Math.min(1,4*x));}};
+document.querySelectorAll('#sat button').forEach(function(b){b.addEventListener('click',function(){halt();var c=get();if(!c)return;var fn=S[b.dataset.s],n=2048,m=0,r=0,i,y=[],curveA=new Float32Array(n);
+  for(i=0;i<n;i++)y.push(fn(Math.sin(2*Math.PI*i/n)));m=y.reduce(function(a,q){return a+q;},0)/n;r=Math.sqrt(y.reduce(function(a,q){return a+(q-m)*(q-m);},0)/n);
+  for(i=0;i<n;i++)curveA[i]=(fn(i/(n-1)*2-1)-m)*.7071/r;
+  var o=c.createOscillator(),w=c.createWaveShaper(),g=c.createGain(),t=c.currentTime;w.curve=curveA;w.oversample='4x';o.frequency.value=220;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.04);g.gain.setValueAtTime(.16,t+1.9);g.gain.linearRampToValueAtTime(0,t+2);
+  o.connect(w).connect(g).connect(c.destination);o.start(t);o.stop(t+2.05);b.classList.add('on');stopNow=function(){try{o.stop();}catch(e){}};o.onended=function(){b.classList.remove('on');};});});
+var pr=document.getElementById('potr');
+if(pr){var up=function(){var k=pr.value/10,y=170-130*k,d='';document.getElementById('poto').textContent=(+pr.value).toFixed(1).replace('.0','');document.getElementById('potfill').setAttribute('y',y);document.getElementById('potfill').setAttribute('height',130*k);document.getElementById('potarm').setAttribute('transform','translate(0,'+y+')');document.getElementById('potout').textContent=k.toFixed(2).replace(/0$/,'')+' volts out';
+  for(var i=0;i<=120;i++)d+=(i?'L':'M')+(424+i*1.3).toFixed(1)+' '+(106-50*k*Math.sin(i/120*6*Math.PI)).toFixed(1);document.getElementById('potwave').setAttribute('d',d);};pr.addEventListener('input',up);up();}
+// drag a drawn knob: 0 is at the lower left, 10 at the lower right
+function knob(can,mid,val,set){var on=false,go=function(e){var p=can.ownerSVGElement,q=p.createSVGPoint(),m=mid();q.x=e.clientX;q.y=e.clientY;q=q.matrixTransform(p.getScreenCTM().inverse());var x=q.x-m[0],y=q.y-m[1];if(Math.hypot(x,y)<8)return;
+    var v=Math.max(0,Math.min(10,(Math.atan2(x,-y)*180/Math.PI+140)/28));if(on&&Math.abs(v-val())>6)return;set(v);};
+  can.addEventListener('pointerdown',function(e){on=false;go(e);on=true;can.setPointerCapture(e.pointerId);e.preventDefault();});
+  can.addEventListener('pointermove',function(e){if(on)go(e);});['pointerup','pointercancel'].forEach(function(n){can.addEventListener(n,function(){on=false;});});}
+var GS=document.getElementById('gst');
+if(GS){var nid=function(i){return document.getElementById('gs-'+i);},ng=nid('g'),no=nid('o'),nbt=GS.querySelector('.play'),nmt=nid('pre'),GV=document.getElementById('gsv'),vid=function(i){return document.getElementById('gv-'+i);},nsat=GS.dataset.kind==='sat',nph=0,nlast=0,nraf=0,nseen=true,nlive=null,nbuf,
+    nstill=matchMedia('(prefers-reduced-motion: reduce)').matches,nE=nsat?2.5:7,nled=[-30,-25,-20,-16,-13,-10,-8,-6,-4,-2,-1,0];
+  // gain 0 to 10 is 20 dB under the limit to 10 dB over it. The curve flattens as it nears the limit
+  var ndb=function(){return -20+3*ng.value;},nx=function(){return Math.pow(10,ndb()/20);},nk=function(){return no.value/10;},nf=function(x){return x/Math.pow(1+Math.pow(Math.abs(x),nE),1/nE);};
+  var nwave=function(){var d='',c='',on=false,g=nx(),k=nk(),i;for(i=0;i<=392;i+=2){var x=14+i,s=Math.sin(i/15-nph),v=x<112?.075*s:nf(g*s)*(x>308?k:1),hot=x>=112&&Math.abs(g*s)>1,y=(70-46*v).toFixed(1);d+=(i?'L':'M')+x+' '+y;if(hot){c+=(on?'L':'M')+x+' '+y;}on=hot;}
+    nid('w').setAttribute('d',d);nid('c').setAttribute('d',c);
+    if(GV){d=c='';on=false;for(i=0;i<=468;i+=2){var yy=24+i,z=Math.sin(i/15-nph),u=yy<92?.075*z:nf(g*z)*(yy>318?k:1),h2=yy>=92&&Math.abs(g*z)>1,xx=(75+46*u).toFixed(1);d+=(i?'L':'M')+xx+' '+yy;if(h2)c+=(on?'L':'M')+xx+' '+yy;on=h2;}vid('w').setAttribute('d',d);vid('c').setAttribute('d',c);}};
+  var nset=function(){var L=ndb(),clip=L>0,k=nk(),fmt1=function(v){return (+v).toFixed(1).replace('.0','');};[[ng,'gp',112],[no,'op',308]].forEach(function(p){p[0].nextElementSibling.textContent=fmt1(p[0].value);nid(p[1]).setAttribute('transform',nmt&&p[1]==='op'?'translate(0,'+(288-14*p[0].value)+')':'rotate('+(-140+28*p[0].value)+' '+p[2]+' 176)');});
+    var say;if(nmt){[['pre',Math.min(L,0),clip],['post',k?20*Math.log10(nf(nx())*k):-99,false]].forEach(function(p){[nid(p[0]),vid(p[0])].forEach(function(m){if(m)m.querySelectorAll('rect').forEach(function(r,i){r.setAttribute('class',i===11?(p[2]?'r':''):p[1]>=nled[i]?(i>8?'a':'g'):'');});});});
+        say=!clip?'Pre-fader shows how hard the preamp is working. Post-fader shows what you\'re sending on. Pull the fader down and only the post-fader meter drops.':k<.9?'The preamp is clipping. The pre-fader meter shows red, but the post-fader one looks fine, because it only sees what\'s left after the fader.':'The preamp is clipping, and the pre-fader meter shows red. Try pulling the fader down. It gets quieter, but the tops stay flat.';}
+    else if(nsat)say=clip?'Now you\'re pushing it. The tops of the wave get squashed, and that\'s the extra sound. Output only sets how loud it is.':'Not much drive, so it stays close to what went in. Output sets how loud it is.';
+    else say=clip?'The gain has gone past the limit, so the tops get cut off. Turning the output down makes it quieter, but the tops stay flat.':'Gain makes the signal bigger. Output sets how much of it you send on.';
+    if(nid('say').textContent!==say)nid('say').textContent=say;
+    if(GV){vid('say').textContent=say;[['g',ng],['o',no]].forEach(function(p){var x=vid(p[0]);x.value=p[1].value;x.nextElementSibling.textContent=fmt1(p[1].value);});vid('gp').setAttribute('transform','rotate('+(-140+28*ng.value)+' 240 78)');vid('op').setAttribute('transform','translate(0,'+(388-14*no.value)+')');}nwave();
+    if(nlive){var t=ctx.currentTime;nlive.a.gain.setTargetAtTime(nx()/1.6,t,.02);nlive.b.gain.setTargetAtTime(.3*k,t,.02);}};
+  var ntick=function(n){nraf=0;if(!nseen)return;nph+=Math.min(.05,(n-nlast)/1000)*3;nlast=n;nwave();nraf=requestAnimationFrame(ntick);},ngo=function(){if(!nstill&&nseen&&!nraf){nlast=performance.now();nraf=requestAnimationFrame(ntick);}};
+  [ng,no].forEach(function(x){x.addEventListener('input',nset);});[['gk',ng,112]].concat(nmt?[]:[['ok',no,308]]).forEach(function(p){knob(nid(p[0]),function(){return [p[2],176];},function(){return +p[1].value;},function(v){p[1].value=v;nset();});});
+  // drag a drawn fader: 14 units a step, with 0 at y=base
+  var nfad=function(el,base){var on=false,go=function(e){var p=el.ownerSVGElement,q=p.createSVGPoint();q.x=e.clientX;q.y=e.clientY;no.value=Math.max(0,Math.min(10,(base-q.matrixTransform(p.getScreenCTM().inverse()).y)/14));nset();};
+    el.addEventListener('pointerdown',function(e){on=true;el.setPointerCapture(e.pointerId);go(e);e.preventDefault();});el.addEventListener('pointermove',function(e){if(on)go(e);});['pointerup','pointercancel'].forEach(function(n){el.addEventListener(n,function(){on=false;});});};
+  if(nmt)nfad(nid('ok'),288);
+  var vbt=GV&&GV.querySelector('.play'),nlab=function(t){nbt.textContent=t;if(vbt)vbt.textContent=t;};
+  if(GV){nfad(vid('ok'),388);knob(vid('gk'),function(){return [240,78];},function(){return +ng.value;},function(v){ng.value=v;nset();});
+    [['g',ng],['o',no]].forEach(function(p){vid(p[0]).addEventListener('input',function(){p[1].value=this.value;nset();});});vbt.addEventListener('click',function(){nbt.click();});}
+  // strum peaks at .4 and the curve covers 4 times the limit, so the first gain is level / .4 / 4
+  nbt.addEventListener('click',function(){if(nlive){halt();return;}halt();var c=get();if(!c)return;nbuf=nbuf||strum(c,3);var o=c.createBufferSource(),a=c.createGain(),w=c.createWaveShaper(),b=c.createGain(),z=c.createGain(),cv=new Float32Array(4097),i;for(i=0;i<4097;i++)cv[i]=nf((i/2048-1)*4);w.curve=cv;w.oversample='4x';
+    a.gain.value=nx()/1.6;b.gain.value=.3*nk();o.buffer=nbuf;o.loop=true;o.connect(a).connect(w).connect(b).connect(z).connect(c.destination);o.start();nlive={a:a,b:b};nlab('Stop');
+    stopNow=function(){nlive=null;nlab('Play');z.gain.setTargetAtTime(0,c.currentTime,.02);o.stop(c.currentTime+.2);};});
+  if(window.IntersectionObserver){var nvis={},nio=new IntersectionObserver(function(e){e.forEach(function(x){nvis[x.target.id]=x.isIntersecting;});nseen=!!(nvis.gst||nvis.gsv);ngo();});nio.observe(GS);if(GV)nio.observe(GV);}nset();ngo();}
+var SP=document.getElementById('split');
+if(SP){var sid=function(i){return document.getElementById('sp-'+i);},sin=SP.querySelector('input'),sbt=SP.querySelector('.play'),shp=false,ssrc=null,sout,scur,sbuf,swait=0,
+    SF=[['lo',100,5],['mi',1000,0],['hi',6000,-5]],spt=function(k,r){var a=(-140+28*k)*Math.PI/180;return [r*Math.sin(a),-r*Math.cos(a)];};
+  var smid=function(){return shp?[265,140]:[120,70];},sR=function(){return 500*Math.pow(400,sin.value/10);},sT=function(){return sR()*10e-9;};
+  var sdraw=function(){var k=+sin.value,m=smid(),R=sR(),fc=1/(2*Math.PI*sT()),f1=function(n){return n.toFixed(1);},big=28*k>180?1:0,
+      arc=function(k,r){var a=spt(0,r),b=spt(k,r);return 'M'+f1(a[0])+' '+f1(a[1])+'A'+r+' '+r+' 0 '+(28*k>180?1:0)+' 1 '+f1(b[0])+' '+f1(b[1]);},h='',t='';
+    sin.nextElementSibling.textContent=k.toFixed(1).replace('.0','');sid('can').setAttribute('transform','translate('+m[0]+','+m[1]+')');
+    sid('track').setAttribute('d',arc(10,36));sid('used').setAttribute('d',k?arc(k,36):'');var e=spt(k,42);sid('arm').setAttribute('d','M0 0L'+f1(e[0])+' '+f1(e[1]));
+    var gr=function(x,y){return '<path class="spc" d="M'+(x-15)+' '+y+'h30M'+(x-9)+' '+(y+6)+'h18M'+(x-4)+' '+(y+12)+'h8"/>';},tx=function(x,y,s,a,c){return '<text x="'+x+'" y="'+y+'"'+(a?' text-anchor="'+a+'"':'')+(c?' class="big"':'')+'>'+s+'</text>';},
+      rs=(R<1000?Math.round(R)+' ':(R<1e4?(R/1000).toFixed(1):Math.round(R/1000))+' k')+'\u03a9',fs=fc<1000?Math.round(fc)+' Hz':(fc/1000).toFixed(fc<1e4?1:0)+' kHz';
+    sid('pic').innerHTML=shp?'<path class="spb" d="M14 44H84M96 44H392M170 44V226H240V208M265 208V238"/><path class="spc" d="M84 26V62M96 26V62"/><path d="M392 32l16 12-16 12z" fill="#D8D1BE"/>'+gr(265,239)
+      :'<path class="spb" d="M14 170H95V138M120 138V170H392M250 170V204M250 214V236"/><path class="spc" d="M232 204H268M232 214H268"/><path d="M392 158l16 12-16 12z" fill="#D8D1BE"/>'+gr(250,237);
+    sid('txt').innerHTML=shp?tx(14,24,'in')+tx(406,24,'out','end')+tx(90,82,'capacitor','middle')+tx(327,116,'resistance')+tx(327,134,rs,0,1)+tx(327,160,'cutoff')+tx(327,178,fs,0,1)+tx(290,250,'ground')
+      :tx(14,152,'in')+tx(406,152,'out','end')+tx(276,214,'capacitor')+tx(276,250,'ground')+tx(200,50,'resistance')+tx(200,68,rs,0,1)+tx(310,50,'cutoff')+tx(310,68,fs,0,1);
+    SF.forEach(function(F){var r=F[1]/fc,o=F[2],g=(shp?r:1)/Math.sqrt(1+r*r),p=function(d,a){if(a>=.04)h+='<path class="tpf '+F[0]+'" style="stroke-width:'+(1+3*a).toFixed(2)+';opacity:'+Math.min(1,.35+a).toFixed(2)+'" d="'+d+'"/>';};
+      var a=spt(0,36+o),b=spt(k,36+o),A=function(q){return f1(m[0]+q[0])+' '+f1(m[1]+q[1]);};
+      // high-pass: top is what gets across with the knob right up, and the knob drains the difference
+      if(shp){var x=F[1]*2*Math.PI*2e5*10e-9,top=x/Math.sqrt(1+x*x);p('M14 '+(44-o)+'H82',1);p('M98 '+(44-o)+'H'+(170+o),top);p('M'+(170+o)+' '+(44-o)+'H390',g);
+        p('M'+(170+o)+' '+(44-o)+'V'+(226-o)+'H'+(240-o)+'V186L'+A(a)+(k?'A'+(36+o)+' '+(36+o)+' 0 '+big+' 1 '+A(b):'')+'L265 140L'+(265+o)+' 154V236',top-g);}
+      else{
+        p('M14 '+(170-o)+'H'+(95-o)+'V116L'+A(a)+(k?'A'+(36+o)+' '+(36+o)+' 0 '+big+' 1 '+A(b):'')+'L120 70L'+(120+o)+' 84V'+(170-o)+'H'+(250+o),1);
+        p('M'+(250+o)+' '+(170-o)+'H390',g);p('M'+(250+o)+' '+(170-o)+'V202M'+(250+o)+' 216V236',1-g);}});
+    sid('flow').innerHTML=h;
+    var say=shp?'High-pass. The capacitor makes it hard for the bass to get across, so the bass is the first to drain away through the knob to ground. Turn the knob down and the mids go too, then the treble.':'Low-pass. The treble gets through the capacitor to ground. The bass can\'t, so it carries on. Turn the knob up and more of the mids and treble drain away.';if(sid('say').textContent!==say)sid('say').textContent=say;};
+  // one resistor and one capacitor, as a digital filter
+  var smake=function(c){var q=2*c.sampleRate*sT(),d=1+q;return c.createIIRFilter(shp?[q/d,-q/d]:[1/d,1/d],[1,(1-q)/d]);};SP.smake=smake;
+  var sset=function(){swait=0;if(!ssrc)return;var c=ctx,t=c.currentTime,f=smake(c),v=c.createGain(),old=scur,o=ssrc;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(1,t+.04);o.connect(f);f.connect(v).connect(sout);scur={f:f,v:v};
+    if(old){old.v.gain.cancelScheduledValues(t);old.v.gain.setValueAtTime(old.v.gain.value,t);old.v.gain.linearRampToValueAtTime(0,t+.04);setTimeout(function(){try{o.disconnect(old.f);}catch(e){}old.v.disconnect();},120);}};
+  var sup=function(){sdraw();if(ssrc&&!swait)swait=setTimeout(sset,50);};
+  sbt.addEventListener('click',function(){if(ssrc){halt();return;}halt();var c=get();if(!c)return;sbuf=sbuf||strum(c,3);var o=c.createBufferSource(),g=sout=c.createGain();g.gain.value=.9;g.connect(c.destination);o.buffer=sbuf;o.loop=true;ssrc=o;scur=null;sset();o.start();sbt.textContent='Stop';
+    stopNow=function(){ssrc=null;sbt.textContent='Play';g.gain.setTargetAtTime(0,c.currentTime,.02);o.stop(c.currentTime+.2);};});
+  sid('swap').addEventListener('click',function(){shp=!shp;sup();});sin.addEventListener('input',sup);knob(sid('can'),smid,function(){return +sin.value;},function(v){sin.value=v;sup();});sdraw();}
+var PK=document.getElementById('pick');
+if(PK){var pid=function(i){return document.getElementById('pk-'+i);},pin=PK.querySelector('input'),pbt=pid('pause'),pst=pid('strum'),penv=0,pbuf,pvol,psrc,ps=PK.querySelectorAll('.pk-s'),pg=PK.querySelectorAll('.pk-g'),
+  pt=.18,plast=0,prun=!matchMedia('(prefers-reduced-motion: reduce)').matches,pseen=true,praf=0,PW=2*Math.PI*.55;
+  var pdraw=function(){var k=pin.value/10,E=.68+.45*penv,y=62-12*E*Math.sin(PW*pt),d='',i,x;
+    pid('string').setAttribute('d','M8 62 Q68 '+(2*y-62).toFixed(1)+' 128 62');
+    pid('field').setAttribute('d',[-15,-5,5,15].map(function(o){return 'M'+(68+o*.6)+' 84 Q'+(68+o*1.5)+' '+((84+y)/2).toFixed(1)+' '+(68+o)+' '+(y+3).toFixed(1);}).join(''));
+    // pickup voltage follows how fast the string moves, so it peaks as the string passes the middle
+    for(i=0;i<=120;i++){x=138+i*2;d+=(i?'L':'M')+x+' '+(62-24*E*(1+(k-1)*Math.max(0,Math.min(1,(x-182)/20)))*Math.cos(PW*pt-(x-138)/17)).toFixed(1);}
+    pid('wave').setAttribute('d',d);
+    var m=7.5*k*E*Math.sin(PW*pt);ps.forEach(function(c){c.setAttribute('transform','translate('+m.toFixed(2)+',0)');});pg.forEach(function(c){c.setAttribute('transform','translate('+(-m).toFixed(2)+',0)');});
+    pid('cone').setAttribute('r',(14+5*k*E*Math.cos(PW*pt-240/17)).toFixed(2));
+    pid('ptr').setAttribute('transform','rotate('+(-140+280*k)+' 192 128)');
+    PK.querySelector('output').textContent=(+pin.value).toFixed(1).replace('.0','');};
+  var ptick=function(n){praf=0;if(!prun||!pseen)return;var dt=Math.min(.05,(n-plast)/1000);pt+=dt;penv*=Math.exp(-dt/1.3);plast=n;pdraw();praf=requestAnimationFrame(ptick);};
+  var pgo=function(){pbt.textContent=prun?'Pause':'Play';if(prun&&pseen&&!praf){plast=performance.now();praf=requestAnimationFrame(ptick);}};
+  pbt.addEventListener('click',function(){prun=!prun;pgo();});pin.addEventListener('input',function(){if(pvol)pvol.gain.setTargetAtTime(pin.value/10,ctx.currentTime,.015);pdraw();});
+  pst.addEventListener('click',function(){halt();var c=get();if(!c)return;pbuf=pbuf||strum(c,4.5);if(!pvol){pvol=c.createGain();pvol.gain.value=pin.value/10;var tone=c.createBiquadFilter();tone.type='lowpass';tone.frequency.value=4200;pvol.connect(tone).connect(c.destination);}
+    var o=c.createBufferSource(),g=c.createGain();o.buffer=pbuf;o.connect(g).connect(pvol);o.start();
+    stopNow=function(){g.gain.setTargetAtTime(0,c.currentTime,.012);try{o.stop(c.currentTime+.1);}catch(e){}};
+    penv=1;if(!prun&&!matchMedia('(prefers-reduced-motion: reduce)').matches){prun=true;}pgo();pdraw();});
+  if(window.IntersectionObserver)new IntersectionObserver(function(e){pseen=e[e.length-1].isIntersecting;pgo();}).observe(PK);
+  pdraw();pgo();}
+var G=document.getElementById('gtr');
+if(G){var gs=G.querySelector('.plot'),gp=grid(gs,210,50,16000,110);
+  var gq=function(p){return +G.querySelector('[data-p="'+p+'"]').value;};
+  var gd=function(){var L=gq('L'),t=gq('t'),m=gq('c'),Rt=5e5*Math.pow(t/10,2.5),C=(m*100+120)*1e-12,Ct=22e-9,Rs=8000,Gp=1/5e5+1/1e6;
+    G.querySelector('[data-p="t"]').nextElementSibling.textContent=t.toFixed(1).replace('.0','');G.querySelector('[data-p="c"]').nextElementSibling.textContent=m+' m';
+    curve(gp,function(f){var w=2*Math.PI*f,xc=1/(w*Ct),q=Rt*Rt+xc*xc,yr=Gp+Rt/q,yi=w*C+xc/q,re=1+Rs*yr-w*L*yi,im=Rs*yi+w*L*yr;return 20*Math.log10((1+Rs*Gp)/Math.sqrt(re*re+im*im));},50,16000,110,5,184,14);};
+  var gbt=G.querySelector('.play'),gsrc=null,gout,gcur,gbuf,gwait=0;
+  // the same circuit as the graph, turned into a digital filter
+  var gmake=function(c){var L=gq('L'),t=gq('t'),m=gq('c'),Rt=Math.max(200,5e5*Math.pow(t/10,2.5)),C=(m*100+120)*1e-12,Ct=22e-9,Rs=8000,Gp=1/5e5+1/1e6,T=Ct*Rt,K=2*c.sampleRate,q=1+Rs*Gp,
+      p1=Rs*C+L*Gp,p2=L*C,n=[q,q*T,0,0],d=[q,p1+T*q+Rs*Ct,p2+T*p1+L*Ct,T*p2],
+      Z=[[1,3,3,1],[1,1,-1,-1],[1,-1,-1,1],[1,-3,3,-1]],z=function(a){return [0,1,2,3].map(function(i){return a.reduce(function(h,v,k){return h+v*Math.pow(K,k)*Z[k][i];},0);});};
+    var N=z(n),D=z(d);return c.createIIRFilter(N.map(function(v){return v/D[0];}),D.map(function(v){return v/D[0];}));};
+  var TP=document.getElementById('tpot'),tin=TP.querySelector('input'),tbt=TP.querySelector('.play'),tcan=document.getElementById('tp-can'),gtone=G.querySelector('[data-p="t"]');
+  var glab=function(x){gbt.textContent=x;tbt.textContent=x;};
+  // the drawn knob: treble share is worked out at 3 kHz, compared with the tone on 10
+  var tdraw=function(){var t=gq('t'),L=gq('L'),C=(gq('c')*100+120)*1e-12,w=2*Math.PI*3000,xc=1/(w*22e-9),id=function(i){return document.getElementById('tp-'+i);},
+      lev=function(t){var R=5e5*Math.pow(t/10,2.5),q=R*R+xc*xc,yr=3e-6+R/q,yi=w*C+xc/q;return 1/Math.hypot(1+8000*yr-w*L*yi,8000*yi+w*L*yr);},
+      s=t===10?1:Math.min(1,lev(t)/lev(10)),at=function(t,r){var a=(-140+28*t)*Math.PI/180;return (215+r*Math.sin(a)).toFixed(1)+' '+(140-r*Math.cos(a)).toFixed(1);},
+      arc=function(t){return 'M'+at(0,36)+'A36 36 0 '+(28*t>180?1:0)+' 1 '+at(t,36);},R=5e5*Math.pow(t/10,2.5);
+    tin.value=t;tin.nextElementSibling.textContent=t.toFixed(1).replace('.0','');
+    id('track').setAttribute('d',arc(10));id('used').setAttribute('d',t?arc(t):'');id('arm').setAttribute('d','M215 140L'+at(t,36));
+    id('gnd').setAttribute('d','M120 53V226H192V186L'+at(0,36)+(t?arc(t).replace(/^M[^A]*/,''):'')+'L215 140V240M215 249V266');
+    [['amp',s],['gnd',1-s]].forEach(function(p){id(p[0]).style.strokeWidth=(1.5+3.5*p[1]).toFixed(2);id(p[0]).style.opacity=p[1]<.03?0:Math.min(1,.35+p[1]);});
+    id('r').textContent=R<1?'none':R<1000?Math.round(R)+' \u03a9':(R<1e4?(R/1000).toFixed(1):Math.round(R/1000))+' k\u03a9';
+    var say=s>.85?'The treble goes to the amp.':s>.25?'Some treble goes to the amp, some to ground.':'Most of the treble goes to ground.';if(id('say').textContent!==say)id('say').textContent=say;};
+  var tset=function(v){gtone.value=v;gtone.dispatchEvent(new Event('input'));};
+  tin.addEventListener('input',function(){tset(tin.value);});tbt.addEventListener('click',function(){gbt.click();});
+  knob(tcan,function(){return [215,140];},function(){return +gtone.value;},tset);
+  var gset=function(){gwait=0;if(!gsrc)return;var c=ctx,t=c.currentTime,f=gmake(c),v=c.createGain(),old=gcur;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(1,t+.04);gsrc.connect(f);f.connect(v).connect(gout);gcur={f:f,v:v};
+    if(old){old.v.gain.cancelScheduledValues(t);old.v.gain.setValueAtTime(old.v.gain.value,t);old.v.gain.linearRampToValueAtTime(0,t+.04);var o=gsrc;setTimeout(function(){try{o.disconnect(old.f);}catch(e){}old.v.disconnect();},120);}};
+  G.gmake=gmake;
+  gbt.addEventListener('click',function(){if(gsrc){halt();return;}halt();var c=get();if(!c)return;gbuf=gbuf||strum(c,3);var lim=c.createDynamicsCompressor(),o=c.createBufferSource();gout=c.createGain();gout.gain.value=.7;gout.connect(lim).connect(c.destination);
+    o.buffer=gbuf;o.loop=true;gsrc=o;gcur=null;gset();o.start();glab('Stop');var g=gout;
+    stopNow=function(){gsrc=null;glab('Play');g.gain.setTargetAtTime(0,c.currentTime,.02);o.stop(c.currentTime+.2);};});
+  G.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',function(){gd();tdraw();if(gsrc&&!gwait)gwait=setTimeout(gset,50);});});gd();tdraw();}
+})();
+
 </script>
 </body>
 </html>

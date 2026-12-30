@@ -381,12 +381,15 @@ if(SP){var sid=function(i){return document.getElementById('sp-'+i);},sin=SP.quer
     sid('txt').innerHTML=shp?tx(14,24,'in')+tx(406,24,'out','end')+tx(90,82,'capacitor','middle')+tx(327,116,'resistance')+tx(327,134,rs,0,1)+tx(327,160,'cutoff')+tx(327,178,fs,0,1)+tx(290,250,'ground')
       :tx(14,152,'in')+tx(406,152,'out','end')+tx(276,214,'capacitor')+tx(276,250,'ground')+tx(200,50,'resistance')+tx(200,68,rs,0,1)+tx(310,50,'cutoff')+tx(310,68,fs,0,1);
     SF.forEach(function(F){var r=F[1]/fc,o=F[2],g=(shp?r:1)/Math.sqrt(1+r*r),p=function(d,a){if(a>=.04)h+='<path class="tpf '+F[0]+'" style="stroke-width:'+(1+3*a).toFixed(2)+';opacity:'+Math.min(1,.35+a).toFixed(2)+'" d="'+d+'"/>';};
-      if(shp){p('M14 '+(44-o)+'H82',1);p('M98 '+(44-o)+'H390',g);}
-      else{var a=spt(0,36+o),b=spt(k,36+o),A=function(q){return f1(120+q[0])+' '+f1(70+q[1]);};
+      var a=spt(0,36+o),b=spt(k,36+o),A=function(q){return f1(m[0]+q[0])+' '+f1(m[1]+q[1]);};
+      // high-pass: top is what gets across with the knob right up, and the knob drains the difference
+      if(shp){var x=F[1]*2*Math.PI*2e5*10e-9,top=x/Math.sqrt(1+x*x);p('M14 '+(44-o)+'H82',1);p('M98 '+(44-o)+'H'+(170+o),top);p('M'+(170+o)+' '+(44-o)+'H390',g);
+        p('M'+(170+o)+' '+(44-o)+'V'+(226-o)+'H'+(240-o)+'V186L'+A(a)+(k?'A'+(36+o)+' '+(36+o)+' 0 '+big+' 1 '+A(b):'')+'L265 140L'+(265+o)+' 154V236',top-g);}
+      else{
         p('M14 '+(170-o)+'H'+(95-o)+'V116L'+A(a)+(k?'A'+(36+o)+' '+(36+o)+' 0 '+big+' 1 '+A(b):'')+'L120 70L'+(120+o)+' 84V'+(170-o)+'H'+(250+o),1);
         p('M'+(250+o)+' '+(170-o)+'H390',g);p('M'+(250+o)+' '+(170-o)+'V202M'+(250+o)+' 216V236',1-g);}});
     sid('flow').innerHTML=h;
-    var say=shp?'High-pass. The bass can\'t get across the capacitor. The knob is now the way to ground, so turning it down loses more of the sound and only the highest notes make it.':'Low-pass. The treble gets through the capacitor to ground. The bass can\'t, so it carries on. Turn the knob up and more of the mids and treble drain away.';if(sid('say').textContent!==say)sid('say').textContent=say;};
+    var say=shp?'High-pass. The capacitor makes it hard for the bass to get across, so the bass is the first to drain away through the knob to ground. Turn the knob down and the mids go too, then the treble.':'Low-pass. The treble gets through the capacitor to ground. The bass can\'t, so it carries on. Turn the knob up and more of the mids and treble drain away.';if(sid('say').textContent!==say)sid('say').textContent=say;};
   // one resistor and one capacitor, as a digital filter
   var smake=function(c){var q=2*c.sampleRate*sT(),d=1+q;return c.createIIRFilter(shp?[q/d,-q/d]:[1/d,1/d],[1,(1-q)/d]);};SP.smake=smake;
   var sset=function(){swait=0;if(!ssrc)return;var c=ctx,t=c.currentTime,f=smake(c),v=c.createGain(),old=scur,o=ssrc;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(1,t+.04);o.connect(f);f.connect(v).connect(sout);scur={f:f,v:v};

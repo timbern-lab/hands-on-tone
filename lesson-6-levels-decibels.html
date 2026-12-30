@@ -192,7 +192,11 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
 summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
 .wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
-#dbs .tones{grid-template-columns:repeat(auto-fit,minmax(min(230px,46%),1fr));margin-top:8px}
+.play.alt{background:none;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}.tpw{stroke:var(--deep);stroke-width:2.2;fill:none}.tpb{fill:#E6E1D3;stroke:var(--deep);stroke-width:2.2}.tpl{fill:#CFC8B4;stroke:var(--deep);stroke-width:1.4}.tpt,.tpu{fill:none;stroke:#BDB6A2;stroke-width:9}.tpu{stroke:#E08A4F}.tpa{stroke:var(--deep);stroke-width:5;stroke-linecap:round}#tp-can,.knb{cursor:grab;touch-action:none}.spb{stroke:#D8D1BE;stroke-width:17;fill:none;stroke-linejoin:round}.spc{stroke:var(--deep);stroke-width:3}#split .tpt,#split .tpu{stroke-width:15}#split .tpu{stroke:#F3CDB2}#split .lo{stroke:#C98A00}#split i.lo{background:#C98A00}#sp-flow{pointer-events:none}.tpf{fill:none;stroke-width:4;stroke-dasharray:6 6;animation:tpgo .9s linear infinite}.tpf.hi{stroke:#2FB58A}.tpf.lo{stroke:#E0A02C}.tpf.mi{stroke:#C2557E}@keyframes tpgo{to{stroke-dashoffset:-24}}@media (prefers-reduced-motion:reduce){.tpf{animation:none}}#tpot svg,#split svg{max-width:560px;display:block;margin:0 auto}.tpx text{font:12px "IBM Plex Mono",monospace;fill:#5b524b}.tpx .big{font-size:15px;fill:var(--copper)}.tpk{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.95em}.tpk i{display:inline-block;width:20px;height:4px;margin-right:7px;vertical-align:middle;background:#2FB58A}.tpk i.lo{background:#E0A02C}.tpk i.mi{background:#C2557E}.pkw{stroke:var(--teal);stroke-width:3;fill:none;stroke-linejoin:round}.pkf{stroke:var(--copper);stroke-width:1.2;stroke-dasharray:2 3;fill:none;opacity:.75}
+.pk-s,.pk-g{fill:var(--water)}.pkk{fill:var(--deep)}.pkp{stroke:var(--mustard);stroke-width:3;stroke-linecap:round}.pkc{fill:var(--paper);stroke:var(--ink);stroke-width:1.7}
+#pick svg .slbl{font-size:9.5px}#pick svg .sname{font-size:12px}
+@media(max-width:600px){#pick svg .slbl,#pick svg .sname{font-size:16px}}
+.fdw{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;margin:10px 0}.fdw svg{width:250px;max-width:100%;flex:none}.fdw>div{flex:1 1 170px}.fdn{font:600 2.3em/1.1 Poppins,sans-serif;color:var(--deep);margin:0}#fd-say{margin:4px 0 16px;min-height:3.2em}.fdt{font:600 14px Poppins,sans-serif;fill:#F6DDD1}.fds{font:11px Poppins,sans-serif;fill:#C9A79A}.fdp{font:14px Poppins,sans-serif;fill:#34150F}#fd{cursor:grab;touch-action:none;outline:none}#fd:focus-visible #fd-cap rect{stroke:#E3AE43;stroke-width:4}#fd-cap{transition:transform .11s cubic-bezier(.3,1.7,.6,1)}#fd-leds rect{fill:#54332B}#fd-leds .g{fill:#45D08A}#fd-leds .a{fill:#FFB62E}@media (prefers-reduced-motion:reduce){#fd-cap{transition:none}}
 .foot,.top{margin:0;border:0}.top{padding-bottom:0}
 @media(max-width:480px){.top h1{font-size:40px}}
 </style>
@@ -223,15 +227,10 @@ summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
   <p>We count this way for two reasons. Our ears work in steps like this, so going from 1 to 2 volts sounds like the same size jump as going from 2 to 4. And you can add them up. A preamp at +40 dB into a fader at &#8722;10 dB is +30 dB altogether.</p>
   <div class="hear" id="dbs">
     <p class="lh">Hear it</p>
-    <p>Start with your volume low and press play. The tone keeps going, and each button changes its level straight away. Go back to 0 dB to compare.</p>
-    <button type="button" class="play">Play</button>
-    <div class="tones">
-      <button type="button" data-db="0"><strong>0 dB</strong><span>full level</span></button>
-      <button type="button" data-db="1"><strong>&#8722;1 dB</strong><span>can you hear it?</span></button>
-      <button type="button" data-db="3"><strong>&#8722;3 dB</strong><span>a small step</span></button>
-      <button type="button" data-db="6"><strong>&#8722;6 dB</strong><span>half the voltage</span></button>
-      <button type="button" data-db="10"><strong>&#8722;10 dB</strong><span>about half as loud to most people</span></button>
-      <button type="button" data-db="20"><strong>&#8722;20 dB</strong><span>a tenth of the voltage</span></button>
+    <p>Start with your volume low and press play. Slide the fader and it clicks into place at each level. Go back to 0 dB to compare.</p>
+    <div class="fdw">
+      <svg viewBox="0 0 250 356" id="fd-svg"><rect x="2" y="2" width="246" height="352" rx="12" fill="#34150F"/><rect x="112" y="38" width="6" height="258" rx="3" fill="#120605"/><path d="M84 52H106M124 52H146" stroke="#C9A79A" stroke-width="2.5"/><text x="74" y="57" text-anchor="end" class="fdt">0</text><path d="M84 98H106M124 98H146" stroke="#C9A79A" stroke-width="1.5"/><text x="74" y="103" text-anchor="end" class="fdt">−1</text><path d="M84 144H106M124 144H146" stroke="#C9A79A" stroke-width="1.5"/><text x="74" y="149" text-anchor="end" class="fdt">−3</text><path d="M84 190H106M124 190H146" stroke="#C9A79A" stroke-width="1.5"/><text x="74" y="195" text-anchor="end" class="fdt">−6</text><path d="M84 236H106M124 236H146" stroke="#C9A79A" stroke-width="1.5"/><text x="74" y="241" text-anchor="end" class="fdt">−10</text><path d="M84 282H106M124 282H146" stroke="#C9A79A" stroke-width="1.5"/><text x="74" y="287" text-anchor="end" class="fdt">−20</text><g id="fd-leds"><rect x="176" y="46.0" width="22" height="12" rx="3" data-l="0"/><text x="206" y="56.0" class="fds">0</text><rect x="176" y="66.9" width="22" height="12" rx="3" data-l="1"/><rect x="176" y="87.8" width="22" height="12" rx="3" data-l="2"/><rect x="176" y="108.7" width="22" height="12" rx="3" data-l="3"/><text x="206" y="118.7" class="fds">−3</text><rect x="176" y="129.6" width="22" height="12" rx="3" data-l="4"/><rect x="176" y="150.5" width="22" height="12" rx="3" data-l="6"/><text x="206" y="160.5" class="fds">−6</text><rect x="176" y="171.5" width="22" height="12" rx="3" data-l="8"/><rect x="176" y="192.4" width="22" height="12" rx="3" data-l="10"/><text x="206" y="202.4" class="fds">−10</text><rect x="176" y="213.3" width="22" height="12" rx="3" data-l="12"/><rect x="176" y="234.2" width="22" height="12" rx="3" data-l="15"/><rect x="176" y="255.1" width="22" height="12" rx="3" data-l="20"/><text x="206" y="265.1" class="fds">−20</text><rect x="176" y="276.0" width="22" height="12" rx="3" data-l="25"/></g><rect x="24" y="314" width="202" height="26" rx="2" fill="#F1E9D6"/><text x="125" y="332" text-anchor="middle" class="fdp">test tone</text><g id="fd" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Volume fader" aria-valuemin="-20" aria-valuemax="0" aria-valuenow="0"><rect x="30" y="26" width="126" height="282" fill="transparent"/><g id="fd-cap"><rect x="88" y="-19" width="54" height="38" rx="5" fill="#F6DDD1" stroke="#120605" stroke-width="2"/><path d="M92 -11H138M92 11H138" stroke="#CFA695" stroke-width="2"/><path d="M88 0H142" stroke="#A3431F" stroke-width="3"/></g></g></svg>
+      <div><p class="fdn" id="fd-n">0 dB</p><p id="fd-say">full level</p><button type="button" class="play">Play</button></div>
     </div>
     <p class="small">Half the voltage doesn't sound half as loud. That takes about 10 dB.</p>
   </div>
@@ -276,6 +275,14 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelect
 var AC=window.AudioContext||window.webkitAudioContext,ctx,stopNow;
 function get(){if(!AC)return null;ctx=ctx||new AC();ctx.resume();return ctx;}
 function halt(){if(stopNow){var s=stopNow;stopNow=null;s();}}
+// an open E chord made from six plucked strings (Karplus-Strong)
+function strum(c,secs){var R=c.sampleRate,len=Math.round(R*secs),b=c.createBuffer(1,len,R),out=b.getChannelData(0),top=0,i,S=.12;
+  [82.41,123.47,164.81,207.65,246.94,329.63].forEach(function(f,s){var P=R/f-S,N=Math.floor(P),fr=P-N,y=new Float32Array(len),x=new Float32Array(N),st=Math.round(R*.03*s),g=Math.pow(.001,1/(f*(6.5-s*.5))),lp=0,mean=0,cb=Math.round(N*.18);
+    for(i=0;i<N;i++){lp+=.5*(Math.random()*2-1-lp);x[i]=lp;mean+=lp/N;}
+    for(i=0;i<N;i++)y[i]=x[i]-mean-.8*(x[(i+N-cb)%N]-mean);
+    for(i=N+2;i<len;i++){var a=(1-S)*y[i-N]+S*y[i-N-1],d=(1-S)*y[i-N-1]+S*y[i-N-2];y[i]=g*((1-fr)*a+fr*d);}
+    for(i=0;i+st<len;i++)out[i+st]+=y[i]*Math.min(1,i/60);});
+  for(i=0;i<len;i++)top=Math.max(top,Math.abs(out[i]));for(i=0;i<len;i++)out[i]*=.4/top*Math.min(1,(len-i)/(R*.4));return b;}
 function lines(c,out){ // a held chord with plenty of harmonics
   return [110,164.8,220,277.2,329.6].map(function(f,i){var o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;o.detune.value=i*3-6;g.gain.value=.2;o.connect(g).connect(out);o.start();return o;});}
 var hz=function(v){return 40*Math.pow(400,v);},fmt=function(f){return f<1000?Math.round(f)+' Hz':(f/1000).toFixed(1)+' kHz';};
@@ -307,12 +314,21 @@ document.querySelectorAll('[data-demo]').forEach(function(box){
     stopNow=function(){live=null;btn.textContent='Play';g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(0,c.currentTime,.03);o.forEach(function(x){x.stop(c.currentTime+.3);});};});
 });
 var DB=document.getElementById('dbs');
-if(DB){var dp=DB.querySelector('.play'),dbt=DB.querySelectorAll('[data-db]'),dg=null,dv=.16,dn=0;
-  var dshow=function(){dbt.forEach(function(b){var on=!!dg&&+b.dataset.db===dn;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});dp.textContent=dg?'Stop':'Play';};
-  var dstart=function(){halt();var c=get();if(!c)return;var o=c.createOscillator(),g=c.createGain();o.frequency.value=440;g.gain.value=0;g.gain.setTargetAtTime(dv*Math.pow(10,-dn/20),c.currentTime,.02);o.connect(g).connect(c.destination);o.start();dg=g;
+if(DB){var dp=DB.querySelector('.play'),did=function(i){return document.getElementById('fd'+i);},dfd=did(''),dled=DB.querySelectorAll('#fd-leds rect'),dst=[[0,'full level'],[1,'can you hear it?'],[3,'a small step'],[6,'half the voltage'],[10,'about half as loud to most people'],[20,'a tenth of the voltage']],
+    dg=null,dv=.16,di=0,dlev=-60,draf=0,dlast=0,don=false,dstill=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // the lights follow the level, with a little fall time like a real meter
+  var dlit=function(n){draf=0;var to=dg?-dst[di][0]:-60,dt=Math.min(.05,(n-dlast)/1000);dlast=n;dlev=dstill||Math.abs(to-dlev)<.05?to:dlev+(to-dlev)*(1-Math.exp(-dt/.07));
+    dled.forEach(function(r){var l=+r.dataset.l;r.setAttribute('class',dlev>=-l-.06?(l<3?'a':'g'):'');});if(dlev!==to)draf=requestAnimationFrame(dlit);};
+  var dshow=function(){var d=dst[di],t=(d[0]?'\u2212':'')+d[0]+' dB';did('-cap').style.transform='translateY('+(52+46*di)+'px)';did('-n').textContent=t;did('-say').textContent=d[1];dfd.setAttribute('aria-valuenow',-d[0]);dfd.setAttribute('aria-valuetext',t+', '+d[1]);dp.textContent=dg?'Stop':'Play';if(!draf){dlast=performance.now();draf=requestAnimationFrame(dlit);}};
+  var damp=function(){return dv*Math.pow(10,-dst[di][0]/20);};
+  var dstart=function(){halt();var c=get();if(!c)return;var o=c.createOscillator(),g=c.createGain();o.frequency.value=440;g.gain.value=0;g.gain.setTargetAtTime(damp(),c.currentTime,.02);o.connect(g).connect(c.destination);o.start();dg=g;
     stopNow=function(){dg=null;g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(0,c.currentTime,.02);o.stop(c.currentTime+.2);dshow();};};
-  dp.addEventListener('click',function(){if(dg)halt();else{dn=0;dstart();dshow();}});
-  dbt.forEach(function(b){b.addEventListener('click',function(){dn=+b.dataset.db;if(!dg)dstart();else dg.gain.setTargetAtTime(dv*Math.pow(10,-dn/20),ctx.currentTime,.015);dshow();});});
+  var dto=function(i){i=Math.max(0,Math.min(5,i));if(i===di)return;di=i;if(dg)dg.gain.setTargetAtTime(damp(),ctx.currentTime,.015);dshow();};
+  var dmv=function(e){var p=did('-svg'),q=p.createSVGPoint();q.x=e.clientX;q.y=e.clientY;dto(Math.round((q.matrixTransform(p.getScreenCTM().inverse()).y-52)/46));};
+  dp.addEventListener('click',function(){if(dg)halt();else{dstart();dshow();}});
+  dfd.addEventListener('pointerdown',function(e){don=true;dfd.setPointerCapture(e.pointerId);dmv(e);});dfd.addEventListener('pointermove',function(e){if(don)dmv(e);});
+  ['pointerup','pointercancel'].forEach(function(n){dfd.addEventListener(n,function(){don=false;});});
+  dfd.addEventListener('keydown',function(e){var k={ArrowDown:1,ArrowLeft:1,ArrowUp:-1,ArrowRight:-1,Home:-9,End:9}[e.key];if(k){dto(di+k);e.preventDefault();}});
   dshow();}
 var S={clean:function(x){return x;},lop:function(x){return x-.35*x*x;},even:function(x){return Math.tanh(2.2*x);},hard:function(x){return Math.max(-1,Math.min(1,4*x));}};
 document.querySelectorAll('#sat button').forEach(function(b){b.addEventListener('click',function(){halt();var c=get();if(!c)return;var fn=S[b.dataset.s],n=2048,m=0,r=0,i,y=[],curveA=new Float32Array(n);
@@ -323,13 +339,100 @@ document.querySelectorAll('#sat button').forEach(function(b){b.addEventListener(
 var pr=document.getElementById('potr');
 if(pr){var up=function(){var k=pr.value/10,y=170-130*k,d='';document.getElementById('poto').textContent=(+pr.value).toFixed(1).replace('.0','');document.getElementById('potfill').setAttribute('y',y);document.getElementById('potfill').setAttribute('height',130*k);document.getElementById('potarm').setAttribute('transform','translate(0,'+y+')');document.getElementById('potout').textContent=k.toFixed(2).replace(/0$/,'')+' volts out';
   for(var i=0;i<=120;i++)d+=(i?'L':'M')+(424+i*1.3).toFixed(1)+' '+(106-50*k*Math.sin(i/120*6*Math.PI)).toFixed(1);document.getElementById('potwave').setAttribute('d',d);};pr.addEventListener('input',up);up();}
+// drag a drawn knob: 0 is at the lower left, 10 at the lower right
+function knob(can,mid,val,set){var on=false,go=function(e){var p=can.ownerSVGElement,q=p.createSVGPoint(),m=mid();q.x=e.clientX;q.y=e.clientY;q=q.matrixTransform(p.getScreenCTM().inverse());var x=q.x-m[0],y=q.y-m[1];if(Math.hypot(x,y)<8)return;
+    var v=Math.max(0,Math.min(10,(Math.atan2(x,-y)*180/Math.PI+140)/28));if(on&&Math.abs(v-val())>6)return;set(v);};
+  can.addEventListener('pointerdown',function(e){on=false;go(e);on=true;can.setPointerCapture(e.pointerId);e.preventDefault();});
+  can.addEventListener('pointermove',function(e){if(on)go(e);});['pointerup','pointercancel'].forEach(function(n){can.addEventListener(n,function(){on=false;});});}
+var SP=document.getElementById('split');
+if(SP){var sid=function(i){return document.getElementById('sp-'+i);},sin=SP.querySelector('input'),sbt=SP.querySelector('.play'),shp=false,ssrc=null,sout,scur,sbuf,swait=0,
+    SF=[['lo',100,5],['mi',1000,0],['hi',6000,-5]],spt=function(k,r){var a=(-140+28*k)*Math.PI/180;return [r*Math.sin(a),-r*Math.cos(a)];};
+  var smid=function(){return shp?[265,140]:[120,70];},sR=function(){return 500*Math.pow(400,sin.value/10);},sT=function(){return sR()*10e-9;};
+  var sdraw=function(){var k=+sin.value,m=smid(),R=sR(),fc=1/(2*Math.PI*sT()),f1=function(n){return n.toFixed(1);},big=28*k>180?1:0,
+      arc=function(k,r){var a=spt(0,r),b=spt(k,r);return 'M'+f1(a[0])+' '+f1(a[1])+'A'+r+' '+r+' 0 '+(28*k>180?1:0)+' 1 '+f1(b[0])+' '+f1(b[1]);},h='',t='';
+    sin.nextElementSibling.textContent=k.toFixed(1).replace('.0','');sid('can').setAttribute('transform','translate('+m[0]+','+m[1]+')');
+    sid('track').setAttribute('d',arc(10,36));sid('used').setAttribute('d',k?arc(k,36):'');var e=spt(k,42);sid('arm').setAttribute('d','M0 0L'+f1(e[0])+' '+f1(e[1]));
+    var gr=function(x,y){return '<path class="spc" d="M'+(x-15)+' '+y+'h30M'+(x-9)+' '+(y+6)+'h18M'+(x-4)+' '+(y+12)+'h8"/>';},tx=function(x,y,s,a,c){return '<text x="'+x+'" y="'+y+'"'+(a?' text-anchor="'+a+'"':'')+(c?' class="big"':'')+'>'+s+'</text>';},
+      rs=(R<1000?Math.round(R)+' ':(R<1e4?(R/1000).toFixed(1):Math.round(R/1000))+' k')+'\u03a9',fs=fc<1000?Math.round(fc)+' Hz':(fc/1000).toFixed(fc<1e4?1:0)+' kHz';
+    sid('pic').innerHTML=shp?'<path class="spb" d="M14 44H84M96 44H392M170 44V226H240V208M265 208V238"/><path class="spc" d="M84 26V62M96 26V62"/><path d="M392 32l16 12-16 12z" fill="#D8D1BE"/>'+gr(265,239)
+      :'<path class="spb" d="M14 170H95V138M120 138V170H392M250 170V204M250 214V236"/><path class="spc" d="M232 204H268M232 214H268"/><path d="M392 158l16 12-16 12z" fill="#D8D1BE"/>'+gr(250,237);
+    sid('txt').innerHTML=shp?tx(14,24,'in')+tx(406,24,'out','end')+tx(90,82,'capacitor','middle')+tx(327,116,'resistance')+tx(327,134,rs,0,1)+tx(327,160,'cutoff')+tx(327,178,fs,0,1)+tx(290,250,'ground')
+      :tx(14,152,'in')+tx(406,152,'out','end')+tx(276,214,'capacitor')+tx(276,250,'ground')+tx(200,50,'resistance')+tx(200,68,rs,0,1)+tx(310,50,'cutoff')+tx(310,68,fs,0,1);
+    SF.forEach(function(F){var r=F[1]/fc,o=F[2],g=(shp?r:1)/Math.sqrt(1+r*r),p=function(d,a){if(a>=.04)h+='<path class="tpf '+F[0]+'" style="stroke-width:'+(1+3*a).toFixed(2)+';opacity:'+Math.min(1,.35+a).toFixed(2)+'" d="'+d+'"/>';};
+      var a=spt(0,36+o),b=spt(k,36+o),A=function(q){return f1(m[0]+q[0])+' '+f1(m[1]+q[1]);};
+      // high-pass: top is what gets across with the knob right up, and the knob drains the difference
+      if(shp){var x=F[1]*2*Math.PI*2e5*10e-9,top=x/Math.sqrt(1+x*x);p('M14 '+(44-o)+'H82',1);p('M98 '+(44-o)+'H'+(170+o),top);p('M'+(170+o)+' '+(44-o)+'H390',g);
+        p('M'+(170+o)+' '+(44-o)+'V'+(226-o)+'H'+(240-o)+'V186L'+A(a)+(k?'A'+(36+o)+' '+(36+o)+' 0 '+big+' 1 '+A(b):'')+'L265 140L'+(265+o)+' 154V236',top-g);}
+      else{
+        p('M14 '+(170-o)+'H'+(95-o)+'V116L'+A(a)+(k?'A'+(36+o)+' '+(36+o)+' 0 '+big+' 1 '+A(b):'')+'L120 70L'+(120+o)+' 84V'+(170-o)+'H'+(250+o),1);
+        p('M'+(250+o)+' '+(170-o)+'H390',g);p('M'+(250+o)+' '+(170-o)+'V202M'+(250+o)+' 216V236',1-g);}});
+    sid('flow').innerHTML=h;
+    var say=shp?'High-pass. The capacitor makes it hard for the bass to get across, so the bass is the first to drain away through the knob to ground. Turn the knob down and the mids go too, then the treble.':'Low-pass. The treble gets through the capacitor to ground. The bass can\'t, so it carries on. Turn the knob up and more of the mids and treble drain away.';if(sid('say').textContent!==say)sid('say').textContent=say;};
+  // one resistor and one capacitor, as a digital filter
+  var smake=function(c){var q=2*c.sampleRate*sT(),d=1+q;return c.createIIRFilter(shp?[q/d,-q/d]:[1/d,1/d],[1,(1-q)/d]);};SP.smake=smake;
+  var sset=function(){swait=0;if(!ssrc)return;var c=ctx,t=c.currentTime,f=smake(c),v=c.createGain(),old=scur,o=ssrc;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(1,t+.04);o.connect(f);f.connect(v).connect(sout);scur={f:f,v:v};
+    if(old){old.v.gain.cancelScheduledValues(t);old.v.gain.setValueAtTime(old.v.gain.value,t);old.v.gain.linearRampToValueAtTime(0,t+.04);setTimeout(function(){try{o.disconnect(old.f);}catch(e){}old.v.disconnect();},120);}};
+  var sup=function(){sdraw();if(ssrc&&!swait)swait=setTimeout(sset,50);};
+  sbt.addEventListener('click',function(){if(ssrc){halt();return;}halt();var c=get();if(!c)return;sbuf=sbuf||strum(c,3);var o=c.createBufferSource(),g=sout=c.createGain();g.gain.value=.9;g.connect(c.destination);o.buffer=sbuf;o.loop=true;ssrc=o;scur=null;sset();o.start();sbt.textContent='Stop';
+    stopNow=function(){ssrc=null;sbt.textContent='Play';g.gain.setTargetAtTime(0,c.currentTime,.02);o.stop(c.currentTime+.2);};});
+  sid('swap').addEventListener('click',function(){shp=!shp;sup();});sin.addEventListener('input',sup);knob(sid('can'),smid,function(){return +sin.value;},function(v){sin.value=v;sup();});sdraw();}
+var PK=document.getElementById('pick');
+if(PK){var pid=function(i){return document.getElementById('pk-'+i);},pin=PK.querySelector('input'),pbt=pid('pause'),pst=pid('strum'),penv=0,pbuf,pvol,psrc,ps=PK.querySelectorAll('.pk-s'),pg=PK.querySelectorAll('.pk-g'),
+  pt=.18,plast=0,prun=!matchMedia('(prefers-reduced-motion: reduce)').matches,pseen=true,praf=0,PW=2*Math.PI*.55;
+  var pdraw=function(){var k=pin.value/10,E=.68+.45*penv,y=62-12*E*Math.sin(PW*pt),d='',i,x;
+    pid('string').setAttribute('d','M8 62 Q68 '+(2*y-62).toFixed(1)+' 128 62');
+    pid('field').setAttribute('d',[-15,-5,5,15].map(function(o){return 'M'+(68+o*.6)+' 84 Q'+(68+o*1.5)+' '+((84+y)/2).toFixed(1)+' '+(68+o)+' '+(y+3).toFixed(1);}).join(''));
+    // pickup voltage follows how fast the string moves, so it peaks as the string passes the middle
+    for(i=0;i<=120;i++){x=138+i*2;d+=(i?'L':'M')+x+' '+(62-24*E*(1+(k-1)*Math.max(0,Math.min(1,(x-182)/20)))*Math.cos(PW*pt-(x-138)/17)).toFixed(1);}
+    pid('wave').setAttribute('d',d);
+    var m=7.5*k*E*Math.sin(PW*pt);ps.forEach(function(c){c.setAttribute('transform','translate('+m.toFixed(2)+',0)');});pg.forEach(function(c){c.setAttribute('transform','translate('+(-m).toFixed(2)+',0)');});
+    pid('cone').setAttribute('r',(14+5*k*E*Math.cos(PW*pt-240/17)).toFixed(2));
+    pid('ptr').setAttribute('transform','rotate('+(-140+280*k)+' 192 128)');
+    PK.querySelector('output').textContent=(+pin.value).toFixed(1).replace('.0','');};
+  var ptick=function(n){praf=0;if(!prun||!pseen)return;var dt=Math.min(.05,(n-plast)/1000);pt+=dt;penv*=Math.exp(-dt/1.3);plast=n;pdraw();praf=requestAnimationFrame(ptick);};
+  var pgo=function(){pbt.textContent=prun?'Pause':'Play';if(prun&&pseen&&!praf){plast=performance.now();praf=requestAnimationFrame(ptick);}};
+  pbt.addEventListener('click',function(){prun=!prun;pgo();});pin.addEventListener('input',function(){if(pvol)pvol.gain.setTargetAtTime(pin.value/10,ctx.currentTime,.015);pdraw();});
+  pst.addEventListener('click',function(){halt();var c=get();if(!c)return;pbuf=pbuf||strum(c,4.5);if(!pvol){pvol=c.createGain();pvol.gain.value=pin.value/10;var tone=c.createBiquadFilter();tone.type='lowpass';tone.frequency.value=4200;pvol.connect(tone).connect(c.destination);}
+    var o=c.createBufferSource(),g=c.createGain();o.buffer=pbuf;o.connect(g).connect(pvol);o.start();
+    stopNow=function(){g.gain.setTargetAtTime(0,c.currentTime,.012);try{o.stop(c.currentTime+.1);}catch(e){}};
+    penv=1;if(!prun&&!matchMedia('(prefers-reduced-motion: reduce)').matches){prun=true;}pgo();pdraw();});
+  if(window.IntersectionObserver)new IntersectionObserver(function(e){pseen=e[e.length-1].isIntersecting;pgo();}).observe(PK);
+  pdraw();pgo();}
 var G=document.getElementById('gtr');
 if(G){var gs=G.querySelector('.plot'),gp=grid(gs,210,50,16000,110);
   var gq=function(p){return +G.querySelector('[data-p="'+p+'"]').value;};
   var gd=function(){var L=gq('L'),t=gq('t'),m=gq('c'),Rt=5e5*Math.pow(t/10,2.5),C=(m*100+120)*1e-12,Ct=22e-9,Rs=8000,Gp=1/5e5+1/1e6;
     G.querySelector('[data-p="t"]').nextElementSibling.textContent=t.toFixed(1).replace('.0','');G.querySelector('[data-p="c"]').nextElementSibling.textContent=m+' m';
     curve(gp,function(f){var w=2*Math.PI*f,xc=1/(w*Ct),q=Rt*Rt+xc*xc,yr=Gp+Rt/q,yi=w*C+xc/q,re=1+Rs*yr-w*L*yi,im=Rs*yi+w*L*yr;return 20*Math.log10((1+Rs*Gp)/Math.sqrt(re*re+im*im));},50,16000,110,5,184,14);};
-  G.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',gd);});gd();}
+  var gbt=G.querySelector('.play'),gsrc=null,gout,gcur,gbuf,gwait=0;
+  // the same circuit as the graph, turned into a digital filter
+  var gmake=function(c){var L=gq('L'),t=gq('t'),m=gq('c'),Rt=Math.max(200,5e5*Math.pow(t/10,2.5)),C=(m*100+120)*1e-12,Ct=22e-9,Rs=8000,Gp=1/5e5+1/1e6,T=Ct*Rt,K=2*c.sampleRate,q=1+Rs*Gp,
+      p1=Rs*C+L*Gp,p2=L*C,n=[q,q*T,0,0],d=[q,p1+T*q+Rs*Ct,p2+T*p1+L*Ct,T*p2],
+      Z=[[1,3,3,1],[1,1,-1,-1],[1,-1,-1,1],[1,-3,3,-1]],z=function(a){return [0,1,2,3].map(function(i){return a.reduce(function(h,v,k){return h+v*Math.pow(K,k)*Z[k][i];},0);});};
+    var N=z(n),D=z(d);return c.createIIRFilter(N.map(function(v){return v/D[0];}),D.map(function(v){return v/D[0];}));};
+  var TP=document.getElementById('tpot'),tin=TP.querySelector('input'),tbt=TP.querySelector('.play'),tcan=document.getElementById('tp-can'),gtone=G.querySelector('[data-p="t"]');
+  var glab=function(x){gbt.textContent=x;tbt.textContent=x;};
+  // the drawn knob: treble share is worked out at 3 kHz, compared with the tone on 10
+  var tdraw=function(){var t=gq('t'),L=gq('L'),C=(gq('c')*100+120)*1e-12,w=2*Math.PI*3000,xc=1/(w*22e-9),id=function(i){return document.getElementById('tp-'+i);},
+      lev=function(t){var R=5e5*Math.pow(t/10,2.5),q=R*R+xc*xc,yr=3e-6+R/q,yi=w*C+xc/q;return 1/Math.hypot(1+8000*yr-w*L*yi,8000*yi+w*L*yr);},
+      s=t===10?1:Math.min(1,lev(t)/lev(10)),at=function(t,r){var a=(-140+28*t)*Math.PI/180;return (215+r*Math.sin(a)).toFixed(1)+' '+(140-r*Math.cos(a)).toFixed(1);},
+      arc=function(t){return 'M'+at(0,36)+'A36 36 0 '+(28*t>180?1:0)+' 1 '+at(t,36);},R=5e5*Math.pow(t/10,2.5);
+    tin.value=t;tin.nextElementSibling.textContent=t.toFixed(1).replace('.0','');
+    id('track').setAttribute('d',arc(10));id('used').setAttribute('d',t?arc(t):'');id('arm').setAttribute('d','M215 140L'+at(t,36));
+    id('gnd').setAttribute('d','M120 53V226H192V186L'+at(0,36)+(t?arc(t).replace(/^M[^A]*/,''):'')+'L215 140V240M215 249V266');
+    [['amp',s],['gnd',1-s]].forEach(function(p){id(p[0]).style.strokeWidth=(1.5+3.5*p[1]).toFixed(2);id(p[0]).style.opacity=p[1]<.03?0:Math.min(1,.35+p[1]);});
+    id('r').textContent=R<1?'none':R<1000?Math.round(R)+' \u03a9':(R<1e4?(R/1000).toFixed(1):Math.round(R/1000))+' k\u03a9';
+    var say=s>.85?'The treble goes to the amp.':s>.25?'Some treble goes to the amp, some to ground.':'Most of the treble goes to ground.';if(id('say').textContent!==say)id('say').textContent=say;};
+  var tset=function(v){gtone.value=v;gtone.dispatchEvent(new Event('input'));};
+  tin.addEventListener('input',function(){tset(tin.value);});tbt.addEventListener('click',function(){gbt.click();});
+  knob(tcan,function(){return [215,140];},function(){return +gtone.value;},tset);
+  var gset=function(){gwait=0;if(!gsrc)return;var c=ctx,t=c.currentTime,f=gmake(c),v=c.createGain(),old=gcur;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(1,t+.04);gsrc.connect(f);f.connect(v).connect(gout);gcur={f:f,v:v};
+    if(old){old.v.gain.cancelScheduledValues(t);old.v.gain.setValueAtTime(old.v.gain.value,t);old.v.gain.linearRampToValueAtTime(0,t+.04);var o=gsrc;setTimeout(function(){try{o.disconnect(old.f);}catch(e){}old.v.disconnect();},120);}};
+  G.gmake=gmake;
+  gbt.addEventListener('click',function(){if(gsrc){halt();return;}halt();var c=get();if(!c)return;gbuf=gbuf||strum(c,3);var lim=c.createDynamicsCompressor(),o=c.createBufferSource();gout=c.createGain();gout.gain.value=.7;gout.connect(lim).connect(c.destination);
+    o.buffer=gbuf;o.loop=true;gsrc=o;gcur=null;gset();o.start();glab('Stop');var g=gout;
+    stopNow=function(){gsrc=null;glab('Play');g.gain.setTargetAtTime(0,c.currentTime,.02);o.stop(c.currentTime+.2);};});
+  G.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',function(){gd();tdraw();if(gsrc&&!gwait)gwait=setTimeout(gset,50);});});gd();tdraw();}
 })();
 
 </script>
