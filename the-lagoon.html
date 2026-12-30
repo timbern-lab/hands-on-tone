@@ -40,6 +40,7 @@ footer{background:var(--deep);color:var(--blush);padding:44px 0;font-size:16px}
 footer .in{display:flex;flex-wrap:wrap;gap:10px 36px}
 footer .in>:first-child{margin-right:auto}
 @media(max-width:820px){.two{grid-template-columns:1fr}body{font-size:17px}}
+@media(max-width:480px){.nav{gap:2px 13px;font-size:14px}.nav .home{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .hero{overflow:hidden;padding-bottom:clamp(40px,6vw,90px)}
@@ -59,8 +60,18 @@ h1{font-size:clamp(4.2rem,10.4vw,9.4rem);line-height:.88;margin:0 0 .3em}
 .roomtext{display:grid;grid-template-columns:5fr 7fr;gap:24px clamp(32px,6vw,96px);padding:clamp(48px,7vw,96px) 0;align-items:baseline}
 .pics{display:grid;grid-template-columns:3fr 4fr 4fr;gap:24px;align-items:start}
 .pics figure:nth-child(1) img{aspect-ratio:3/4}.pics figure img{aspect-ratio:1/1}
-dl{display:grid;grid-template-columns:max-content 1fr;gap:12px 28px;margin:30px 0;padding-top:26px;border-top:2px solid}
-dt{font-weight:500}dd{margin:0}
+.kit{margin-top:clamp(40px,5vw,72px);border-top:2px solid}
+.kit details{border-bottom:2px solid}
+.kit summary{display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;list-style:none;padding:18px 0;font:400 clamp(1.4rem,2.2vw,1.9rem)/1.2 Caprasimo,"Cooper Black",Poppins,serif}
+.kit summary::-webkit-details-marker{display:none}
+.kit summary::after{content:"";flex:none;width:18px;height:18px;margin-right:4px;background:linear-gradient(currentColor,currentColor) center/100% 3px no-repeat,linear-gradient(currentColor,currentColor) center/3px 100% no-repeat}
+.kit details[open] summary::after{background-size:100% 3px,0 0}
+.kit summary:focus-visible{outline:3px solid;outline-offset:4px}
+.kitin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 40px;padding:4px 0 30px}
+.kitin>div:only-child ul{columns:2;column-gap:40px}
+.kit h4{font-weight:500;font-size:1em;margin:0 0 6px}
+.kit ul{list-style:none;margin:0;padding:0}.kit li{padding:4px 0;line-height:1.45;break-inside:avoid}
+.kitin>p{grid-column:1/-1}
 .acts{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;margin-top:34px}
 .book .big{max-width:46ch}
 @media(max-width:820px){
@@ -69,7 +80,7 @@ dt{font-weight:500}dd{margin:0}
  .pool{width:112%;margin:34px 0 0 -4%}
  .pics{grid-template-columns:1fr}.pics figure:nth-child(1) img,.pics figure img{aspect-ratio:4/3}
  .wide img{height:62vw}
- dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:14px}
+ .kitin>div:only-child ul{columns:1}
 }
 </style>
 </head>
@@ -126,15 +137,21 @@ dt{font-weight:500}dd{margin:0}
     <h2>The gear</h2>
     <p class="big">Four racks of preamps, EQs, compressors, tape and tube saturation. I built them from kits based on classic studio circuits.</p>
     <p>We can record through them, or use them on the mix.</p>
-    <dl>
-      <dt>Instruments</dt><dd>1976 Yamaha upright piano, drum kit, guitars, basses, synths and a 1981 Roland drum machine</dd>
-      <dt>Amps</dt><dd>Orange AD200B bass amp, Vox AC15, plus NOS tubes in a Fender Champ and Blackstar Artisan 30</dd>
-      <dt>Mics</dt><dd>A range of tube, ribbon, condenser and dynamic mics to play with</dd>
-    </dl>
-    <p><a href="index.html">More about the rack</a></p>
+    <p><a href="rack.html">What's in the rack</a></p>
   </div>
   <figure><img src="images/rack-in-the-studio.jpg" alt="Four racks of modules in a curved wooden desk, with a drum machine and keyboards on top" loading="lazy"></figure>
-</div></section>
+</div>
+<div class="in kit">
+  <details><summary>Microphones</summary><div class="kitin"><div><h4>Ribbon</h4><ul><li>Stager Stereo SR-2N</li><li>Stager SR-5</li><li>Beyerdynamic M160</li><li>Beyerdynamic M130</li><li>Nude Microphones stereo Blumlein ribbon</li></ul></div><div><h4>Tube</h4><ul><li>Sound Skulptor SK49, M49 style (&#215;2)</li><li>Warm Audio WA-251</li></ul></div><div><h4>Condenser</h4><ul><li>Austrian Audio OC18 (&#215;2)</li><li>Beesneez LULU FET small-diaphragm (&#215;2)</li><li>Warm Audio WA-47 JR Special Edition</li><li>Townsend Labs Sphere L22 modelling mic</li></ul></div><div><h4>Dynamic</h4><ul><li>Sennheiser MD 421 Kompakt (&#215;2)</li><li>Shure SM7B</li><li>Shure SM57 (&#215;2)</li><li>Shure Beta 52A</li><li>Warm Audio WA-19</li></ul></div></div></details>
+  <details><summary>Guitars and basses</summary><div class="kitin gb"><div><h4>Guitars</h4><ul><li>Fender Stratocaster, modified and hand-built from different parts</li><li>Fender Telecaster</li><li>Gibson Les Paul Special, early 2000s</li><li>Gretsch G6118T Anniversary Players Edition</li><li>Yamaha SA1000, 335 style, late 70s</li><li>Huia, handmade, with P90s</li><li>Taylor 422R Grand Concert acoustic, 1996</li></ul></div><div><h4>Basses</h4><ul><li>Fender Player II Modified P-Bass, 2026</li><li>Fender Mustang with EMG pickups and flatwounds</li><li>Warwick Dolphin, 1991, with Delano pickups</li></ul></div></div></details>
+  <details><summary>Amps</summary><div class="kitin"><div><ul><li>Vox AC15H1TV, 15 W</li><li>Blackstar Artisan 30, with NOS tubes</li><li>Fender Champ, with NOS tubes</li><li>Orange AD200B bass head</li><li>Orange 1&#215;12 bass cab, 400 W</li></ul></div></div></details>
+  <details><summary>Keys and synths</summary><div class="kitin"><div><ul><li>Yamaha U1 upright piano, 1976</li><li>Yamaha Reface CP</li><li>Korg microKORG S</li><li>Roland JV-1080</li><li>Telepathic Instruments Orchid</li><li>Roland CR-8000 drum machine, 1981</li><li>Arturia KeyLab Essential 61 controller</li></ul></div></div></details>
+  <details><summary>Drums</summary><div class="kitin"><div><ul><li>Star 3-ply mahogany kit, 1972 (12&#215;8, 16&#215;16, 20&#215;14)</li><li>Tama Starphonic 14&#215;6 chrome-over-brass snare</li><li>Istanbul Agop 30th Anniversary 15&#8243; hi-hats</li><li>Istanbul Agop Traditional 20&#8243; medium crash</li><li>Istanbul Agop OM 22&#8243; ride</li><li>Percussion</li></ul></div></div></details>
+  <details><summary>The rack</summary><div class="kitin"><div><h4>Preamps</h4><ul><li>MP573, Neve 1073 style (&#215;4)</li><li>MP599, clean (&#215;4)</li><li>MP512, API style (&#215;2)</li><li>AB528, EMI TG style (&#215;2)</li></ul></div><div><h4>EQs</h4><ul><li>EQ573, Neve style (&#215;2)</li><li>EQP501, Pultec style (&#215;2)</li><li>EQ250, Sontec style, stereo</li></ul></div><div><h4>Compressors</h4><ul><li>CP5176, 1176 style (&#215;2)</li><li>LA502, LA-2A style (&#215;2)</li><li>MU524, vari-mu tube (&#215;2)</li><li>CP554, Neve diode bridge style</li><li>CP4500, SSL bus style, stereo</li></ul></div><div><h4>Tape and tube</h4><ul><li>TS500 tape simulator (&#215;2)</li><li>True Grit tube saturator (&#215;2)</li></ul></div><p><a href="rack.html">What each module does</a></p></div></details>
+  <details><summary>Monitoring</summary><div class="kitin"><div><ul><li>Dynaudio LYD 48 three-way monitors</li><li>Dynaudio 18S subwoofer</li><li>Beyerdynamic DT 770 headphones</li><li>Redco Little Red Cue Box headphone mixers (&#215;3)</li></ul></div></div></details>
+  <details><summary>Computer and software</summary><div class="kitin"><div><ul><li>MacBook Pro, M5 Pro, 24 GB</li><li>Mac mini, M4</li><li>Cranborne 500R8 interface and two 500ADAT expanders</li><li>Logic Pro, Pro Tools Studio and Ableton Live 10</li><li>iZotope Music Production Suite 10</li><li>Plugins from Waves, Universal Audio and Native Instruments</li></ul></div></div></details>
+</div>
+</section>
 <section id="book" class="band book"><div class="in">
   <h2>Book a session</h2>
   <p class="big">Email me with what you're working on and some rough dates. I'll reply with availability and a cost.</p>

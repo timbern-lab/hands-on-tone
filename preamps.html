@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preamps | Hands on Tone</title>
+<meta name="description" content="Four ways to make a mic signal bigger, and a box for guitars.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Caprasimo&family=Poppins:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
+    --copper:#A9662F;--teal:#0F6E6A;--water:#2C7DA0;--rule:#CFCABB;--grid:#D7D2C4;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;font-size:18px;line-height:1.62;padding:0 20px}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 0 96px}
+
+  header{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:14px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--water);margin:0 0 14px}
+  h1{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(30px,6vw,52px);
+    line-height:1.02;letter-spacing:-.02em;margin:0 0 12px}
+  .lede{font-size:19px;color:var(--ink-soft);max-width:62ch;margin:0}
+  .sig-line{width:100%;height:26px;margin:22px 0 0}
+
+  section{margin:48px 0}
+  .sechead{display:flex;align-items:baseline;gap:14px;margin:0 0 6px;
+    border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .desig{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:13px;
+    color:var(--panel);background:var(--ink);padding:3px 9px;border-radius:2px;
+    letter-spacing:.04em;flex:none;transform:translateY(-2px)}
+  h2{font-family:"Archivo",sans-serif;font-weight:700;font-size:23px;letter-spacing:-.01em;margin:0}
+  h3{font-family:"Archivo",sans-serif;font-weight:600;font-size:16px;margin:26px 0 0}
+  p{margin:14px 0}
+  strong{font-weight:700}
+  em.term{font-style:normal;border-bottom:1.5px dotted var(--water);color:var(--ink)}
+  .k{font-family:"IBM Plex Mono",monospace;color:var(--copper);font-size:.94em}
+
+  figure{margin:22px 0;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 16px 10px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-soft);margin-top:8px;line-height:1.5}
+
+  .formula{font-family:"IBM Plex Mono",monospace;background:var(--ink);color:var(--panel);
+    padding:14px 18px;border-radius:5px;font-size:16px;margin:18px 0;overflow-x:auto;white-space:nowrap}
+  .formula .hl{color:#E7B778}
+
+  .twin{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+  @media(max-width:640px){.twin{grid-template-columns:1fr}}
+  .twin figure{margin:0}
+
+  .principles{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--water);
+    border-radius:6px;padding:8px 24px}
+  .principles li{margin:14px 0;padding-left:4px}
+  .principles li::marker{color:var(--water);font-family:"IBM Plex Mono",monospace;font-size:.8em}
+
+  .leak{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--copper);
+    border-radius:6px;padding:2px 22px;margin:22px 0}
+  .leak .lh{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--copper);margin:14px 0 0}
+
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:16px}
+  th{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;text-align:left;
+    border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+  td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+  td:first-child{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--copper);white-space:nowrap}
+
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+  .next{display:inline-block;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+    color:var(--copper)}
+
+  /* schematic + water primitives */
+  .wire{stroke:var(--ink);stroke-width:1.7;fill:none;stroke-linecap:round}
+  .comp{stroke:var(--ink);stroke-width:1.7;fill:var(--panel)}
+  .comp-line{stroke:var(--ink);stroke-width:1.7;fill:none;stroke-linecap:round}
+  .node{fill:var(--ink)}
+  .pipe{stroke:#8B98A0;stroke-width:2;fill:none}
+  .pipefill{fill:#DCE6EA}
+  .water{stroke:var(--water);stroke-width:5;fill:none;stroke-linecap:round}
+  .wflow{stroke:var(--water);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:3 8;animation:flow 1s linear infinite}
+  .wflow.slow{animation-duration:2.4s}
+  .wflow.fast{animation-duration:.5s}
+  .wflow.thin{stroke-width:2.5}
+  .wfill{fill:var(--water);opacity:.7}
+  .memb{stroke:#7A4B3A;stroke-width:3.5;fill:none;stroke-linecap:round}
+  .arrw{fill:var(--water)}
+  .arrk{fill:var(--ink)}
+  .arrc{fill:var(--copper)}
+  .slbl{font-family:"IBM Plex Mono",monospace;font-size:11px;fill:var(--ink-soft)}
+  .sval{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--ink);font-weight:500}
+  .sname{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;fill:var(--ink)}
+  .scop{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--copper);font-weight:500}
+  .divr{stroke:var(--rule);stroke-width:1.4;stroke-dasharray:3 4}
+  .spin{transform-box:fill-box;transform-origin:center;animation:spin 5s linear infinite}
+  .spin.slow{animation-duration:11s}
+  .pulse{animation:pulse 2.4s ease-in-out infinite}
+  .sig{stroke:var(--copper);stroke-width:2.6;fill:none;stroke-linecap:round}
+  .sigt{stroke:var(--teal);stroke-width:2.6;fill:none;stroke-linecap:round}
+  @keyframes flow{to{stroke-dashoffset:-11}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+  @media(prefers-reduced-motion:reduce){.wflow,.spin,.pulse{animation:none}}
+
+  .wflow.fast{animation-duration:.5s}
+  .pipe.wide{stroke-width:12;stroke:#C6D3D8}
+  .stand{fill:var(--rule)}
+  .wheel{stroke:var(--ink);stroke-width:1.7;fill:var(--panel);fill-opacity:.75}
+  .cur{stroke:var(--copper);stroke-width:3.4;fill:none;stroke-linecap:round;stroke-dasharray:3 8;animation:flow .3s linear infinite}
+  .wflow.pale{stroke:#DCE6EA;stroke-width:3}
+  .onc{font-family:"IBM Plex Mono",monospace;font-size:14px;fill:#F4F2EB;font-weight:500}
+  .sthin{stroke-width:1.6}
+  .divr.dk{stroke:var(--ink-soft)}
+  .neg{fill:#2C7DA0} .pos{fill:#A9662F} .elec{fill:var(--teal)} .arrt{fill:var(--teal)}
+  .steal{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--teal);font-weight:500}
+  .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px 28px;margin:26px 0 0}
+  .toc a{display:flex;gap:12px;align-items:baseline;padding:6px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.35}
+  .toc a:hover,.toc a:focus-visible{color:var(--copper)}
+  .toc span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--copper);min-width:30px}
+  section{scroll-margin-top:16px}
+  @media(max-width:640px){.scroll{overflow-x:auto}.scroll svg{min-width:560px}}
+  @media(prefers-reduced-motion:reduce){.cur{animation:none}}
+
+  a{color:var(--teal)}
+  section>h2{margin:0 0 6px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .sechead h2{border:0;padding:0;margin:0}
+  .take,.hear,.try{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:4px 22px 8px;margin:32px 0}
+  .try{border-left:4px solid var(--teal)} .try h2{border:0;padding:12px 0 0;font-size:19px;margin:0}
+  .take{border-left:4px solid var(--ink)} .take p:last-child{font-size:21px;line-height:1.4;margin:8px 0 16px}
+  .hear{border-left:4px solid var(--teal)}
+  .lh{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin:14px 0 0}
+  .small{font-size:16px;color:var(--ink-soft)}
+  .tones{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .tones button{font:inherit;font-size:15px;line-height:1.35;text-align:left;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:10px 12px;cursor:pointer}
+  .tones strong{display:block;font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:500;color:var(--teal)}
+  .tones button:hover,.tones button.on{border-color:var(--teal)} .tones button.on{background:#DDE8E2}
+  .tones button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  details{border:1px solid var(--rule);border-radius:6px;padding:0 22px;margin:22px 0}
+  summary{cursor:pointer;font-family:"Archivo",sans-serif;font-weight:600;font-size:16px;padding:14px 0}
+  .demo{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--teal);border-radius:6px;padding:4px 22px 18px;margin:28px 0}
+  .demo svg{display:block;width:100%;height:auto;margin:8px 0}
+  .demo label{display:grid;grid-template-columns:120px 1fr 84px;gap:12px;align-items:center;font-size:16px;margin:8px 0}
+  .demo output{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--copper);text-align:right}
+  .demo input[type=range]{width:100%;accent-color:var(--teal)} .demo select{font:inherit;font-size:16px;padding:4px 8px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
+  .play{font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;color:var(--panel);background:var(--teal);border:0;border-radius:5px;padding:9px 22px;margin:4px 0 8px;cursor:pointer}
+  .play:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .hair{stroke-width:1;opacity:.7} .faint{opacity:.35} .hil{stroke:var(--teal);stroke-width:3;fill:none;stroke-dasharray:3 7;stroke-linecap:round;animation:flow2 1s linear infinite}
+  @keyframes flow2{to{stroke-dashoffset:-10}}
+  .sigw{stroke:var(--water);stroke-width:2.6;fill:none} .swat{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--water);font-weight:500}
+  .steps{padding-left:24px} .steps li{margin:12px 0} .steps li::marker{font-family:"IBM Plex Mono",monospace;font-size:.8em;color:var(--copper)}
+  .part{font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;margin:22px 0 2px}
+  @media(max-width:560px){.demo label{grid-template-columns:92px 1fr 70px;gap:8px}}
+  @media(prefers-reduced-motion:reduce){.hil{animation:none}}
+  .eyebrow a{color:inherit;text-underline-offset:4px}
+  .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+:root{--copper:#A3431F;--teal:#17443B;--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--blush:#F6DDD1}
+body{padding:0;color:#2B1A16;--ink:#2B1A16;--ink-soft:#665650}
+.wrap{max-width:900px;padding:0 20px 72px}
+h1,section>h2,.try h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;text-wrap:balance}
+.top{background:var(--pink);color:var(--deep);padding:0 20px;overflow:hidden}
+.top nav{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:22px 0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.top nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav [aria-current]{border-color:currentColor}
+.top nav .home{font:400 21px/1.3 Caprasimo,"Cooper Black",Poppins,serif;margin-right:auto;border:0}
+.top .t{max-width:860px;margin:auto;padding:clamp(28px,5vw,60px) 0 0}
+.top .n{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;margin:0 0 10px}
+.top h1{font-size:clamp(44px,8.6vw,88px);line-height:.98;margin:0 0 18px}
+.top .lede{color:var(--deep);font-size:22px;line-height:1.4}
+.top .sig-line{display:block;height:26px;margin:34px 0 26px;overflow:visible}
+.top .pipe{stroke:var(--deep);opacity:.35}.top .wflow{stroke:var(--deep)}
+section>h2{font-size:clamp(28px,4vw,36px);line-height:1.1;border:0;padding:0;margin:0 0 12px}
+section{margin:60px 0}
+.lh{font:500 15px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+.try{background:var(--teal);color:var(--blush);border:0;border-radius:6px;padding:14px 28px 16px}
+.try h2{font-size:28px;padding:10px 0 0;margin:0}
+.take{background:var(--mustard);color:var(--deep);border:0;padding:14px 28px 10px}
+.take p:last-child{font-size:24px}
+.x{border:0;margin-top:48px;padding:0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.pn>span:empty{display:none}
+.foot{background:var(--deep);color:var(--blush);padding:34px 20px;font:400 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 32px}.foot span{margin-right:auto}.foot a{color:inherit;text-underline-offset:.2em}
+@media(max-width:480px){.top nav{gap:6px 20px;font-size:15px}.top nav .home{font-size:18px;flex-basis:100%}}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.try a,.take a{color:inherit}
+.sechead{border:0;padding:0;margin:0 0 12px}.sechead h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;font-size:clamp(28px,4vw,36px);line-height:1.1}
+.desig{background:var(--deep)}
+.play{background:var(--deep);color:var(--blush);border-radius:30px;font:500 16px/1.2 Poppins,"Century Gothic",sans-serif;padding:12px 26px}
+.hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
+summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
+.wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot,.top{margin:0;border:0}.top{padding-bottom:0}
+@media(max-width:480px){.top h1{font-size:40px}}
+
+.wrap.rack{max-width:1040px}.rack .t2{max-width:760px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0 0}
+.mc{display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;color:var(--ink);text-decoration:none}
+.mc:hover{border-color:var(--copper)}.mc img{height:120px;width:auto;mix-blend-mode:multiply;flex:none}
+.mc strong{display:block;font:400 21px/1.2 Caprasimo,"Cooper Black",Poppins,serif}.mc span{font-size:16px;line-height:1.4;color:var(--ink-soft)}
+.mod{display:grid;grid-template-columns:270px minmax(0,1fr);gap:0 48px;margin:0;padding:64px 0;border-top:1px solid var(--rule)}
+.mod>div{min-width:0}
+.mod .pic{margin:0;background:none;border:0;padding:0;position:sticky;top:24px;align-self:start}
+.mod .pic img{display:block;max-width:100%;max-height:500px;width:auto;height:auto;margin:auto;mix-blend-mode:multiply}
+.mod h2{font:400 clamp(34px,5vw,48px)/1.05 Caprasimo,"Cooper Black",Poppins,serif;letter-spacing:0;margin:0;border:0;padding:0}
+.based{font:500 16px/1.45 Poppins,"Century Gothic",sans-serif;color:var(--copper);margin:8px 0 0}
+.for{font-size:22px;line-height:1.42;margin:16px 0 0}
+.mod h3{font:500 18px/1.35 Poppins,"Century Gothic",sans-serif;margin:32px 0 0}
+.ctl{display:grid;grid-template-columns:minmax(92px,max-content) 1fr;gap:0 20px;margin:12px 0 0;font-size:17px;line-height:1.5}
+.ctl dt{font-family:"IBM Plex Mono",monospace;font-size:14px;line-height:25px;color:var(--copper);padding:9px 0;border-bottom:1px solid var(--rule);max-width:130px}
+.ctl dd{margin:0;padding:9px 0;border-bottom:1px solid var(--rule)}
+.mod table{margin:12px 0 0;font-size:16px}.mod .tw{overflow-x:auto}.mod td:first-child{white-space:normal}
+.mod details img{display:block;width:100%;height:auto;margin:6px 0 14px;border-radius:4px}
+.mod details{margin:32px 0 0}.mod details>:last-child{margin-bottom:18px}
+.credit{font-size:16px;color:var(--ink-soft);margin:48px 0 0;padding-top:16px;border-top:1px solid var(--rule)}
+.chk{display:inline-block;font:500 13px/1.3 Poppins,sans-serif;background:var(--mustard);color:var(--deep);border-radius:20px;padding:3px 11px;margin-left:8px;vertical-align:1px}
+.chain{font-family:"IBM Plex Mono",monospace;font-size:15px;line-height:1.7;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:12px 16px;margin:10px 0 0}
+@media(max-width:760px){.mod{grid-template-columns:1fr;gap:24px 0;padding:48px 0}.mod .pic{position:static}.mod .pic img{max-height:380px}}
+@media(max-width:480px){.top nav{gap:6px 20px}.top nav .home{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header class="top"><nav aria-label="Main"><a class="home" href="index.html">Hands on Tone</a><a href="lessons.html">Lessons</a><a href="rack.html" aria-current="true">The rack</a><a href="the-lagoon.html">The Lagoon</a></nav><div class="t"><p class="n">The rack</p><h1>Preamps</h1><p class="lede">Four ways to make a mic signal bigger, and a box for guitars.</p><svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg></div></header>
+<main class="wrap rack"><section class="t2"><p>A preamp makes a mic signal big enough to record. There are four kinds in the rack, and they mostly differ in how much of their own sound they add.</p>
+<ul class="principles"><li><strong>For more colour,</strong> try the MP573 or AB528.</li><li><strong>If you're not sure,</strong> start with the MP512. It works on most things.</li><li><strong>For bass straight in, or a guitar amp,</strong> try the AB528.</li><li><strong>To record it as it is,</strong> use the MP599.</li><li><strong>For a ribbon mic,</strong> the MP573 and AB528 have a switch that changes how bright it sounds.</li></ul>
+<h2 style="margin-top:44px">Where the level knob is</h2><p>Pushing a preamp changes its tone and makes it louder. Whether you can have one without the other depends on where the level knob sits. <a href="lesson-13-into-the-computer.html">Lesson 13</a> has more on this.</p><figure><div class="scroll"><svg viewBox="0 0 640 196" role="img" aria-label="Where the level control sits in each preamp"><text x="6" y="34" class="sname">MP573</text><rect x="98" y="12" width="100" height="34" rx="5" class="comp"/><text x="148.0" y="33.5" text-anchor="middle" class="sval">transformer</text><line x1="198" y1="29" x2="207" y2="29" class="wire"/><polygon points="0,0 -9,-4.5 -9,4.5" class="arrk" transform="translate(214,29)"/><rect x="214" y="12" width="56" height="34" rx="5" class="comp"/><text x="242.0" y="33.5" text-anchor="middle" class="sval">amp</text><line x1="270" y1="29" x2="279" y2="29" class="wire"/><polygon points="0,0 -9,-4.5 -9,4.5" class="arrk" transform="translate(286,29)"/><rect x="286" y="12" width="60" height="34" rx="5" style="fill:#E3AE43;stroke:#34150F;stroke-width:1.7"/><text x="316.0" y="33.5" text-anchor="middle" class="sval">trim</text><line x1="346" y1="29" x2="355" y2="29" class="wire"/><polygon points="0,0 -9,-4.5 -9,4.5" class="arrk" transform="translate(362,29)"/><rect x="362" y="12" width="56" height="34" rx="5" class="comp"/><text x="390.0" y="33.5" text-anchor="middle" class="sval">amp</text><line x1="418" y1="29" x2="427" y2="29" class="wire"/><polygon points="0,0 -9,-4.5 -9,4.5" class="arrk" transform="translate(434,29)"/><rect x="434" y="12" width="100" height="34" rx="5" class="comp"/><text x="484.0" y="33.5" text-anchor="middle" class="sval">transformer</text><text x="6" y="96" class="sname">MP512, 599</text><rect x="98" y="74" width="100" height="34" rx="5" class="comp"/><text x="148.0" y="95.5" text-anchor="middle" class="sval">transformer</text><line x1="198" y1="91" x2="207" y2="91" class="wire"/><polygon points="0,0 -9,-4.5 -9,4.5" class="arrk" transform="translate(214,91)"/><rect x="214" y="74" width="56" height="34" rx="5" class="comp"/><text x="242.0" y="95.5" text-anchor="middle" class="sval">amp</text><line x1="270" y1="91" x2="279" y2="91" class="wire"/><polygon points="0,0 -9,-4.5 -9,4.5" class="arrk" transform="translate(286,91)"/><rect x="286" y="74" width="100" height="34" rx="5" class="comp"/><text x="336.0" y="95.5" text-anchor="middle" class="sval">transformer</text><line x1="386" y1="91" x2="395" y2="91" class="wire"/><polygon points="0,0 -9,-4.5 -9,4.5" class="arrk" transform="translate(402,91)"/><rect x="402" y="74" width="60" height="34" rx="5" style="fill:#E3AE43;stroke:#34150F;stroke-width:1.7"/><text x="432.0" y="95.5" text-anchor="middle" class="sval">PAD</text><text x="6" y="158" class="sname">AB528</text><rect x="98" y="136" width="100" height="34" rx="5" class="comp"/><text x="148.0" y="157.5" text-anchor="middle" class="sval">transformer</text><line x1="198" y1="153" x2="207" y2="153" class="wire"/><polygon points="0,0 -9,-4.5 -9,4.5" class="arrk" transform="translate(214,153)"/><rect x="214" y="136" width="56" height="34" rx="5" class="comp"/><text x="242.0" y="157.5" text-anchor="middle" class="sval">amp</text><line x1="270" y1="153" x2="279" y2="153" class="wire"/><polygon points="0,0 -9,-4.5 -9,4.5" class="arrk" transform="translate(286,153)"/><rect x="286" y="136" width="60" height="34" rx="5" style="fill:#E3AE43;stroke:#34150F;stroke-width:1.7"/><text x="316.0" y="157.5" text-anchor="middle" class="sval">OUT</text><line x1="346" y1="153" x2="355" y2="153" class="wire"/><polygon points="0,0 -9,-4.5 -9,4.5" class="arrk" transform="translate(362,153)"/><rect x="362" y="136" width="56" height="34" rx="5" class="comp"/><text x="390.0" y="157.5" text-anchor="middle" class="sval">amp</text><line x1="418" y1="153" x2="427" y2="153" class="wire"/><polygon points="0,0 -9,-4.5 -9,4.5" class="arrk" transform="translate(434,153)"/><rect x="434" y="136" width="100" height="34" rx="5" class="comp"/><text x="484.0" y="157.5" text-anchor="middle" class="sval">transformer</text></svg></div><figcaption>The yellow box is the level knob. On the MP512 and MP599 it comes last, so it turns the level down without changing the tone.</figcaption></figure><p>All of them have a 48V switch for condenser mics. Mute the speakers before you switch it.</p></section><section><div class="mods"><a class="mc" href="#mp573"><img src="images/modules/mp573.jpg" width="314" height="785" alt="" loading="lazy"><div><strong>MP573</strong><span>70s UK weight</span></div></a><a class="mc" href="#mp512"><img src="images/modules/mp512.jpg" width="299" height="770" alt="" loading="lazy"><div><strong>MP512</strong><span>70s American punch</span></div></a><a class="mc" href="#mp599"><img src="images/modules/mp599.jpg" width="292" height="773" alt="" loading="lazy"><div><strong>MP599</strong><span>Clean Swedish iron</span></div></a><a class="mc" href="#ab528"><img src="images/modules/ab528.jpg" width="303" height="786" alt="" loading="lazy"><div><strong>AB528</strong><span>Late 60s Abbey Road warmth</span></div></a><a class="mc" href="#di503j"><img src="images/modules/di503j.jpg" width="305" height="787" alt="" loading="lazy"><div><strong>DI503J</strong><span>Passive, FET and tube DI, and re-amp unit</span></div></a></div></section><section class="mod" id="mp573"><figure class="pic"><img src="images/modules/mp573.jpg" width="314" height="785" alt="Front panel of the MP573" loading="lazy"></figure><div><h2>MP573</h2><p class="based">Based on the Neve 1073. Four in the rack.</p><p class="for">Full, and it gets thicker as you turn it up. Good on vocals, acoustic instruments and anything close-miked that needs to come forward.</p><h3>Setting it up</h3><p>Check the POL / REV switch first. It has to be left or right for any sound to come through. In the middle, it's muted.</p><p>For more tone, turn the gain up a step and the trim down. For a cleaner sound, do the reverse. The total can be the same either way.</p><p>There's no level knob after the last amplifier. If it's too hot for the converter, turn it down with the next box in the chain.</p><h3>If it isn't working</h3><p>If the light goes red, turn the trim down. If it goes green again, the second amplifier was clipping. If it stays red, it's the first one, so turn the gain down.</p><h3>Controls</h3><dl class="ctl"><dt>Gain</dt><dd>10 to 60 dB in steps of 10. At 10 and 20 the first amplifier is skipped, so it can take louder signals.</dd><dt>Trim</dt><dd>Adds or takes off 10 dB between the two amplifiers.</dd><dt>300 / 1200 / LINE</dt><dd>How heavily it loads the mic. 1200 is normal. 300 is 6 dB louder, and darker on a ribbon. LINE is for things that are already loud.</dd><dt>POL / REV</dt><dd>Left is normal and right flips the polarity. The middle mutes it.</dd><dt>HIGH Z</dt><dd>Plug a guitar or bass straight in.</dd></dl><details><summary>Under the lid</summary><img src="images/modules/mp573-inside.jpg" width="786" height="641" alt="Inside the MP573, showing the circuit board" loading="lazy"><p>There are two amplifiers, both built from separate transistors. They're single-ended and run in Class A, which is in <a href="lesson-11-amplifying.html">lesson 11</a>.</p><p>Neve also made the same preamp without the EQ, called the 1290.</p><p>There's a Carnhill (St Ives) transformer at each end, from the UK. You can see both in the photo.</p><p>The gain switch changes how much of the output gets fed back to the input. Less feedback means more gain and a bit more distortion.</p><p>The 300 and 1200 switch rewires the input transformer, which is why the level and the tone change together. That's in <a href="lesson-10-transformers.html">lesson 10</a>.</p></details></div></section><section class="mod" id="mp512"><figure class="pic"><img src="images/modules/mp512.jpg" width="299" height="770" alt="Front panel of the MP512" loading="lazy"></figure><div><h2>MP512</h2><p class="based">Based on the API 512. Two in the rack.</p><p class="for">The most versatile of the four. A lot of the engineers here like it on vocals, bass and guitars as well as drums.</p><h3>Setting it up</h3><p>Check the POL / REV switch first. It has to be left or right for any sound to come through. In the middle, it's muted.</p><p>Leave PAD right up to begin with. Turn GAIN up until you like the sound, then bring the level down with PAD.</p><h3>If it isn't working</h3><p>If a loud drum is clipping it, switch to LOW. Turning PAD down won't help, because the clipping has already happened by then.</p><h3>Controls</h3><dl class="ctl"><dt>GAIN</dt><dd>How hard the amplifier works.</dd><dt>LOW / MID / HIGH</dt><dd>The range of the gain knob. LOW also turns the mic down by 20 dB before it reaches the transformer.</dd><dt>PAD</dt><dd>Turns the output down by up to 16 dB, after everything else.</dd><dt>POL / REV</dt><dd>Left is normal and right flips the polarity. The middle mutes it.</dd><dt>HIGH Z</dt><dd>Plug a guitar or bass straight in.</dd></dl><details><summary>Under the lid</summary><img src="images/modules/mp512-inside.jpg" width="782" height="640" alt="Inside the MP512, showing the circuit board" loading="lazy"><p>The amplifier is an op-amp built from separate parts on its own little board. You can see it standing up in the middle of the photo. Op-amps are in <a href="lesson-11-amplifying.html">lesson 11</a>.</p><p>There's a transformer on the way in and another on the way out. They're CineMag (Reichenbach) transformers, made just outside Los Angeles, and they're a big part of the punchy mids and tight low end people call the LA sound.</p><p>The PAD comes after the second transformer, so it can't change the tone.</p></details></div></section><section class="mod" id="mp599"><figure class="pic"><img src="images/modules/mp599.jpg" width="292" height="773" alt="Front panel of the MP599" loading="lazy"></figure><div><h2>MP599</h2><p class="based">Sound Skulptor's own design, on the same board as the MP512. Four in the rack.</p><p class="for">The cleanest of the four, with a little warmth from the transformers. Good on acoustic instruments, percussion and anything with a fast attack, close up or across the room.</p><h3>Setting it up</h3><p>Check the POL / REV switch first. It has to be left or right for any sound to come through. In the middle, it's muted.</p><p>Turn GAIN up to a healthy level and leave PAD near the top.</p><h3>If it isn't working</h3><p>If you're pushing it to get more character, swap to the MP573 or AB528. This one stays clean for a long way.</p><h3>Controls</h3><dl class="ctl"><dt>GAIN</dt><dd>How hard the amplifier works.</dd><dt>LOW / MID / HIGH</dt><dd>The range of the gain knob. LOW also turns the mic down by 20 dB before it reaches the transformer.</dd><dt>PAD</dt><dd>Turns the output down by up to 16 dB, after everything else.</dd><dt>POL / REV</dt><dd>Left is normal and right flips the polarity. The middle mutes it.</dd><dt>HIGH Z</dt><dd>Plug a guitar or bass straight in.</dd></dl><details><summary>Under the lid</summary><img src="images/modules/mp599-inside.jpg" width="775" height="640" alt="Inside the MP599, showing the circuit board" loading="lazy"><p>It has the same layout as the MP512. The op-amp is a different one, Sound Skulptor's low-noise SK99. It fits the same socket as the 2520, the op-amp API used in their desks.</p><p>The transformers are Lundahls from Sweden, one on the way in and one on the way out. Their cores are mu-metal, an alloy that's very easy to magnetise, so they add less of their own sound.</p><p>Those two changes are most of the difference between them.</p></details></div></section><section class="mod" id="ab528"><figure class="pic"><img src="images/modules/ab528.jpg" width="303" height="786" alt="Front panel of the AB528" loading="lazy"></figure><div><h2>AB528</h2><p class="based">Based on the EMI TG desk that went into Abbey Road in 1968. Two in the rack.</p><p class="for">Warm and thick, with some attitude when you push it. I use it a lot for bass, plugged straight in, and for guitars with a Stager SR-5 ribbon mic on the amp.</p><h3>Setting it up</h3><p>Check the POL / REV switch first. It has to be left or right for any sound to come through. In the middle, it's muted.</p><p>For a thicker sound, turn the gain switch up and OUT down. For a cleaner one, turn the gain switch down and OUT up.</p><h3>If it isn't working</h3><p>The light goes red about 3 dB before it clips, so a flash of red on the peaks is a warning.</p><h3>Controls</h3><dl class="ctl"><dt>Gain</dt><dd>The red switch. 10 to 60 dB in steps of 10.</dd><dt>OUT</dt><dd>The level, set before the last amplifier.</dd><dt>300 / 1200 / LINE</dt><dd>How heavily it loads the mic. 1200 is normal. 300 is 6 dB louder, and darker on a ribbon.</dd><dt>POL / REV</dt><dd>Left is normal and right flips the polarity. The middle mutes it.</dd><dt>Hi Z</dt><dd>Plug a guitar or bass straight in.</dd></dl><details><summary>Under the lid</summary><img src="images/modules/ab528-inside.jpg" width="782" height="644" alt="Inside the AB528, showing the circuit board" loading="lazy"><p>The TG was Abbey Road's first transistor desk. It replaced their tube ones, so there are no tubes in here. The Beatles made the Abbey Road album on it, and Pink Floyd used a later one for The Dark Side of the Moon.</p><p>It's built from separate transistors running in Class A, with a transformer at each end. OUT sits before the last amplifier, so turning it down lets that amplifier relax as well.</p></details></div></section><section class="mod" id="di503j"><figure class="pic"><img src="images/modules/di503j.jpg" width="305" height="787" alt="Front panel of the DI503J" loading="lazy"></figure><div><h2>DI503J</h2><p class="based">A Sound Skulptor design with a Jensen transformer. I have one, and it isn't in the racks. Tell me before a session if you want it.</p><p class="for">For recording a guitar or bass without an amp, or sending a recorded part back out through one.</p><h3>Setting it up</h3><p>Record the guitar clean, then use RE-AMP to play that same take through different amps. You can choose the amp sound after the playing's done.</p><h3>Controls</h3><dl class="ctl"><dt>FET / PASV / TUBE</dt><dd>Three ways in. PASV goes straight to the transformer, FET is clean, and TUBE is warmer.</dd><dt>DIST</dt><dd>Adds distortion in TUBE mode. The harder you play, the more you get.</dd><dt>PREAMP</dt><dd>Turns on a built-in clean preamp, from 8 to 60 dB.</dd><dt>RE-AMP</dt><dd>Sends a recorded track to a guitar amp.</dd><dt>LIFT</dt><dd>Disconnects the ground, which can stop some hums.</dd><dt>POL</dt><dd>Flips the polarity.</dd></dl><details><summary>Under the lid</summary><img src="images/modules/di503j-inside.jpg" width="791" height="662" alt="Inside the DI503J, showing the circuit board" loading="lazy"><p>The three modes load the guitar differently. PASV is about 300,000 &#8486;, TUBE is 1.5 million and FET is 3.2 million. A higher number keeps more of the top end, and <a href="lesson-5-sharing-voltage.html">lesson 5</a> explains why.</p><p>All three go through the same Jensen transformer. RE-AMP has its own, made by Carnhill/OEP.</p><p>DIST takes away the feedback around the tube. That makes the wave lopsided and brings out the 2nd harmonic, which is in <a href="lesson-12-saturation.html">lesson 12</a>.</p></details></div></section><nav class="pn" aria-label="Rack pages"><span></span><a href="rack.html">The rack</a><a href="eqs.html">EQs &#8594;</a></nav><p class="credit">Module photos by <a href="https://www.soundskulptor.com/en/">Sound Skulptor</a>, who make the kits.</p></main>
+<footer class="foot"><div><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer>
+</body>
+</html>
