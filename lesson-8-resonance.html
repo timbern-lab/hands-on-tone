@@ -7,7 +7,7 @@
 <meta name="description" content="How an EQ makes a bump, and what a wah pedal is doing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Caprasimo&family=Poppins:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
@@ -156,19 +156,56 @@
   @media(prefers-reduced-motion:reduce){.hil{animation:none}}
   .eyebrow a{color:inherit;text-underline-offset:4px}
   .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+:root{--copper:#A3431F;--teal:#17443B;--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--blush:#F6DDD1}
+body{padding:0;color:#2B1A16;--ink:#2B1A16;--ink-soft:#665650}
+.wrap{max-width:900px;padding:0 20px 72px}
+h1,section>h2,.try h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;text-wrap:balance}
+.top{background:var(--pink);color:var(--deep);padding:0 20px;overflow:hidden}
+.top nav{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:22px 0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.top nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav [aria-current]{border-color:currentColor}
+.top nav .home{font:400 21px/1.3 Caprasimo,"Cooper Black",Poppins,serif;margin-right:auto;border:0}
+.top .t{max-width:860px;margin:auto;padding:clamp(28px,5vw,60px) 0 0}
+.top .n{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;margin:0 0 10px}
+.top h1{font-size:clamp(44px,8.6vw,88px);line-height:.98;margin:0 0 18px}
+.top .lede{color:var(--deep);font-size:22px;line-height:1.4}
+.top .sig-line{display:block;height:26px;margin:34px 0 26px;overflow:visible}
+.top .pipe{stroke:var(--deep);opacity:.35}.top .wflow{stroke:var(--deep)}
+section>h2{font-size:clamp(28px,4vw,36px);line-height:1.1;border:0;padding:0;margin:0 0 12px}
+section{margin:60px 0}
+.lh{font:500 15px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+.try{background:var(--teal);color:var(--blush);border:0;border-radius:6px;padding:14px 28px 16px}
+.try h2{font-size:28px;padding:10px 0 0;margin:0}
+.take{background:var(--mustard);color:var(--deep);border:0;padding:14px 28px 10px}
+.take p:last-child{font-size:24px}
+.x{border:0;margin-top:48px;padding:0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.pn>span:empty{display:none}
+.foot{background:var(--deep);color:var(--blush);padding:34px 20px;font:400 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 32px}.foot span{margin-right:auto}.foot a{color:inherit;text-underline-offset:.2em}
+@media(max-width:480px){.top nav{gap:4px 16px;font-size:15px}.top nav .home{font-size:18px}}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.try a,.take a{color:inherit}
+.sechead{border:0;padding:0;margin:0 0 12px}.sechead h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;font-size:clamp(28px,4vw,36px);line-height:1.1}
+.desig{background:var(--deep)}
+.play{background:var(--deep);color:var(--blush);border-radius:30px;font:500 16px/1.2 Poppins,"Century Gothic",sans-serif;padding:12px 26px}
+.hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
+summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
+.wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot,.top{margin:0;border:0}.top{padding-bottom:0}
+@media(max-width:480px){.top h1{font-size:40px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <p class="eyebrow"><a href="lessons.html">All lessons</a> &#183; lesson 8</p>
-  <h1>Resonance</h1>
-  <p class="lede">How an EQ makes a bump, and what a wah pedal is doing.</p>
-  <svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg>
+<header class="top">
+<nav aria-label="Main"><a class="home" href="index.html">Hands on Tone</a><a href="lessons.html" aria-current="true">Lessons</a><a href="the-lagoon.html">The Lagoon</a></nav>
+<div class="t"><p class="n">Lesson 8 of 13</p><h1>Resonance</h1><p class="lede">How an EQ makes a bump, and what a wah pedal is doing.</p>
+<svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg></div>
 </header>
+<main class="wrap">
 <section>
-  <p>Blow across the top of a bottle and it gives you one note. Blow harder and it's the same note, only louder. The bottle has a frequency it likes, and it picks that one out of all the noise in your breath.</p>
-  <p>A circuit can do that too. It's how an EQ boosts one part of a sound, and it's what makes a wah pedal talk. You'll need capacitors and inductors from <a href="lesson-7-filters.html">lesson 7</a>.</p>
+  <p>Blow across the top of a bottle and it gives you one note. Blow a bit harder and it's the same note, only louder. The bottle has one frequency it responds to most.</p>
+  <p>A circuit can do that too. It's how an EQ boosts one part of a sound, and how a wah pedal works. You'll need capacitors and inductors from <a href="lesson-7-filters.html">lesson 7</a>.</p>
 </section>
 <section id="swing">
   <h2>Pushing a swing</h2>
@@ -180,13 +217,13 @@
 </svg></div>
 <figcaption>The energy goes from the capacitor to the coil and back again, at a speed set by how big the two parts are.</figcaption>
 </figure>
-  <p>Feed it a signal at that frequency and it builds up. Other frequencies don't get the same help. On a graph that looks like a bump.</p>
-  <p>The filters in lesson 7 could only slope away. Now you can lift or drop one area and leave the rest alone. On an EQ that shape is called a <em class="term">bell</em>.</p>
+  <p>A signal at that frequency builds up. Other frequencies don't. On a graph that looks like a bump, and on an EQ the shape is called a <em class="term">bell</em>.</p>
+  <p>The filters in lesson 7 could only slope away. A bell can lift or drop one area and leave the rest alone.</p>
 </section>
 <section id="knobs">
   <h2>Two things you can change</h2>
-  <p><strong>Where the bump is.</strong> A bigger capacitor or a bigger coil has a slower rhythm, so the bump moves down. On a lot of old EQs the frequency knob is a switch. Each click connects a different capacitor to the same coil.</p>
-  <p><strong>How wide it is.</strong> Ring a bell and it rings for a while. Rest a finger on it and it goes dull. A resistor does the same to resonance by soaking up some of the energy. A little gives you a tall, narrow bump. A lot gives you a low, wide one. EQs call this <em class="term">bandwidth</em> or <em class="term">Q</em>. High Q is narrow.</p>
+  <p><strong>Where the bump is.</strong> A bigger capacitor or a bigger coil has a slower rhythm, so the bump moves down. On a lot of old EQs the frequency knob is a switch, and each click connects a different capacitor.</p>
+  <p><strong>How wide it is.</strong> Rest a finger on a ringing bell and the sound dies away sooner. A resistor does the same to resonance, by soaking up some of the energy. A little gives you a tall, narrow bump. A lot gives you a low, wide one. EQs call this <em class="term">bandwidth</em> or <em class="term">Q</em>. High Q is narrow.</p>
   <div class="demo" data-demo="bell">
     <p class="lh">Hear it</p>
     <p>Start with your volume low, press play and sweep the frequency slowly. That's a wah pedal. Then try it narrow and wide.</p>
@@ -205,19 +242,20 @@
   <h2>Three ways to get a bell</h2>
   <p>The three EQs in my rack each do this differently.</p>
   <ul class="principles">
-    <li><strong>The EQP501</strong>, based on the Pultec, uses a real coil and nothing else that needs power. A filter like that can only take away. It turns everything down, takes less off the part you're boosting, and an amplifier brings the level back up.</li>
+    <li><strong>The EQP501</strong>, based on the Pultec, uses a real coil in a filter with no power of its own. A filter like that can only take away. It turns everything down, takes less off the part you're boosting, and an amplifier brings the level back up.</li>
     <li><strong>The EQ573</strong>, based on the Neve 1073, puts its coils inside the amplifier, so it can boost directly.</li>
-    <li><strong>The EQ250</strong>, based on the Sontec, has no coils. It uses amplifiers and capacitors to behave like one. That lets you sweep the frequency smoothly, where a real coil needs a switch.</li>
+    <li><strong>The EQ250</strong>, based on the Sontec, has no coils. It uses amplifiers and capacitors that behave like one. That lets you sweep the frequency smoothly, where a real coil needs a switch.</li>
   </ul>
 </section>
 <section class="try">
   <h2>Try it</h2>
-  <p>On any EQ, make a narrow boost and sweep it slowly across a recorded voice or snare. When something jumps out and rings, you've found a resonance in the room, the drum or the mic. Now turn that boost into a small cut and widen it a bit.</p>
+  <p>On any EQ, make a narrow boost and sweep it slowly across a recorded voice or snare. When something jumps out and rings, you've found a resonance in the room, the drum or the mic. Turn that boost into a small cut and widen it a bit.</p>
 </section>
-<div class="take"><p class="lh">Take this with you</p><p>A capacitor and a coil together have a favourite frequency. That's where the bump in an EQ comes from.</p></div>
+<div class="take"><p class="lh">Take this with you</p><p>A capacitor and a coil together have one frequency they respond to most. That's where the bump in an EQ comes from.</p></div>
 
-<footer><div class="pn"><a href="lesson-7-filters.html">&#8592; Lesson 7: Capacitors, inductors and filters</a><a href="lessons.html">All lessons</a><a href="lesson-9-inside-a-guitar.html">Lesson 9: Inside a guitar &#8594;</a></div></footer>
-</div>
+<nav class="pn" aria-label="Lessons"><a href="lesson-7-filters.html">&#8592; Lesson 7: Capacitors, inductors and filters</a><a href="lessons.html">All lessons</a><a href="lesson-9-inside-a-guitar.html">Lesson 9: Inside a guitar &#8594;</a></nav>
+</main>
+<footer class="foot"><div><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer>
 <script>
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());(function(){
 var AC=window.AudioContext||window.webkitAudioContext,ctx,stopNow;

@@ -7,7 +7,7 @@
 <meta name="description" content="From a voice, through the gear, and back out of a speaker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Caprasimo&family=Poppins:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
@@ -156,19 +156,56 @@
   @media(prefers-reduced-motion:reduce){.hil{animation:none}}
   .eyebrow a{color:inherit;text-underline-offset:4px}
   .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+:root{--copper:#A3431F;--teal:#17443B;--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--blush:#F6DDD1}
+body{padding:0;color:#2B1A16;--ink:#2B1A16;--ink-soft:#665650}
+.wrap{max-width:900px;padding:0 20px 72px}
+h1,section>h2,.try h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;text-wrap:balance}
+.top{background:var(--pink);color:var(--deep);padding:0 20px;overflow:hidden}
+.top nav{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:22px 0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.top nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav [aria-current]{border-color:currentColor}
+.top nav .home{font:400 21px/1.3 Caprasimo,"Cooper Black",Poppins,serif;margin-right:auto;border:0}
+.top .t{max-width:860px;margin:auto;padding:clamp(28px,5vw,60px) 0 0}
+.top .n{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;margin:0 0 10px}
+.top h1{font-size:clamp(44px,8.6vw,88px);line-height:.98;margin:0 0 18px}
+.top .lede{color:var(--deep);font-size:22px;line-height:1.4}
+.top .sig-line{display:block;height:26px;margin:34px 0 26px;overflow:visible}
+.top .pipe{stroke:var(--deep);opacity:.35}.top .wflow{stroke:var(--deep)}
+section>h2{font-size:clamp(28px,4vw,36px);line-height:1.1;border:0;padding:0;margin:0 0 12px}
+section{margin:60px 0}
+.lh{font:500 15px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+.try{background:var(--teal);color:var(--blush);border:0;border-radius:6px;padding:14px 28px 16px}
+.try h2{font-size:28px;padding:10px 0 0;margin:0}
+.take{background:var(--mustard);color:var(--deep);border:0;padding:14px 28px 10px}
+.take p:last-child{font-size:24px}
+.x{border:0;margin-top:48px;padding:0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.pn>span:empty{display:none}
+.foot{background:var(--deep);color:var(--blush);padding:34px 20px;font:400 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 32px}.foot span{margin-right:auto}.foot a{color:inherit;text-underline-offset:.2em}
+@media(max-width:480px){.top nav{gap:4px 16px;font-size:15px}.top nav .home{font-size:18px}}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.try a,.take a{color:inherit}
+.sechead{border:0;padding:0;margin:0 0 12px}.sechead h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;font-size:clamp(28px,4vw,36px);line-height:1.1}
+.desig{background:var(--deep)}
+.play{background:var(--deep);color:var(--blush);border-radius:30px;font:500 16px/1.2 Poppins,"Century Gothic",sans-serif;padding:12px 26px}
+.hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
+summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
+.wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot,.top{margin:0;border:0}.top{padding-bottom:0}
+@media(max-width:480px){.top h1{font-size:40px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <p class="eyebrow"><a href="lessons.html">All lessons</a> &#183; lesson 1</p>
-  <h1>Follow a sound</h1>
-  <p class="lede">From a voice, through the gear, and back out of a speaker.</p>
-  <svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg>
+<header class="top">
+<nav aria-label="Main"><a class="home" href="index.html">Hands on Tone</a><a href="lessons.html" aria-current="true">Lessons</a><a href="the-lagoon.html">The Lagoon</a></nav>
+<div class="t"><p class="n">Lesson 1 of 13</p><h1>Follow a sound</h1><p class="lede">From a voice, through the gear, and back out of a speaker.</p>
+<svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg></div>
 </header>
+<main class="wrap">
 <section>
-  <p>Someone sings into a microphone, and a moment later the same voice comes out of a speaker. In between it's been through a cable, a few boxes and a computer. These lessons follow it all the way and open up each box as we get to it.</p>
-  <p>You don't need any maths or electronics to start. If you've plugged in a guitar or pressed record, you've got enough.</p>
+  <p>Someone sings into a microphone and the same voice comes out of a speaker. In between, it goes through a cable, a few boxes and a computer. These lessons follow it the whole way and look inside each box.</p>
+  <p>You don't need any maths or electronics to start.</p>
 </section>
 <section id="map">
   <h2>The whole trip</h2>
@@ -181,31 +218,32 @@
   <ol class="steps">
     <li><strong>The microphone</strong> turns moving air into electricity. What comes out is a tiny copy of the voice. (<a href="lesson-4-sound-becomes-signal.html">lesson 4</a>)</li>
     <li><strong>The preamp</strong> makes that copy big enough to use, often a few hundred times bigger. (<a href="lesson-11-amplifying.html">lesson 11</a>)</li>
-    <li><strong>The EQ</strong> turns some parts of the sound up or down, like the lows or the top end. (<a href="lesson-7-filters.html">lesson 7</a> and <a href="lesson-8-resonance.html">lesson 8</a>)</li>
-    <li><strong>The compressor</strong> turns the loud bits down, so the quiet words and the big notes sit closer together. (<a href="lesson-11-amplifying.html">lesson 11</a> has the idea behind it)</li>
-    <li><strong>The converter</strong> measures the signal thousands of times a second and hands the computer a list of numbers. (<a href="lesson-13-into-the-computer.html">lesson 13</a>)</li>
+    <li><strong>The EQ</strong> turns parts of the sound up or down, like the lows or the highs. (<a href="lesson-7-filters.html">lesson 7</a> and <a href="lesson-8-resonance.html">lesson 8</a>)</li>
+    <li><strong>The compressor</strong> turns the loud bits down, so the loud and quiet parts are closer together. (<a href="lesson-11-amplifying.html">lesson 11</a>)</li>
+    <li><strong>The converter</strong> measures the signal thousands of times a second and gives the computer a list of numbers. (<a href="lesson-13-into-the-computer.html">lesson 13</a>)</li>
     <li><strong>The speaker</strong> does the microphone's job backwards and moves the air again. (<a href="lesson-4-sound-becomes-signal.html">lesson 4</a>)</li>
   </ol>
-  <p>The order can change. Some people compress before the EQ, and some record with neither. But nearly every recording goes through some version of this.</p>
+  <p>The order can change, and not every recording uses an EQ or a compressor.</p>
 </section>
 <section id="same">
   <h2>What travels down the cable</h2>
-  <p>The voice doesn't go down the cable. A copy of it does, as a voltage that goes up and down in the same pattern as the air. That copy is called the <em class="term">signal</em>.</p>
-  <p>Every box takes the signal in, changes it and passes it on. Some changes are the ones you asked for. Others come along for free, because of what the box is made of. A lot of what people love about old gear is the second kind.</p>
+  <p>The voice itself doesn't go down the cable. A copy of it does, as a voltage that goes up and down in the same pattern as the air. That copy is called the <em class="term">signal</em>.</p>
+  <p>Every box takes the signal in, changes it and passes it on. Some of the change comes from the knobs. Some comes from the parts the box is made of, and that's a big part of why old gear sounds the way it does.</p>
 </section>
 <section id="course">
-  <h2>Where we're going</h2>
+  <h2>The lessons</h2>
 <p class="part">Electricity</p><div class="toc" style="margin:0"><a href="lesson-2-voltage-current-resistance.html"><span>2</span>Voltage, current and resistance</a><a href="lesson-3-power-loops-ground.html"><span>3</span>Power, loops and ground</a><a href="lesson-4-sound-becomes-signal.html"><span>4</span>How sound becomes a signal</a></div><p class="part">Shaping a signal</p><div class="toc" style="margin:0"><a href="lesson-5-sharing-voltage.html"><span>5</span>Sharing voltage</a><a href="lesson-6-levels-decibels.html"><span>6</span>Levels and decibels</a><a href="lesson-7-filters.html"><span>7</span>Capacitors, inductors and filters</a><a href="lesson-8-resonance.html"><span>8</span>Resonance</a><a href="lesson-9-inside-a-guitar.html"><span>9</span>Inside a guitar</a></div><p class="part">Making it bigger</p><div class="toc" style="margin:0"><a href="lesson-10-transformers.html"><span>10</span>Transformers and balanced cables</a><a href="lesson-11-amplifying.html"><span>11</span>Tubes, transistors and amplifying</a><a href="lesson-12-saturation.html"><span>12</span>Saturation and harmonics</a></div><p class="part">Recording</p><div class="toc" style="margin:0"><a href="lesson-13-into-the-computer.html"><span>13</span>Into the computer</a></div>
-  <p>Each lesson takes about five minutes and leans on the ones before it. The "Go deeper" boxes have the formulas and the finer detail. You can skip every one of them and still follow the rest.</p>
+  <p>Each one takes about five minutes and builds on the ones before it. The "Go deeper" boxes have the formulas. You can skip them and still follow the rest.</p>
 </section>
 <section class="try">
   <h2>Try it</h2>
-  <p>Next time you're near a recording setup, pick one microphone and follow its cable with your finger. Say out loud what each box does before you move to the next one. Where you get stuck is a good lesson to look out for.</p>
+  <p>Next time you're near a recording setup, pick one microphone and follow its cable. At each box, say what it does to the signal before you move on.</p>
 </section>
 <div class="take"><p class="lh">Take this with you</p><p>A signal is an electrical copy of a sound. Every box it goes through changes it a little.</p></div>
 
-<footer><div class="pn"><span></span><a href="lessons.html">All lessons</a><a href="lesson-2-voltage-current-resistance.html">Lesson 2: Voltage, current and resistance &#8594;</a></div></footer>
-</div>
+<nav class="pn" aria-label="Lessons"><span></span><a href="lessons.html">All lessons</a><a href="lesson-2-voltage-current-resistance.html">Lesson 2: Voltage, current and resistance &#8594;</a></nav>
+</main>
+<footer class="foot"><div><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer>
 <script>
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());
 </script>

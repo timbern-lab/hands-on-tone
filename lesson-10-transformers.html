@@ -7,7 +7,7 @@
 <meta name="description" content="Making a voltage bigger with iron and wire, and keeping the hum out.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Caprasimo&family=Poppins:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
@@ -156,22 +156,59 @@
   @media(prefers-reduced-motion:reduce){.hil{animation:none}}
   .eyebrow a{color:inherit;text-underline-offset:4px}
   .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+:root{--copper:#A3431F;--teal:#17443B;--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--blush:#F6DDD1}
+body{padding:0;color:#2B1A16;--ink:#2B1A16;--ink-soft:#665650}
+.wrap{max-width:900px;padding:0 20px 72px}
+h1,section>h2,.try h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;text-wrap:balance}
+.top{background:var(--pink);color:var(--deep);padding:0 20px;overflow:hidden}
+.top nav{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:22px 0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.top nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav [aria-current]{border-color:currentColor}
+.top nav .home{font:400 21px/1.3 Caprasimo,"Cooper Black",Poppins,serif;margin-right:auto;border:0}
+.top .t{max-width:860px;margin:auto;padding:clamp(28px,5vw,60px) 0 0}
+.top .n{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;margin:0 0 10px}
+.top h1{font-size:clamp(44px,8.6vw,88px);line-height:.98;margin:0 0 18px}
+.top .lede{color:var(--deep);font-size:22px;line-height:1.4}
+.top .sig-line{display:block;height:26px;margin:34px 0 26px;overflow:visible}
+.top .pipe{stroke:var(--deep);opacity:.35}.top .wflow{stroke:var(--deep)}
+section>h2{font-size:clamp(28px,4vw,36px);line-height:1.1;border:0;padding:0;margin:0 0 12px}
+section{margin:60px 0}
+.lh{font:500 15px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+.try{background:var(--teal);color:var(--blush);border:0;border-radius:6px;padding:14px 28px 16px}
+.try h2{font-size:28px;padding:10px 0 0;margin:0}
+.take{background:var(--mustard);color:var(--deep);border:0;padding:14px 28px 10px}
+.take p:last-child{font-size:24px}
+.x{border:0;margin-top:48px;padding:0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.pn>span:empty{display:none}
+.foot{background:var(--deep);color:var(--blush);padding:34px 20px;font:400 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 32px}.foot span{margin-right:auto}.foot a{color:inherit;text-underline-offset:.2em}
+@media(max-width:480px){.top nav{gap:4px 16px;font-size:15px}.top nav .home{font-size:18px}}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.try a,.take a{color:inherit}
+.sechead{border:0;padding:0;margin:0 0 12px}.sechead h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;font-size:clamp(28px,4vw,36px);line-height:1.1}
+.desig{background:var(--deep)}
+.play{background:var(--deep);color:var(--blush);border-radius:30px;font:500 16px/1.2 Poppins,"Century Gothic",sans-serif;padding:12px 26px}
+.hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
+summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
+.wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot,.top{margin:0;border:0}.top{padding-bottom:0}
+@media(max-width:480px){.top h1{font-size:40px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <p class="eyebrow"><a href="lessons.html">All lessons</a> &#183; lesson 10</p>
-  <h1>Transformers and balanced cables</h1>
-  <p class="lede">Making a voltage bigger with iron and wire, and keeping the hum out.</p>
-  <svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg>
+<header class="top">
+<nav aria-label="Main"><a class="home" href="index.html">Hands on Tone</a><a href="lessons.html" aria-current="true">Lessons</a><a href="the-lagoon.html">The Lagoon</a></nav>
+<div class="t"><p class="n">Lesson 10 of 13</p><h1>Transformers and balanced cables</h1><p class="lede">Making a voltage bigger with iron and wire, and keeping the hum out.</p>
+<svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg></div>
 </header>
+<main class="wrap">
 <section>
-  <p>Pick up an old preamp and it's heavier than it looks. A lot of that weight is <em class="term">transformers</em>: lumps of iron with wire wrapped round them. They have no moving parts and don't plug into anything, and they can still make a voltage ten times bigger.</p>
+  <p>Old preamps are heavy, and a lot of the weight is <em class="term">transformers</em>: lumps of iron with wire wrapped round them. They have no moving parts and don't need power, and they can make a voltage ten times bigger.</p>
   <p>You'll need coils and magnets from <a href="lesson-4-sound-becomes-signal.html">lesson 4</a> and impedance from <a href="lesson-5-sharing-voltage.html">lesson 5</a>.</p>
 </section>
 <section id="coils">
-  <h2>Two coils that never touch</h2>
+  <h2>Two coils and some iron</h2>
   <p>A transformer is two coils of wire wrapped round the same piece of iron. Send a signal through the first coil and it makes a magnetic field that goes back and forth. The iron carries that field to the second coil, and a voltage appears there.</p>
   <p>If the second coil has ten times as many turns, you get ten times the voltage. That's +20 dB.</p>
 <figure>
@@ -180,19 +217,19 @@
 </svg></div>
 <figcaption>Both swap one thing for another without adding any energy. Double lines between the coils are the symbol for an iron core.</figcaption>
 </figure>
-  <p>You don't get it for nothing. Ten times the voltage comes with a tenth of the current. Bicycle gears are like this. An easy gear gives you more force at the wheel, but you have to pedal further. You put in the same work and it comes out in a different form.</p>
-  <p>So a transformer doesn't add any energy. For that you need an amplifier, which is the next lesson.</p>
-  <div class="leak"><p class="lh">Where it stops being like a bicycle</p><p>Gears have to touch. The two coils don't. The only thing joining them is magnetism, and that only works while the signal's changing. So a transformer blocks DC.</p></div>
+  <p>Ten times the voltage comes with a tenth of the current. Bicycle gears are like this. An easy gear gives you more force at the wheel, but you have to pedal further. You do the same amount of work either way.</p>
+  <p>So a transformer doesn't add any energy. For that you need an amplifier, in <a href="lesson-11-amplifying.html">lesson 11</a>.</p>
+  <div class="leak"><p class="lh">Where it stops being like a bicycle</p><p>Gears are joined together. The two coils aren't. Only magnetism links them, and that only works while the signal's changing. So a transformer blocks DC.</p></div>
 </section>
 <section id="why">
   <h2>What it's for</h2>
   <ul class="principles">
-    <li><strong>Making a tiny signal bigger</strong> before it reaches the first amplifier. The signal gets a head start on the amplifier's hiss.</li>
-    <li><strong>Changing impedance.</strong> It can make a preamp a comfortable load for a mic.</li>
+    <li><strong>Making a tiny signal bigger</strong> before it reaches the first amplifier, so it's further above the amplifier's hiss.</li>
+    <li><strong>Changing impedance</strong>, so a preamp is the right load for a mic.</li>
     <li><strong>Keeping two pieces of gear apart.</strong> The signal crosses over but there's no wire joining them, which can stop some kinds of hum.</li>
     <li><strong>Its sound.</strong> Push the iron hard enough and it changes the signal. That's in <a href="lesson-12-saturation.html">lesson 12</a>.</li>
   </ul>
-  <p>On the MP573 and AB528, the 300 and 1200 switch rewires the first coil. At 300 the transformer steps the voltage up twice as much, so it's 6 dB louder, and it loads the mic more heavily, so a ribbon gets darker. One switch, two changes. Match the level before you decide which you like.</p>
+  <p>On the MP573 and AB528, the 300 and 1200 switch rewires the first coil. At 300 the transformer steps the voltage up twice as much, so it's 6 dB louder. It also loads the mic more heavily, so a ribbon gets darker. Match the level before you decide which you like.</p>
   <details><summary>Go deeper: turns and impedance</summary>
     <div class="formula">voltage &#215; n &nbsp;&nbsp; current &#247; n &nbsp;&nbsp; <span class="hl">impedance &#215; n&#178;</span></div>
     <p>n is the number of turns on the second coil divided by the first. Double it and the voltage doubles, but the load the mic sees drops to a quarter. 1200 divided by 4 is 300.</p>
@@ -200,7 +237,7 @@
 </section>
 <section id="balanced">
   <h2>Balanced cables</h2>
-  <p>A mic signal is tiny and a mic cable can be long. On the way it picks up hum from power cables and buzz from lights. An XLR cable has a neat way round that.</p>
+  <p>A mic signal is tiny and a mic cable can be long. On the way it picks up hum from power cables and buzz from lights. An XLR cable is made to cancel that out.</p>
   <p>It has two signal wires inside, twisted together. The signal is the difference between them. When one goes up, the other goes down. Interference hits both wires at about the same strength, so it pushes them the same way.</p>
 <figure>
 <div class="scroll"><svg viewBox="0 0 620 176" role="img" aria-label="Wire 2 carries an upside-down copy. Subtract it from wire 1 and the signal adds up while the buzz cancels.">
@@ -210,17 +247,18 @@
 </figure>
   <p>The input only listens to the difference. The signal gets through and the interference cancels. This is called a <em class="term">balanced</em> connection. A guitar cable has only one signal wire, so it's <em class="term">unbalanced</em>, and it's best kept short.</p>
   <h3>Phantom power</h3>
-  <p>Condenser mics need power. The preamp sends 48 volts up both signal wires at once. Because it's the same on both, there's no difference between them, so you don't hear it. That's why it's called <em class="term">phantom power</em>.</p>
+  <p>Condenser mics need power. The preamp sends 48 volts up both signal wires at once. Because it's the same on both, there's no difference between them, so you don't hear it. That's called <em class="term">phantom power</em>.</p>
   <p>Most ribbon and dynamic mics don't need it. A faulty or wrongly wired cable can let it damage a ribbon, so turn it off before you plug one in, and check what the maker says.</p>
 </section>
 <section class="try">
   <h2>Try it</h2>
-  <p>On a preamp with an impedance switch and a ribbon mic, record the same thing at 1200 and at 300. Turn the 300 take down by 6 dB so they match, then compare them. If you don't match them, you'll pick the louder one.</p>
+  <p>On a preamp with an impedance switch and a ribbon mic, record the same thing at 1200 and at 300. Turn the 300 take down by 6 dB so they match, then compare them. If you don't match them, the louder one will probably seem better.</p>
 </section>
 <div class="take"><p class="lh">Take this with you</p><p>A transformer swaps current for voltage. It can make a signal bigger, but it can't add energy.</p></div>
 
-<footer><div class="pn"><a href="lesson-9-inside-a-guitar.html">&#8592; Lesson 9: Inside a guitar</a><a href="lessons.html">All lessons</a><a href="lesson-11-amplifying.html">Lesson 11: Tubes, transistors and amplifying &#8594;</a></div></footer>
-</div>
+<nav class="pn" aria-label="Lessons"><a href="lesson-9-inside-a-guitar.html">&#8592; Lesson 9: Inside a guitar</a><a href="lessons.html">All lessons</a><a href="lesson-11-amplifying.html">Lesson 11: Tubes, transistors and amplifying &#8594;</a></nav>
+</main>
+<footer class="foot"><div><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer>
 <script>
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());
 </script>

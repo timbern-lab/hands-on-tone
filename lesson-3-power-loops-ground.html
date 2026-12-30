@@ -7,7 +7,7 @@
 <meta name="description" content="Where the energy comes from, where it goes, and what ground means.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Caprasimo&family=Poppins:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
@@ -156,28 +156,65 @@
   @media(prefers-reduced-motion:reduce){.hil{animation:none}}
   .eyebrow a{color:inherit;text-underline-offset:4px}
   .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+:root{--copper:#A3431F;--teal:#17443B;--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--blush:#F6DDD1}
+body{padding:0;color:#2B1A16;--ink:#2B1A16;--ink-soft:#665650}
+.wrap{max-width:900px;padding:0 20px 72px}
+h1,section>h2,.try h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;text-wrap:balance}
+.top{background:var(--pink);color:var(--deep);padding:0 20px;overflow:hidden}
+.top nav{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:22px 0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.top nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav [aria-current]{border-color:currentColor}
+.top nav .home{font:400 21px/1.3 Caprasimo,"Cooper Black",Poppins,serif;margin-right:auto;border:0}
+.top .t{max-width:860px;margin:auto;padding:clamp(28px,5vw,60px) 0 0}
+.top .n{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;margin:0 0 10px}
+.top h1{font-size:clamp(44px,8.6vw,88px);line-height:.98;margin:0 0 18px}
+.top .lede{color:var(--deep);font-size:22px;line-height:1.4}
+.top .sig-line{display:block;height:26px;margin:34px 0 26px;overflow:visible}
+.top .pipe{stroke:var(--deep);opacity:.35}.top .wflow{stroke:var(--deep)}
+section>h2{font-size:clamp(28px,4vw,36px);line-height:1.1;border:0;padding:0;margin:0 0 12px}
+section{margin:60px 0}
+.lh{font:500 15px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+.try{background:var(--teal);color:var(--blush);border:0;border-radius:6px;padding:14px 28px 16px}
+.try h2{font-size:28px;padding:10px 0 0;margin:0}
+.take{background:var(--mustard);color:var(--deep);border:0;padding:14px 28px 10px}
+.take p:last-child{font-size:24px}
+.x{border:0;margin-top:48px;padding:0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.pn>span:empty{display:none}
+.foot{background:var(--deep);color:var(--blush);padding:34px 20px;font:400 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 32px}.foot span{margin-right:auto}.foot a{color:inherit;text-underline-offset:.2em}
+@media(max-width:480px){.top nav{gap:4px 16px;font-size:15px}.top nav .home{font-size:18px}}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.try a,.take a{color:inherit}
+.sechead{border:0;padding:0;margin:0 0 12px}.sechead h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;font-size:clamp(28px,4vw,36px);line-height:1.1}
+.desig{background:var(--deep)}
+.play{background:var(--deep);color:var(--blush);border-radius:30px;font:500 16px/1.2 Poppins,"Century Gothic",sans-serif;padding:12px 26px}
+.hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
+summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
+.wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot,.top{margin:0;border:0}.top{padding-bottom:0}
+@media(max-width:480px){.top h1{font-size:40px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <p class="eyebrow"><a href="lessons.html">All lessons</a> &#183; lesson 3</p>
-  <h1>Power, loops and ground</h1>
-  <p class="lede">Where the energy comes from, where it goes, and what ground means.</p>
-  <svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg>
+<header class="top">
+<nav aria-label="Main"><a class="home" href="index.html">Hands on Tone</a><a href="lessons.html" aria-current="true">Lessons</a><a href="the-lagoon.html">The Lagoon</a></nav>
+<div class="t"><p class="n">Lesson 3 of 13</p><h1>Power, loops and ground</h1><p class="lede">Where the energy comes from, where it goes, and what ground means.</p>
+<svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg></div>
 </header>
+<main class="wrap">
 <section>
-  <p>An amp that's been on for an hour is warm. So is a phone charger. That warmth is energy that came out of the wall, and this lesson follows where it goes. It also covers the word you'll see on every circuit diagram: ground.</p>
+  <p>An amp that's been on for an hour is warm. That warmth is energy that came out of the wall. This lesson follows where the energy goes, and explains a word you'll see on every circuit diagram: ground.</p>
   <p>You'll need voltage, current and resistance from <a href="lesson-2-voltage-current-resistance.html">lesson 2</a>.</p>
 </section>
 <section id="energy">
-  <h2>Someone has to lift the bucket</h2>
-  <p>Lift a bucket of water onto a shelf and it takes some effort. Gravity wants to pull the water back down, so it can now do something useful on the way, like turn a wheel. You get out what you put in.</p>
-  <p>Charge is similar. Something has to separate the positive from the negative, and then they want to get back together. That something could be:</p>
+  <h2>Where the energy comes from</h2>
+  <p>It takes effort to lift a bucket of water onto a shelf. On the way back down, the water can do something useful, like turn a wheel. You get out what you put in.</p>
+  <p>Charge is similar. Something has to pull the positive and negative apart, and then they want to get back together. That something could be:</p>
   <ul class="principles">
-    <li><strong>A battery</strong>, which does it with a chemical reaction. When the chemicals run out, the battery's flat.</li>
+    <li><strong>A battery</strong>, which uses a chemical reaction. When the chemicals run out, it's flat.</li>
     <li><strong>A generator</strong>, which spins a coil of wire near a magnet, using wind, steam or falling water.</li>
-    <li><strong>A dynamic microphone</strong>, which is a tiny generator. Your voice moves a coil near a magnet and a voltage appears.</li>
+    <li><strong>A dynamic microphone</strong>, which works like a tiny generator. Your voice moves a coil near a magnet and makes a voltage.</li>
   </ul>
 <figure>
 <div class="scroll"><svg viewBox="0 0 620 214" role="img" aria-label="A lifted bucket, a battery and a microphone all take energy from somewhere else and store or pass it on.">
@@ -185,66 +222,66 @@
 </svg></div>
 <figcaption>A lifted bucket, a battery and a microphone all take energy from somewhere else and store or pass it on.</figcaption>
 </figure>
-  <p>There isn't much energy in a voice, and only a little of it reaches the mic. So the voltage from a mic is tiny. That's why we need preamps.</p>
+  <p>There isn't much energy in a voice, and only a little of it reaches the mic. So the voltage from a mic is tiny, and it needs a preamp.</p>
 </section>
 <section id="loop">
   <h2>It has to be a loop</h2>
   <p>A battery works like a pump. It lifts charge up, the charge flows round doing work, and it comes back to be lifted again. Cut the loop anywhere and everything stops.</p>
-  <p>The charge comes back. The energy doesn't. In water terms, you get all the water back at the bottom, but it's lost its height. In a circuit, it's lost its voltage.</p>
+  <p>The charge comes back, but it's left its energy behind. In water terms, all the water reaches the bottom but it's lost its height. In a circuit, the charge has lost its voltage.</p>
 <figure>
 <div class="scroll"><svg viewBox="0 0 620 254" role="img" aria-label="Water gives up height in stages and arrives at the bottom with nothing left. Charge does the same with voltage. The drops add up to the push.">
 <text x="150" y="24" text-anchor="middle" class="sname">the same water, different heights</text><path d="M46 200 V56 H150 V112 H236 V200" class="pipe wide" /><path d="M46 198 V56 H150 V112 H236 V198" class="wflow" /><circle cx="46" cy="140" r="16" class="comp"/><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(46,133) rotate(270)"/><text x="68" y="138" text-anchor="start" class="slbl">the pump</text><text x="68" y="152" text-anchor="start" class="slbl">lifts it</text><g><animateTransform attributeName="transform" type="rotate" from="0 150 86" to="360 150 86" dur="4s" repeatCount="indefinite"/><circle cx="150" cy="86" r="16" class="wheel"/><line x1="166.0" y1="86.0" x2="134.0" y2="86.0" class="comp-line" /><line x1="161.3" y1="97.3" x2="138.7" y2="74.7" class="comp-line" /><line x1="150.0" y1="102.0" x2="150.0" y2="70.0" class="comp-line" /><line x1="138.7" y1="97.3" x2="161.3" y2="74.7" class="comp-line" /><circle cx="150" cy="86" r="4" class="node"/></g><g><animateTransform attributeName="transform" type="rotate" from="0 236 158" to="360 236 158" dur="4s" repeatCount="indefinite"/><circle cx="236" cy="158" r="16" class="wheel"/><line x1="252.0" y1="158.0" x2="220.0" y2="158.0" class="comp-line" /><line x1="247.3" y1="169.3" x2="224.7" y2="146.7" class="comp-line" /><line x1="236.0" y1="174.0" x2="236.0" y2="142.0" class="comp-line" /><line x1="224.7" y1="169.3" x2="247.3" y2="146.7" class="comp-line" /><circle cx="236" cy="158" r="4" class="node"/></g><text x="174" y="76" text-anchor="start" class="slbl">gives up</text><text x="174" y="90" text-anchor="start" class="slbl">some height</text><text x="212" y="156" text-anchor="end" class="slbl">gives up</text><text x="212" y="170" text-anchor="end" class="slbl">the rest</text><rect x="20" y="200" width="268" height="22" class="wfill"/><text x="154" y="242" text-anchor="middle" class="slbl">nothing left to give, but every drop returns</text><line x1="310" y1="20" x2="310" y2="246" class="divr" /><text x="465" y="24" text-anchor="middle" class="sname">the same charge, different voltages</text><line x1="380" y1="122" x2="380" y2="56" class="wire" /><line x1="380" y1="56" x2="510" y2="56" class="wire" /><line x1="510" y1="56" x2="510" y2="72" class="wire" /><line x1="510" y1="114" x2="510" y2="144" class="wire" /><line x1="510" y1="186" x2="510" y2="210" class="wire" /><line x1="510" y1="210" x2="380" y2="210" class="wire" /><line x1="380" y1="210" x2="380" y2="140" class="wire" /><line x1="367" y1="122" x2="393" y2="122" class="comp-line" /><line x1="373" y1="128" x2="387" y2="128" class="comp-line" /><line x1="367" y1="134" x2="393" y2="134" class="comp-line" /><line x1="373" y1="140" x2="387" y2="140" class="comp-line" /><text x="360" y="121" text-anchor="middle" class="sval">+</text><text x="360" y="147" text-anchor="middle" class="sval">&#8722;</text><rect x="497" y="72" width="26" height="42" class="comp"/><text x="534" y="90" text-anchor="start" class="sval">drops 6 V</text><text x="534" y="105" text-anchor="start" class="slbl">&#8594; heat</text><rect x="497" y="144" width="26" height="42" class="comp"/><text x="534" y="162" text-anchor="start" class="sval">drops 3 V</text><text x="534" y="177" text-anchor="start" class="slbl">&#8594; light</text><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(450,56) rotate(0)"/><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(440,210) rotate(180)"/><text x="445" y="46" text-anchor="middle" class="sval">9 V</text><text x="486" y="133" text-anchor="end" class="sval">3 V left</text><text x="445" y="200" text-anchor="middle" class="sval">0 V</text><circle cx="510" cy="129" r="3.5" class="node"/><text x="465" y="240" text-anchor="middle" class="scop">6 V + 3 V = 9 V</text>
 </svg></div>
 <figcaption>Water gives up height in stages and arrives at the bottom with nothing left. Charge does the same with voltage. The drops add up to the push.</figcaption>
 </figure>
-  <p>The voltage that goes missing across each part is called a <em class="term">voltage drop</em>. Add up the drops around the loop and you get back to what the battery gave you.</p>
+  <p>The voltage lost across each part is called a <em class="term">voltage drop</em>. Add up the drops around the loop and you get the battery's voltage.</p>
 </section>
 <section id="power">
   <div class="sechead"><span class="desig">W</span><h2>Power is energy per second</h2></div>
-  <p>Voltage tells you how much energy each bit of charge is carrying. Current tells you how much charge goes past each second. Multiply them and you get energy per second, which is called <em class="term">power</em>. It's measured in <strong>watts (W)</strong>.</p>
+  <p>Voltage is how much energy each bit of charge carries. Current is how much charge goes past each second. Multiply them and you get energy per second, which is called <em class="term">power</em>. It's measured in <strong>watts (W)</strong>.</p>
   <div class="formula">voltage &#215; current = <span class="hl">power</span></div>
-  <p>That energy has to turn into something:</p>
+  <p>That energy turns into something else:</p>
   <ul class="principles">
-    <li><strong>Heat.</strong> Moving charge bumps into the metal's atoms and shakes them, and shaking atoms is what heat is.</li>
-    <li><strong>Movement.</strong> In a speaker, current through a coil near a magnet moves the cone, and the cone moves the air. It's the dynamic mic running backwards.</li>
+    <li><strong>Heat.</strong> Moving charge bumps into the metal's atoms and shakes them. Shaking atoms is heat.</li>
+    <li><strong>Movement.</strong> In a speaker, current through a coil near a magnet moves the cone, and the cone moves the air.</li>
   </ul>
   <p>Most speakers only turn one to five percent of the energy into sound. Nearly all the rest ends up as heat.</p>
 
   <h3 id="kettle">Inside a kettle</h3>
-  <p>A kettle has a coil of wire in the bottom that gets hot. You might expect it to have a lot of resistance. It has very little. Here it is next to an old 60 watt light bulb:</p>
+  <p>You might expect the coil in the bottom of a kettle to have a lot of resistance. It has very little. Here it is next to an old 60 watt light bulb:</p>
   <table>
     <tr><th></th><th>Kettle</th><th>60 W bulb</th></tr>
     <tr><td>Power</td><td>2200 W</td><td>60 W</td></tr>
     <tr><td>Current</td><td>9.6 A</td><td>0.26 A</td></tr>
     <tr><td>Resistance</td><td><strong>24 &#8486;</strong></td><td><strong>880 &#8486;</strong></td></tr>
   </table>
-  <p>They both get the same 230 volts from the wall. The kettle holds the current back less, so more current flows, and more current means more power.</p>
+  <p>They both get 230 volts from the wall. The kettle holds the current back less, so more flows, and more current means more power.</p>
   <details>
-    <summary>Go deeper: why the cord doesn't boil too</summary>
-    <p>The same 9.6 amps goes through the cord and the element. The heat in each one depends on its resistance:</p>
+    <summary>Go deeper: why the cord doesn't get hot too</summary>
+    <p>The same 9.6 amps goes through the cord and the coil. The heat in each one depends on its resistance:</p>
     <div class="formula">heat = current &#215; current &#215; <span class="hl">resistance</span></div>
-    <p>The cord and house wiring come to perhaps 0.1 &#8486;. The element is about 240 times more, so about 99.6% of the heat lands in the water.</p>
+    <p>The cord and house wiring come to perhaps 0.1 &#8486;. The coil has about 240 times more, so about 99.6% of the heat goes into the water.</p>
 <figure>
-<div class="scroll"><svg viewBox="0 0 620 254" role="img" aria-label="The same current passes through cable and element alike. The element has roughly 240 times the resistance of the cable, so nearly all the voltage is dropped there and nearly all the heat ends up in the water.">
+<div class="scroll"><svg viewBox="0 0 620 254" role="img" aria-label="The same current goes through the cord and the coil (marked element here). The coil has roughly 240 times the resistance of the cord, so nearly all the voltage drops there and nearly all the heat goes into the water.">
 <text x="310" y="24" text-anchor="middle" class="sname">where the 230 V is spent</text><line x1="90" y1="70" x2="170" y2="70" class="wire" /><path d="M170 70 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8" class="comp-line" /><line x1="218" y1="70" x2="360" y2="70" class="wire" /><rect x="360" y="48" width="70" height="44" class="comp" style="stroke:#A9662F;stroke-width:2.4"/><path d="M368 70 q5 -20 10 0 t10 0 t10 0 t10 0 t10 0 h4" class="sig" /><line x1="430" y1="70" x2="530" y2="70" class="wire" /><line x1="530" y1="70" x2="530" y2="150" class="wire" /><line x1="530" y1="150" x2="90" y2="150" class="wire" /><line x1="90" y1="150" x2="90" y2="70" class="wire" /><circle cx="90" cy="110" r="14" class="comp"/><path d="M82 110 q4 -9 8 0 t8 0" class="comp-line" /><text x="68" y="108" text-anchor="end" class="sval">230 V</text><text x="68" y="122" text-anchor="end" class="slbl">mains</text><text x="194" y="52" text-anchor="middle" class="sval">wiring 0.1 &#8486;</text><text x="395" y="40" text-anchor="middle" class="scop">element 24 &#8486;</text><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(300,70) rotate(0)"/><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(300,150) rotate(180)"/><text x="310" y="174" text-anchor="middle" class="sval">9.6 A, the same everywhere in the loop</text><text x="40" y="206" text-anchor="start" class="sname">voltage dropped</text><rect x="40" y="214" width="2.3" height="16" fill="#1C2B33"/><rect x="42.3" y="214" width="537.7" height="16" fill="#A9662F"/><text x="40" y="246" text-anchor="start" class="slbl">wiring 0.4%</text><text x="580" y="246" text-anchor="end" class="slbl">element 99.6%</text>
 </svg></div>
-<figcaption>The same current passes through cable and element alike. The element has roughly 240 times the resistance of the cable, so nearly all the voltage is dropped there and nearly all the heat ends up in the water.</figcaption>
+<figcaption>The same current goes through the cord and the coil (marked element here). The coil has roughly 240 times the resistance of the cord, so nearly all the voltage drops there and nearly all the heat goes into the water.</figcaption>
 </figure>
-    <p>If the element were only 0.1 &#8486; too, you'd have a short circuit. The current would try to go past 1000 amps, and a fuse or breaker would cut it off.</p>
-    <p>The element is coiled to fit a long wire in a small space. It's usually nichrome, because a copper wire would have to be far too long and thin.</p>
+    <p>If the coil were only 0.1 &#8486; too, you'd have a short circuit. The current would try to go past 1000 amps, and a fuse or breaker would cut it off.</p>
+    <p>The coil is usually a metal called nichrome. A copper wire would have to be far too long and thin.</p>
   </details>
 </section>
 <section id="ground">
   <div class="sechead"><span class="desig">GND</span><h2>Ground is the zero mark</h2></div>
-  <p>We measure the height of a hill from sea level. We measure the voltages in a circuit from <em class="term">ground</em>. It's the point we call 0 volts, and it's usually the path the current takes home.</p>
+  <p>We measure the height of a hill from sea level. We measure the voltages in a circuit from <em class="term">ground</em>. It's the point we call 0 volts, and it's usually the path the current takes back.</p>
 <figure>
 <div class="scroll"><svg viewBox="0 0 620 218" role="img" aria-label="Left: the pump lifts water above sea level, it does some work on the way down, and it returns to the sea. Right: the same loop as a circuit. The three stacked lines are the symbol for ground.">
 <text x="150" y="24" text-anchor="middle" class="sname">the pump and the sea</text><rect x="20" y="168" width="268" height="24" class="wfill"/><text x="154" y="208" text-anchor="middle" class="slbl">sea level = zero</text><path d="M56 168 V56 H230 V168" class="pipe wide" /><path d="M56 166 V56 H230 V166" class="wflow" /><circle cx="56" cy="118" r="16" class="comp"/><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(56,111) rotate(270)"/><text x="80" y="122" text-anchor="start" class="slbl">pump</text><g><animateTransform attributeName="transform" type="rotate" from="0 230 108" to="360 230 108" dur="4s" repeatCount="indefinite"/><circle cx="230" cy="108" r="20" class="wheel"/><line x1="250.0" y1="108.0" x2="210.0" y2="108.0" class="comp-line" /><line x1="244.1" y1="122.1" x2="215.9" y2="93.9" class="comp-line" /><line x1="230.0" y1="128.0" x2="230.0" y2="88.0" class="comp-line" /><line x1="215.9" y1="122.1" x2="244.1" y2="93.9" class="comp-line" /><circle cx="230" cy="108" r="4" class="node"/></g><text x="204" y="112" text-anchor="end" class="slbl">work</text><line x1="310" y1="20" x2="310" y2="214" class="divr" /><text x="465" y="24" text-anchor="middle" class="sname">the battery and ground</text><line x1="380" y1="104" x2="380" y2="56" class="wire" /><line x1="380" y1="56" x2="550" y2="56" class="wire" /><line x1="550" y1="56" x2="550" y2="90" class="wire" /><path d="M550 90 v4 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-8 4 v0" class="comp-line" /><line x1="550" y1="134" x2="550" y2="166" class="wire" /><line x1="550" y1="166" x2="380" y2="166" class="wire" /><line x1="380" y1="166" x2="380" y2="122" class="wire" /><line x1="367" y1="104" x2="393" y2="104" class="comp-line" /><line x1="373" y1="110" x2="387" y2="110" class="comp-line" /><line x1="367" y1="116" x2="393" y2="116" class="comp-line" /><line x1="373" y1="122" x2="387" y2="122" class="comp-line" /><text x="360" y="103" text-anchor="middle" class="sval">+</text><text x="360" y="129" text-anchor="middle" class="sval">&#8722;</text><line x1="465" y1="166" x2="465" y2="178" class="wire" /><line x1="452" y1="178" x2="478" y2="178" class="comp-line" /><line x1="457" y1="183" x2="473" y2="183" class="comp-line" /><line x1="462" y1="188" x2="468" y2="188" class="comp-line" /><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(470,56) rotate(0)"/><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(520,166) rotate(180)"/><text x="465" y="46" text-anchor="middle" class="sval">9 V</text><text x="570" y="116" text-anchor="start" class="slbl">work</text><text x="484" y="190" text-anchor="start" class="slbl">ground = 0 V</text>
 </svg></div>
 <figcaption>Left: the pump lifts water above sea level, it does some work on the way down, and it returns to the sea. Right: the same loop as a circuit. The three stacked lines are the symbol for ground.</figcaption>
 </figure>
-  <h3>A leak on purpose</h3>
-  <p>Give water two ways down and it takes both. More goes through the wide one and a trickle goes through the narrow one. Current does the same.</p>
+  <h3>Sending some to ground</h3>
+  <p>Give water two ways down and it takes both. More goes through the wide one and less through the narrow one. Current does the same.</p>
   <p>So if you connect part of a circuit to ground, some of the current goes that way and the rest carries on. The smaller the resistance to ground, the more you lose. The volume and tone knobs on a guitar both work like this.</p>
 <figure>
 <div class="scroll"><svg viewBox="0 0 620 218" role="img" aria-label="Left: a branch down to the sea takes some of the flow. Right: a resistor to ground takes a chosen share of the current.">
@@ -254,18 +291,19 @@
 </figure>
   <div class="leak">
     <p class="lh">Ground and earth</p>
-    <p>People swap these words around, but they do different jobs. Ground is the zero mark in a circuit. A guitar has a ground, and it never touches the planet.</p>
-    <p>The earth wire in your house is there to keep you safe. It connects the metal case of an appliance back to the switchboard. If a live wire touches the case, a lot of current flows down the earth wire at once and trips the breaker. Never cut or disconnect an earth to get rid of a hum.</p>
+    <p>People mix these words up, but they do different jobs. Ground is the zero mark in a circuit. A guitar has a ground, and it isn't connected to the planet.</p>
+    <p>The earth wire in your house keeps you safe. It connects the metal case of an appliance back to the switchboard. If a live wire touches the case, a lot of current flows down the earth wire at once and trips the breaker. Never cut or disconnect an earth to get rid of a hum.</p>
   </div>
 </section>
 <section class="try">
   <h2>Try it</h2>
-  <p>Unplug your kettle, make sure it's empty and cool, and look for the label underneath. Divide the watts by the volts and you've got the current in amps. 2200 &#247; 230 is about 9.6. Do the same with a phone charger or an amp. You don't need to open anything.</p>
+  <p>Unplug your kettle, make sure it's empty and cool, and look for the label underneath. Divide the watts by the volts to get the current in amps. 2200 &#247; 230 is about 9.6. Do the same with a phone charger or an amp. You don't need to open anything.</p>
 </section>
 <div class="take"><p class="lh">Take this with you</p><p>The charge goes round and comes back. The energy gets left behind as heat, movement or sound.</p></div>
 
-<footer><div class="pn"><a href="lesson-2-voltage-current-resistance.html">&#8592; Lesson 2: Voltage, current and resistance</a><a href="lessons.html">All lessons</a><a href="lesson-4-sound-becomes-signal.html">Lesson 4: How sound becomes a signal &#8594;</a></div></footer>
-</div>
+<nav class="pn" aria-label="Lessons"><a href="lesson-2-voltage-current-resistance.html">&#8592; Lesson 2: Voltage, current and resistance</a><a href="lessons.html">All lessons</a><a href="lesson-4-sound-becomes-signal.html">Lesson 4: How sound becomes a signal &#8594;</a></nav>
+</main>
+<footer class="foot"><div><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer>
 <script>
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());
 </script>

@@ -7,7 +7,7 @@
 <meta name="description" content="Thirteen short lessons on audio electronics, from a voice to a recording.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Caprasimo&family=Poppins:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
@@ -157,24 +157,63 @@
   .eyebrow a{color:inherit;text-underline-offset:4px}
   .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
-  section{margin:36px 0}
+:root{--copper:#A3431F;--teal:#17443B;--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--blush:#F6DDD1}
+body{padding:0;color:#2B1A16;--ink:#2B1A16;--ink-soft:#665650}
+.wrap{max-width:900px;padding:0 20px 72px}
+h1,section>h2,.try h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;text-wrap:balance}
+.top{background:var(--pink);color:var(--deep);padding:0 20px;overflow:hidden}
+.top nav{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:22px 0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.top nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav [aria-current]{border-color:currentColor}
+.top nav .home{font:400 21px/1.3 Caprasimo,"Cooper Black",Poppins,serif;margin-right:auto;border:0}
+.top .t{max-width:860px;margin:auto;padding:clamp(28px,5vw,60px) 0 0}
+.top .n{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;margin:0 0 10px}
+.top h1{font-size:clamp(44px,8.6vw,88px);line-height:.98;margin:0 0 18px}
+.top .lede{color:var(--deep);font-size:22px;line-height:1.4}
+.top .sig-line{display:block;height:26px;margin:34px 0 26px;overflow:visible}
+.top .pipe{stroke:var(--deep);opacity:.35}.top .wflow{stroke:var(--deep)}
+section>h2{font-size:clamp(28px,4vw,36px);line-height:1.1;border:0;padding:0;margin:0 0 12px}
+section{margin:60px 0}
+.lh{font:500 15px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+.try{background:var(--teal);color:var(--blush);border:0;border-radius:6px;padding:14px 28px 16px}
+.try h2{font-size:28px;padding:10px 0 0;margin:0}
+.take{background:var(--mustard);color:var(--deep);border:0;padding:14px 28px 10px}
+.take p:last-child{font-size:24px}
+.x{border:0;margin-top:48px;padding:0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.pn>span:empty{display:none}
+.foot{background:var(--deep);color:var(--blush);padding:34px 20px;font:400 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 32px}.foot span{margin-right:auto}.foot a{color:inherit;text-underline-offset:.2em}
+@media(max-width:480px){.top nav{gap:4px 16px;font-size:15px}.top nav .home{font-size:18px}}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.try a,.take a{color:inherit}
+.sechead{border:0;padding:0;margin:0 0 12px}.sechead h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;font-size:clamp(28px,4vw,36px);line-height:1.1}
+.desig{background:var(--deep)}
+.play{background:var(--deep);color:var(--blush);border-radius:30px;font:500 16px/1.2 Poppins,"Century Gothic",sans-serif;padding:12px 26px}
+.hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
+summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
+.wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot,.top{margin:0;border:0}.top{padding-bottom:0}
+@media(max-width:480px){.top h1{font-size:40px}}
+
+  section{margin:52px 0}
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:16px 0 0}
   .card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;color:var(--ink);text-decoration:none}
   .card:hover{border-color:var(--teal)}
-  .card strong{font-family:"Archivo",sans-serif;font-size:18px;line-height:1.25;margin:4px 0 6px}
+  .card strong{font:400 21px Caprasimo,"Cooper Black",Poppins,serif;line-height:1.25;margin:4px 0 6px}
   .num{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--copper)}
   .ld{font-size:16px;line-height:1.45;color:var(--ink-soft)}
   .pl{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--teal);margin-top:auto;padding-top:10px}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <p class="eyebrow"><a href="index.html">Hands on Tone</a></p>
-  <h1>How audio electronics works</h1>
-  <p class="lede">Thirteen short lessons that follow a sound from a voice to a recording. Start at the top if it's all new, or go straight to the one you need.</p>
+<header class="top">
+<nav aria-label="Main"><a class="home" href="index.html">Hands on Tone</a><a href="lessons.html" aria-current="page">Lessons</a><a href="the-lagoon.html">The Lagoon</a></nav>
+<div class="t"><h1>How audio electronics works</h1><p class="lede">Thirteen short lessons that follow a sound from a voice to a recording. If it's all new, start at the top.</p>
+<svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg></div>
 </header>
+<main class="wrap">
 <section><h2>Start</h2><div class="cards"><a class="card" href="lesson-1-follow-a-sound.html"><span class="num">1</span><strong>Follow a sound</strong><span class="ld">From a voice, through the gear, and back out of a speaker.</span></a></div></section><section><h2>Electricity</h2><div class="cards"><a class="card" href="lesson-2-voltage-current-resistance.html"><span class="num">2</span><strong>Voltage, current and resistance</strong><span class="ld">What goes down the cable, and the three things you can say about it.</span></a><a class="card" href="lesson-3-power-loops-ground.html"><span class="num">3</span><strong>Power, loops and ground</strong><span class="ld">Where the energy comes from, where it goes, and what ground means.</span></a><a class="card" href="lesson-4-sound-becomes-signal.html"><span class="num">4</span><strong>How sound becomes a signal</strong><span class="ld">From the air, into a cable, and back out of a speaker.</span><span class="pl">Tones to play</span></a></div></section><section><h2>Shaping a signal</h2><div class="cards"><a class="card" href="lesson-5-sharing-voltage.html"><span class="num">5</span><strong>Sharing voltage</strong><span class="ld">How a volume knob works, and why it matters what you plug into.</span><span class="pl">A knob to turn</span></a><a class="card" href="lesson-6-levels-decibels.html"><span class="num">6</span><strong>Levels and decibels</strong><span class="ld">How we measure loud and quiet, and why mics need a preamp.</span><span class="pl">Tones to play</span></a><a class="card" href="lesson-7-filters.html"><span class="num">7</span><strong>Capacitors, inductors and filters</strong><span class="ld">The two parts that can tell a high note from a low one.</span><span class="pl">Filters to sweep</span></a><a class="card" href="lesson-8-resonance.html"><span class="num">8</span><strong>Resonance</strong><span class="ld">How an EQ makes a bump, and what a wah pedal is doing.</span><span class="pl">A wah to sweep</span></a><a class="card" href="lesson-9-inside-a-guitar.html"><span class="num">9</span><strong>Inside a guitar</strong><span class="ld">What the pickup, the knobs and the cable each do to the tone.</span><span class="pl">A guitar to adjust</span></a></div></section><section><h2>Making it bigger</h2><div class="cards"><a class="card" href="lesson-10-transformers.html"><span class="num">10</span><strong>Transformers and balanced cables</strong><span class="ld">Making a voltage bigger with iron and wire, and keeping the hum out.</span></a><a class="card" href="lesson-11-amplifying.html"><span class="num">11</span><strong>Tubes, transistors and amplifying</strong><span class="ld">How a tiny signal controls a big one.</span></a><a class="card" href="lesson-12-saturation.html"><span class="num">12</span><strong>Saturation and harmonics</strong><span class="ld">What happens when you push it, and why it can sound good.</span><span class="pl">Tones to play</span></a></div></section><section><h2>Recording</h2><div class="cards"><a class="card" href="lesson-13-into-the-computer.html"><span class="num">13</span><strong>Into the computer</strong><span class="ld">Converters, headroom and setting your levels.</span></a></div></section>
-</div>
+</main>
+<footer class="foot"><div><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer>
 </body>
 </html>

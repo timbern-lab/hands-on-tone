@@ -7,7 +7,7 @@
 <meta name="description" content="What goes down the cable, and the three things you can say about it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Caprasimo&family=Poppins:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
@@ -156,34 +156,71 @@
   @media(prefers-reduced-motion:reduce){.hil{animation:none}}
   .eyebrow a{color:inherit;text-underline-offset:4px}
   .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+:root{--copper:#A3431F;--teal:#17443B;--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--blush:#F6DDD1}
+body{padding:0;color:#2B1A16;--ink:#2B1A16;--ink-soft:#665650}
+.wrap{max-width:900px;padding:0 20px 72px}
+h1,section>h2,.try h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;text-wrap:balance}
+.top{background:var(--pink);color:var(--deep);padding:0 20px;overflow:hidden}
+.top nav{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:22px 0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.top nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav [aria-current]{border-color:currentColor}
+.top nav .home{font:400 21px/1.3 Caprasimo,"Cooper Black",Poppins,serif;margin-right:auto;border:0}
+.top .t{max-width:860px;margin:auto;padding:clamp(28px,5vw,60px) 0 0}
+.top .n{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;margin:0 0 10px}
+.top h1{font-size:clamp(44px,8.6vw,88px);line-height:.98;margin:0 0 18px}
+.top .lede{color:var(--deep);font-size:22px;line-height:1.4}
+.top .sig-line{display:block;height:26px;margin:34px 0 26px;overflow:visible}
+.top .pipe{stroke:var(--deep);opacity:.35}.top .wflow{stroke:var(--deep)}
+section>h2{font-size:clamp(28px,4vw,36px);line-height:1.1;border:0;padding:0;margin:0 0 12px}
+section{margin:60px 0}
+.lh{font:500 15px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+.try{background:var(--teal);color:var(--blush);border:0;border-radius:6px;padding:14px 28px 16px}
+.try h2{font-size:28px;padding:10px 0 0;margin:0}
+.take{background:var(--mustard);color:var(--deep);border:0;padding:14px 28px 10px}
+.take p:last-child{font-size:24px}
+.x{border:0;margin-top:48px;padding:0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.pn>span:empty{display:none}
+.foot{background:var(--deep);color:var(--blush);padding:34px 20px;font:400 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 32px}.foot span{margin-right:auto}.foot a{color:inherit;text-underline-offset:.2em}
+@media(max-width:480px){.top nav{gap:4px 16px;font-size:15px}.top nav .home{font-size:18px}}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.try a,.take a{color:inherit}
+.sechead{border:0;padding:0;margin:0 0 12px}.sechead h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;font-size:clamp(28px,4vw,36px);line-height:1.1}
+.desig{background:var(--deep)}
+.play{background:var(--deep);color:var(--blush);border-radius:30px;font:500 16px/1.2 Poppins,"Century Gothic",sans-serif;padding:12px 26px}
+.hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
+summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
+.wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot,.top{margin:0;border:0}.top{padding-bottom:0}
+@media(max-width:480px){.top h1{font-size:40px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <p class="eyebrow"><a href="lessons.html">All lessons</a> &#183; lesson 2</p>
-  <h1>Voltage, current and resistance</h1>
-  <p class="lede">What goes down the cable, and the three things you can say about it.</p>
-  <svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg>
+<header class="top">
+<nav aria-label="Main"><a class="home" href="index.html">Hands on Tone</a><a href="lessons.html" aria-current="true">Lessons</a><a href="the-lagoon.html">The Lagoon</a></nav>
+<div class="t"><p class="n">Lesson 2 of 13</p><h1>Voltage, current and resistance</h1><p class="lede">What goes down the cable, and the three things you can say about it.</p>
+<svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg></div>
 </header>
+<main class="wrap">
 <section>
-  <p>Hit a string on an electric guitar and the amp on the other side of the room makes a sound straight away. Something went down the cable. This lesson is about what that was, and the three things you can say about it: how hard it's pushed, how much of it flows, and what gets in its way.</p>
-  <p>I use water to explain most of it. Water isn't electricity, so I've marked the places where the comparison stops working.</p>
+  <p>Hit a string on an electric guitar and the amp across the room makes a sound straight away. Something went down the cable. There are three things you can say about it: how hard it's pushed, how much of it flows, and what holds it back.</p>
+  <p>I use water to explain most of this. Water isn't electricity, so I've marked where the comparison stops working.</p>
 </section>
 <section id="charge">
   <h2>A wire is like a full pipe</h2>
-  <p>What moves in a wire is called <em class="term">charge</em>. In a copper wire it's carried by <em class="term">electrons</em>, tiny particles that the metal holds loosely enough for them to drift about.</p>
-  <p>The wire is already full of them before you plug anything in, like a pipe that's already full of water. Push water in one end and water comes out the other end straight away. It isn't the water you pushed in. A wave in the ocean is similar. The wave travels for miles and the water stays roughly where it is.</p>
+  <p>What moves in a wire is called <em class="term">charge</em>. In a copper wire it's carried by <em class="term">electrons</em>, tiny particles that can drift through the metal.</p>
+  <p>The wire is full of them before you plug anything in, like a pipe that's already full of water. Push water in one end and water comes out the other end straight away. It isn't the same water you pushed in.</p>
 <figure>
-<div class="scroll"><svg viewBox="0 0 620 204" role="img" aria-label="Push a full pipe and something comes out the far end at once, but not what you pushed in. A wave crosses miles of ocean while the water stays roughly where it was.">
+<div class="scroll"><svg viewBox="0 0 620 204" role="img" aria-label="Push a full pipe and water comes out the far end at once. A wave crosses an ocean in the same way, while the water stays roughly where it was.">
 <text x="150" y="24" text-anchor="middle" class="sname">a full pipe</text><rect x="40" y="62" width="220" height="34" class="wfill"/><line x1="40" y1="62" x2="260" y2="62" class="pipe" /><line x1="40" y1="96" x2="260" y2="96" class="pipe" /><path d="M46 79 H256" class="wflow pale" /><polygon points="0,0 -11,-5 -11,5" class="arrc" transform="translate(30,79) rotate(0)"/><polygon points="0,0 -11,-5 -11,5" class="arrw" transform="translate(280,79) rotate(0)"/><text x="12" y="120" text-anchor="start" class="slbl">push here</text><text x="296" y="120" text-anchor="end" class="slbl">out at once</text><text x="150" y="150" text-anchor="middle" class="scop">not the water you pushed in</text><line x1="310" y1="20" x2="310" y2="166" class="divr" /><text x="465" y="24" text-anchor="middle" class="sname">a wave in the ocean</text><defs><clipPath id="sea"><rect x="330" y="50" width="270" height="70"/></clipPath></defs><g clip-path="url(#sea)"><path d="M234 80 q12 -16 24 0 t24 0 q12 -16 24 0 t24 0 q12 -16 24 0 t24 0 q12 -16 24 0 t24 0 q12 -16 24 0 t24 0 q12 -16 24 0 t24 0 q12 -16 24 0 t24 0 q12 -16 24 0 t24 0 q12 -16 24 0 t24 0 V120 H234 Z" class="wfill"><animateTransform attributeName="transform" type="translate" values="0 0;48 0" dur="1.8s" repeatCount="indefinite"/></path></g><circle cx="426" cy="80" r="7" class="comp"><animate attributeName="cy" values="80;88;80;72;80" dur="1.8s" repeatCount="indefinite"/></circle><text x="426" y="56" text-anchor="middle" class="slbl">the cork bobs</text><text x="594" y="56" text-anchor="end" class="slbl">wave travels</text><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(600,64) rotate(0)"/><line x1="530" y1="64" x2="590" y2="64" class="wire" /><text x="465" y="150" text-anchor="middle" class="scop">the water stays put</text><text x="310" y="192" text-anchor="middle" class="slbl">a signal in a wire behaves like this, and so does sound</text>
 </svg></div>
-<figcaption>Push a full pipe and something comes out the far end at once, but not what you pushed in. A wave crosses miles of ocean while the water stays roughly where it was.</figcaption>
+<figcaption>Push a full pipe and water comes out the far end at once. A wave crosses an ocean in the same way, while the water stays roughly where it was.</figcaption>
 </figure>
-  <p>The electrons themselves are slow. In an ordinary wire they drift at a fraction of a millimetre per second, slower than a snail. The push is what's fast.</p>
-  <p>A bicycle chain works like this too. Press the pedal and the back wheel turns at once. Each link only moves a little, but the whole chain moves together.</p>
+  <p>The electrons themselves are slow. In an ordinary wire they drift less than a millimetre a second. The push is what travels fast.</p>
+  <p>A bicycle chain is similar. Press the pedal and the back wheel turns at once, though each link only moves a little.</p>
 <figure>
-    <div class="scroll"><svg viewBox="0 0 620 196" role="img" aria-label="No link has to travel from pedal to wheel before the wheel turns. The whole chain moves together.">
+    <div class="scroll"><svg viewBox="0 0 620 196" role="img" aria-label="Each link only moves a little. The whole chain moves together.">
       <circle cx="150" cy="106" r="42" fill="none" class="comp-line"/>
       <circle cx="150" cy="106" r="8" class="comp"/>
       <circle cx="440" cy="106" r="26" fill="none" class="comp-line"/>
@@ -199,29 +236,29 @@
       <text x="310" y="110" text-anchor="middle" class="scop">no link has to arrive first</text>
       <text x="310" y="190" text-anchor="middle" class="slbl">each link moves a little &#183; the whole loop moves together</text>
     </svg></div>
-    <figcaption>No link has to travel from pedal to wheel before the wheel turns. The whole chain moves together.</figcaption>
+    <figcaption>Each link only moves a little. The whole chain moves together.</figcaption>
   </figure>
 </section>
 <section id="polarity">
   <h2>Positive and negative</h2>
   <p>Charge comes in two kinds, positive and negative. Opposites attract and likes repel, like the ends of a magnet.</p>
-  <p>A battery piles up spare electrons at one end, marked <strong>&#8722;</strong>, and leaves the other end short of them, marked <strong>+</strong>. The electrons at the crowded end push each other away and get pulled toward the empty end. Give them a path and they'll go.</p>
+  <p>A battery has spare electrons at one end, marked <strong>&#8722;</strong>, and is short of them at the other, marked <strong>+</strong>. The spare ones push each other away and get pulled toward the + end. Give them a path and they'll go.</p>
 <figure>
-<div class="scroll"><svg viewBox="0 0 620 222" role="img" aria-label="Like charges repel, opposite charges attract. A battery makes one end crowded and the other empty, and that difference is the push.">
+<div class="scroll"><svg viewBox="0 0 620 222" role="img" aria-label="Like charges repel, opposite charges attract. A battery keeps one end crowded and the other short, and that difference is the push.">
 <text x="150" y="24" text-anchor="middle" class="sname">the rule</text><circle cx="110" cy="62" r="14" class="neg"/><text x="110" y="67" text-anchor="middle" class="onc">&#8722;</text><circle cx="190" cy="62" r="14" class="neg"/><text x="190" y="67" text-anchor="middle" class="onc">&#8722;</text><line x1="94" y1="62" x2="72" y2="62" class="wire" /><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(66,62) rotate(180)"/><line x1="206" y1="62" x2="228" y2="62" class="wire" /><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(234,62) rotate(0)"/><text x="150" y="98" text-anchor="middle" class="slbl">alike: push apart</text><circle cx="90" cy="140" r="14" class="pos"/><text x="90" y="145" text-anchor="middle" class="onc">+</text><circle cx="210" cy="140" r="14" class="neg"/><text x="210" y="145" text-anchor="middle" class="onc">&#8722;</text><line x1="106" y1="140" x2="130" y2="140" class="wire" /><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(136,140) rotate(0)"/><line x1="194" y1="140" x2="170" y2="140" class="wire" /><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(164,140) rotate(180)"/><text x="150" y="176" text-anchor="middle" class="slbl">opposite: pull together</text><line x1="310" y1="20" x2="310" y2="210" class="divr" /><text x="465" y="24" text-anchor="middle" class="sname">why a battery pushes</text><rect x="340" y="44" width="90" height="120" rx="4" class="comp"/><rect x="500" y="44" width="90" height="120" rx="4" class="comp"/><text x="385" y="64" text-anchor="middle" class="sval">crowded</text><text x="545" y="64" text-anchor="middle" class="sval">empty</text><g class="neg"><circle cx="358" cy="82" r="6"/><circle cx="380" cy="80" r="6"/><circle cx="404" cy="84" r="6"/><circle cx="364" cy="102" r="6"/><circle cx="388" cy="100" r="6"/><circle cx="412" cy="104" r="6"/><circle cx="356" cy="122" r="6"/><circle cx="382" cy="124" r="6"/><circle cx="406" cy="122" r="6"/><circle cx="370" cy="144" r="6"/><circle cx="398" cy="144" r="6"/><circle cx="545" cy="122" r="6"/></g><line x1="436" y1="104" x2="484" y2="104" class="wire" /><polygon points="0,0 -11,-5 -11,5" class="arrc" transform="translate(494,104) rotate(0)"/><text x="465" y="92" text-anchor="middle" class="slbl">they want</text><text x="465" y="122" text-anchor="middle" class="slbl">to go</text><text x="385" y="182" text-anchor="middle" class="sval">&#8722; terminal</text><text x="545" y="182" text-anchor="middle" class="sval">+ terminal</text><text x="465" y="208" text-anchor="middle" class="scop">the difference is the push</text>
 </svg></div>
-<figcaption>Like charges repel, opposite charges attract. A battery makes one end crowded and the other empty, and that difference is the push.</figcaption>
+<figcaption>Like charges repel, opposite charges attract. A battery keeps one end crowded and the other short, and that difference is the push.</figcaption>
 </figure>
   <div class="leak">
     <p class="lh">Where it stops being like water</p>
-    <p>There's no positive and negative water. This part is purely electrical.</p>
-    <p>Circuit diagrams show current flowing from + to &#8722;, but the electrons go from &#8722; to +. Benjamin Franklin picked a direction long before anyone knew about electrons, and it stuck. The sums work either way. The arrows in these lessons follow the diagrams.</p>
+    <p>There's no positive and negative water.</p>
+    <p>Circuit diagrams show current going from + to &#8722;, but electrons go from &#8722; to +. The direction was chosen before anyone knew about electrons, and it stuck. The sums work either way. The arrows in these lessons follow the diagrams.</p>
   </div>
 </section>
 <section id="voltage">
   <div class="sechead"><span class="desig">V</span><h2>Voltage is the push</h2></div>
   <p>Put a tank of water up high and the water pushes to get down. The higher the tank, the harder the push. Voltage is like that push, and it's measured in <strong>volts (V)</strong>. A 9 volt battery pushes harder than a 1.5 volt one.</p>
-  <p>It's always a difference between two places. A tank is only high compared to the ground below it, and the + end of a battery is only high compared to the &#8722; end.</p>
+  <p>Voltage is always a difference between two places. A tank is only high compared to the ground below it. The + end of a battery is only high compared to the &#8722; end.</p>
 <figure>
 <div class="scroll"><svg viewBox="0 0 620 212" role="img" aria-label="Left: the taller tank pushes its water out further. Right: a battery holds its push as a difference between + and &#8722;, whether or not anything is connected.">
 <text x="150" y="24" text-anchor="middle" class="sname">higher water, harder push</text><rect x="40" y="52" width="58" height="112" class="wfill"/><path d="M40 44 V164 H98 V44" class="pipe" /><line x1="20" y1="176" x2="292" y2="176" class="pipe" /><path d="M98 156 q74 -2 86 20" class="wflow" /><text x="69" y="38" text-anchor="middle" class="slbl">high</text><rect x="40" y="164" width="58" height="12" class="stand"/><rect x="206" y="164" width="40" height="12" class="stand"/><rect x="206" y="140" width="40" height="24" class="wfill"/><path d="M206 132 V164 H246 V132" class="pipe" /><path d="M246 156 q22 2 26 20" class="wflow" /><text x="226" y="124" text-anchor="middle" class="slbl">low</text><text x="150" y="200" text-anchor="middle" class="scop">same water, different height</text><line x1="310" y1="20" x2="310" y2="206" class="divr" /><text x="465" y="24" text-anchor="middle" class="sname">a battery on a shelf</text><rect x="425" y="62" width="80" height="94" rx="5" class="comp"/><rect x="452" y="52" width="26" height="10" class="comp"/><text x="465" y="82" text-anchor="middle" class="sval">+</text><text x="465" y="114" text-anchor="middle" class="sname">9 V</text><text x="465" y="148" text-anchor="middle" class="sval">&#8722;</text><line x1="526" y1="62" x2="526" y2="156" class="wire" /><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(526,58) rotate(270)"/><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(526,160) rotate(90)"/><text x="538" y="106" text-anchor="start" class="slbl">the</text><text x="538" y="120" text-anchor="start" class="slbl">difference</text><line x1="400" y1="166" x2="530" y2="166" class="pipe" /><text x="465" y="200" text-anchor="middle" class="scop">full push, nothing flowing</text>
@@ -232,30 +269,29 @@
 </section>
 <section id="current">
   <div class="sechead"><span class="desig">I</span><h2>Current is the flow</h2></div>
-  <p>Open the tap and water moves. How much goes past each second is the flow. For charge, that's called current, and it's measured in <strong>amps (A)</strong>.</p>
-  <p>Voltage is the cause and current is the result.</p>
+  <p>Open a tap and water moves. How much goes past each second is the flow. For charge, that's called current, and it's measured in <strong>amps (A)</strong>.</p>
 <figure>
 <div class="scroll"><svg viewBox="0 0 620 200" role="img" aria-label="Left: a paddle wheel dipped in the stream shows how much is flowing. Right: current leaves the battery, goes round the loop and returns, and it's the same at every point.">
 <text x="150" y="24" text-anchor="middle" class="sname">how much passes each second</text><rect x="24" y="80" width="252" height="34" class="pipefill"/><line x1="24" y1="80" x2="276" y2="80" class="pipe" /><line x1="24" y1="114" x2="276" y2="114" class="pipe" /><path d="M28 104 H272" class="wflow" /><g><animateTransform attributeName="transform" type="rotate" from="360 150 80" to="0 150 80" dur="4s" repeatCount="indefinite"/><circle cx="150" cy="80" r="26" class="wheel"/><line x1="176.0" y1="80.0" x2="124.0" y2="80.0" class="comp-line" /><line x1="168.4" y1="98.4" x2="131.6" y2="61.6" class="comp-line" /><line x1="150.0" y1="106.0" x2="150.0" y2="54.0" class="comp-line" /><line x1="131.6" y1="98.4" x2="168.4" y2="61.6" class="comp-line" /><circle cx="150" cy="80" r="4" class="node"/></g><polygon points="0,0 -11,-5 -11,5" class="arrw" transform="translate(292,97) rotate(0)"/><text x="150" y="140" text-anchor="middle" class="slbl">the stream turns the wheel</text><text x="150" y="170" text-anchor="middle" class="scop">faster flow, faster wheel</text><line x1="310" y1="20" x2="310" y2="190" class="divr" /><text x="465" y="24" text-anchor="middle" class="sname">the same current all the way round</text><line x1="380" y1="88" x2="380" y2="52" class="wire" /><line x1="380" y1="52" x2="550" y2="52" class="wire" /><line x1="550" y1="52" x2="550" y2="76" class="wire" /><path d="M550 76 v4 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-8 4 v0" class="comp-line" /><line x1="550" y1="120" x2="550" y2="146" class="wire" /><line x1="550" y1="146" x2="380" y2="146" class="wire" /><line x1="380" y1="146" x2="380" y2="106" class="wire" /><line x1="367" y1="88" x2="393" y2="88" class="comp-line" /><line x1="373" y1="94" x2="387" y2="94" class="comp-line" /><line x1="367" y1="100" x2="393" y2="100" class="comp-line" /><line x1="373" y1="106" x2="387" y2="106" class="comp-line" /><text x="360" y="87" text-anchor="middle" class="sval">+</text><text x="360" y="113" text-anchor="middle" class="sval">&#8722;</text><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(470,52) rotate(0)"/><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(460,146) rotate(180)"/><text x="465" y="42" text-anchor="middle" class="slbl">0.01 A</text><text x="465" y="164" text-anchor="middle" class="slbl">0.01 A</text><text x="570" y="102" text-anchor="start" class="slbl">load</text><text x="465" y="186" text-anchor="middle" class="scop">what leaves comes back</text>
 </svg></div>
 <figcaption>Left: a paddle wheel dipped in the stream shows how much is flowing. Right: current leaves the battery, goes round the loop and returns, and it's the same at every point.</figcaption>
 </figure>
-  <p>In a simple loop the current is the same all the way round. It doesn't get used up on the way. What does get used up is energy, and that's the next lesson.</p>
+  <p>In a simple loop the current is the same all the way round. It doesn't get used up. Energy does, and that's in <a href="lesson-3-power-loops-ground.html">lesson 3</a>.</p>
 </section>
 <section id="resistance">
   <div class="sechead"><span class="desig">R</span><h2>Resistance is the squeeze</h2></div>
-  <p>Pinch a hose and less water gets through. Resistance does that to current. It's measured in <strong>ohms (&#8486;)</strong>, and a part made to do it on purpose is called a <em class="term">resistor</em>.</p>
+  <p>Pinch a hose and less water gets through. Resistance does that to current. It's measured in <strong>ohms (&#8486;)</strong>, and a part made to do it is called a <em class="term">resistor</em>.</p>
 <figure>
 <div class="scroll"><svg viewBox="0 0 620 208" role="img" aria-label="Left: a narrow section chokes the flow. Right: a resistor does that to current. 9 &#247; 900 = 0.01, and 9 &#247; 9000 = 0.001.">
 <text x="150" y="24" text-anchor="middle" class="sname">same push, narrower pipe</text><path d="M24 50 H276 V84 H24 Z" class="pipefill" stroke='none'/><line x1="24" y1="50" x2="276" y2="50" class="pipe" /><line x1="24" y1="84" x2="276" y2="84" class="pipe" /><path d="M28 60 H272" class="wflow fast" /><path d="M28 74 H272" class="wflow fast" /><text x="150" y="102" text-anchor="middle" class="slbl">wide: plenty flows</text><path d="M24 122 H108 L126 136 H174 L192 122 H276 V156 H192 L174 142 H126 L108 156 H24 Z" class="pipefill" stroke='none'/><path d="M24 122 H108 L126 136 H174 L192 122 H276" class="pipe" /><path d="M24 156 H108 L126 142 H174 L192 156 H276" class="pipe" /><path d="M28 139 H272" class="wflow slow thin" /><text x="150" y="176" text-anchor="middle" class="slbl">pinched: a trickle</text><line x1="310" y1="20" x2="310" y2="200" class="divr" /><text x="465" y="24" text-anchor="middle" class="sname">same battery, bigger resistor</text><line x1="350" y1="68" x2="390" y2="68" class="wire" /><path d="M390 68 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8" class="comp-line" /><line x1="438" y1="68" x2="490" y2="68" class="wire" /><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(494,68) rotate(0)"/><text x="414" y="50" text-anchor="middle" class="sval">900 &#8486;</text><text x="506" y="72" text-anchor="start" class="sval">0.01 A</text><text x="342" y="72" text-anchor="end" class="sval">9 V</text><line x1="350" y1="130" x2="390" y2="130" class="wire" /><path d="M390 130 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8" class="comp-line" /><line x1="438" y1="130" x2="490" y2="130" class="wire" /><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(494,130) rotate(0)"/><text x="414" y="112" text-anchor="middle" class="sval">9000 &#8486;</text><text x="506" y="134" text-anchor="start" class="sval">0.001 A</text><text x="342" y="134" text-anchor="end" class="sval">9 V</text><text x="465" y="190" text-anchor="middle" class="scop">10 times the squeeze, a tenth of the flow</text>
 </svg></div>
 <figcaption>Left: a narrow section chokes the flow. Right: a resistor does that to current. 9 &#247; 900 = 0.01, and 9 &#247; 9000 = 0.001.</figcaption>
 </figure>
-  <p>Push harder and more flows. Squeeze tighter and less flows. That's <em class="term">Ohm's law</em>, and nearly everything else in these lessons uses it:</p>
+  <p>Push harder and more flows. Squeeze tighter and less flows. That's <em class="term">Ohm's law</em>:</p>
   <div class="formula">flow = push &#247; squeeze &nbsp;&nbsp;&nbsp; <span class="hl">I = V / R</span></div>
   <h3>The two extremes</h3>
-  <p>With almost no resistance, a huge current flows. That's a <strong>short circuit</strong>, and it's like a pipe ripped wide open.</p>
-  <p>With a gap in the wire, nothing flows. That's an <strong>open circuit</strong>, and it's like a tap turned off. A switch is a gap you can open and close.</p>
+  <p>With almost no resistance, a huge current flows. That's a <strong>short circuit</strong>, like a pipe ripped open.</p>
+  <p>With a gap in the wire, nothing flows. That's an <strong>open circuit</strong>, like a tap turned off. A switch is a gap you can open and close.</p>
 <figure>
 <div class="scroll"><svg viewBox="0 0 620 184" role="img" aria-label="Left: a bare wire straight across the battery. Right: a switch left open. However much voltage is waiting behind the gap, no current flows.">
 <text x="150" y="24" text-anchor="middle" class="sname">short circuit</text><line x1="80" y1="88" x2="80" y2="56" class="wire" /><path d="M80 56 H220 V138 H80 V106" class="wire" /><line x1="67" y1="88" x2="93" y2="88" class="comp-line" /><line x1="73" y1="94" x2="87" y2="94" class="comp-line" /><line x1="67" y1="100" x2="93" y2="100" class="comp-line" /><line x1="73" y1="106" x2="87" y2="106" class="comp-line" /><text x="60" y="87" text-anchor="middle" class="sval">+</text><text x="60" y="113" text-anchor="middle" class="sval">&#8722;</text><path d="M94 56 H220 V138 H94" class="cur" /><polygon points="0,0 -11,-5 -11,5" class="arrc" transform="translate(158,56) rotate(0)"/><polygon points="0,0 -11,-5 -11,5" class="arrc" transform="translate(142,138) rotate(180)"/><text x="156" y="101" text-anchor="middle" class="slbl">no squeeze</text><text x="150" y="166" text-anchor="middle" class="scop">a flood</text><line x1="310" y1="20" x2="310" y2="176" class="divr" /><text x="465" y="24" text-anchor="middle" class="sname">open circuit</text><line x1="395" y1="88" x2="395" y2="56" class="wire" /><line x1="395" y1="56" x2="448" y2="56" class="wire" /><line x1="448" y1="56" x2="476" y2="38" class="wire" /><line x1="482" y1="56" x2="535" y2="56" class="wire" /><path d="M535 56 V138 H395 V106" class="wire" /><line x1="382" y1="88" x2="408" y2="88" class="comp-line" /><line x1="388" y1="94" x2="402" y2="94" class="comp-line" /><line x1="382" y1="100" x2="408" y2="100" class="comp-line" /><line x1="388" y1="106" x2="402" y2="106" class="comp-line" /><text x="375" y="87" text-anchor="middle" class="sval">+</text><text x="375" y="113" text-anchor="middle" class="sval">&#8722;</text><circle cx="448" cy="56" r="3.5" class="node"/><circle cx="482" cy="56" r="3.5" class="node"/><text x="465" y="78" text-anchor="middle" class="slbl">a gap</text><text x="465" y="166" text-anchor="middle" class="scop">nothing flows</text>
@@ -265,13 +301,14 @@
 </section>
 <section class="try">
   <h2>Try it</h2>
-  <p>Make a small hole near the bottom of a plastic bottle and fill it up over the sink with the lid off. While it's full, the water shoots out a long way. As the level drops, the jet gets weaker, because there's less push.</p>
-  <p>Fill it again and half cover the hole. The push is the same as before, but less water gets out. You've added resistance.</p>
+  <p>Make a small hole near the bottom of a plastic bottle and fill it over the sink with the lid off. The water shoots out a long way at first. As the level drops the jet gets weaker, because there's less push.</p>
+  <p>Fill it again and half cover the hole. The push is the same, but less water gets out. You've added resistance.</p>
 </section>
 <div class="take"><p class="lh">Take this with you</p><p>Voltage pushes, current flows, resistance holds it back.</p></div>
 
-<footer><div class="pn"><a href="lesson-1-follow-a-sound.html">&#8592; Lesson 1: Follow a sound</a><a href="lessons.html">All lessons</a><a href="lesson-3-power-loops-ground.html">Lesson 3: Power, loops and ground &#8594;</a></div></footer>
-</div>
+<nav class="pn" aria-label="Lessons"><a href="lesson-1-follow-a-sound.html">&#8592; Lesson 1: Follow a sound</a><a href="lessons.html">All lessons</a><a href="lesson-3-power-loops-ground.html">Lesson 3: Power, loops and ground &#8594;</a></nav>
+</main>
+<footer class="foot"><div><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer>
 <script>
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());
 </script>

@@ -7,7 +7,7 @@
 <meta name="description" content="From the air, into a cable, and back out of a speaker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Caprasimo&family=Poppins:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
@@ -156,24 +156,60 @@
   @media(prefers-reduced-motion:reduce){.hil{animation:none}}
   .eyebrow a{color:inherit;text-underline-offset:4px}
   .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+:root{--copper:#A3431F;--teal:#17443B;--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--blush:#F6DDD1}
+body{padding:0;color:#2B1A16;--ink:#2B1A16;--ink-soft:#665650}
+.wrap{max-width:900px;padding:0 20px 72px}
+h1,section>h2,.try h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;text-wrap:balance}
+.top{background:var(--pink);color:var(--deep);padding:0 20px;overflow:hidden}
+.top nav{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:22px 0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.top nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav [aria-current]{border-color:currentColor}
+.top nav .home{font:400 21px/1.3 Caprasimo,"Cooper Black",Poppins,serif;margin-right:auto;border:0}
+.top .t{max-width:860px;margin:auto;padding:clamp(28px,5vw,60px) 0 0}
+.top .n{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;margin:0 0 10px}
+.top h1{font-size:clamp(44px,8.6vw,88px);line-height:.98;margin:0 0 18px}
+.top .lede{color:var(--deep);font-size:22px;line-height:1.4}
+.top .sig-line{display:block;height:26px;margin:34px 0 26px;overflow:visible}
+.top .pipe{stroke:var(--deep);opacity:.35}.top .wflow{stroke:var(--deep)}
+section>h2{font-size:clamp(28px,4vw,36px);line-height:1.1;border:0;padding:0;margin:0 0 12px}
+section{margin:60px 0}
+.lh{font:500 15px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+.try{background:var(--teal);color:var(--blush);border:0;border-radius:6px;padding:14px 28px 16px}
+.try h2{font-size:28px;padding:10px 0 0;margin:0}
+.take{background:var(--mustard);color:var(--deep);border:0;padding:14px 28px 10px}
+.take p:last-child{font-size:24px}
+.x{border:0;margin-top:48px;padding:0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.pn>span:empty{display:none}
+.foot{background:var(--deep);color:var(--blush);padding:34px 20px;font:400 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 32px}.foot span{margin-right:auto}.foot a{color:inherit;text-underline-offset:.2em}
+@media(max-width:480px){.top nav{gap:4px 16px;font-size:15px}.top nav .home{font-size:18px}}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.try a,.take a{color:inherit}
+.sechead{border:0;padding:0;margin:0 0 12px}.sechead h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;font-size:clamp(28px,4vw,36px);line-height:1.1}
+.desig{background:var(--deep)}
+.play{background:var(--deep);color:var(--blush);border-radius:30px;font:500 16px/1.2 Poppins,"Century Gothic",sans-serif;padding:12px 26px}
+.hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
+summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
+.wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot,.top{margin:0;border:0}.top{padding-bottom:0}
+@media(max-width:480px){.top h1{font-size:40px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <p class="eyebrow"><a href="lessons.html">All lessons</a> &#183; lesson 4</p>
-  <h1>How sound becomes a signal</h1>
-  <p class="lede">From the air, into a cable, and back out of a speaker.</p>
-  <svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg>
+<header class="top">
+<nav aria-label="Main"><a class="home" href="index.html">Hands on Tone</a><a href="lessons.html" aria-current="true">Lessons</a><a href="the-lagoon.html">The Lagoon</a></nav>
+<div class="t"><p class="n">Lesson 4 of 13</p><h1>How sound becomes a signal</h1><p class="lede">From the air, into a cable, and back out of a speaker.</p>
+<svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg></div>
 </header>
+<main class="wrap">
 <section>
-  <p>Say "one two" into a microphone and your voice comes out of a speaker. In between, it was a voltage in a cable. This lesson is about how a sound turns into a signal and what that signal looks like.</p>
-  <p>You'll need voltage and current from <a href="lesson-2-voltage-current-resistance.html">lesson 2</a>.</p>
+  <p>This lesson is about how a sound turns into a signal, and what that signal looks like. You'll need voltage and current from <a href="lesson-2-voltage-current-resistance.html">lesson 2</a>.</p>
 </section>
 <section id="acdc">
   <h2>One way, or back and forth</h2>
   <p>A battery pushes current one way round a loop, like a pump. That's called <strong>direct current</strong>, or <em class="term">DC</em>.</p>
-  <p>Now swap the pump for a piston. It pushes, then pulls, then pushes again. The water never gets anywhere, but it never stops moving. When current does that it's called <strong>alternating current</strong>, or <em class="term">AC</em>. The power in your wall is AC, and so is an audio signal.</p>
+  <p>Swap the pump for a piston and the water goes back and forth instead. It keeps moving but never gets anywhere. When current does that it's called <strong>alternating current</strong>, or <em class="term">AC</em>. The power in your wall is AC, and so is an audio signal.</p>
 <figure>
     <div class="scroll"><svg viewBox="0 0 620 296" role="img" aria-label="DC keeps going in one direction. AC goes forward and back, staying roughly where it started. The graphs show the same two things as voltage over time.">
       <!-- ===== DC ===== -->
@@ -251,7 +287,7 @@
   <h2>A note is a number</h2>
   <p>Pluck the A string on a violin and it swings back and forth 440 times a second. Out one way, back through the middle, out the other way and home is <strong>one cycle</strong>.</p>
   <p>The number of cycles each second is called the <em class="term">frequency</em>, and it's measured in <strong>hertz (Hz)</strong>. So that A is 440 Hz.</p>
-  <p>If you draw where the string is from moment to moment, you get a wave that crosses back and forth over a middle line. Above the line is called positive and below is negative. They're the two directions the string moved.</p>
+  <p>Draw where the string is from moment to moment and you get a wave that crosses back and forth over a middle line. Above the line is called positive and below is negative. They're the two directions the string moved.</p>
 <figure>
     <div class="scroll"><svg viewBox="0 0 620 258" role="img" aria-label="The string swings out, back through the middle, out the other way, and home. Plotted against time that is a wave crossing a centre line.">
       <text x="140" y="24" text-anchor="middle" class="sname">the string</text>
@@ -371,17 +407,16 @@
   </figure>
   <p>In a dynamic mic, the air moves a thin skin called a <em class="term">diaphragm</em>, and the diaphragm moves a coil of wire near a magnet. Move the coil one way and the electrons get pushed one way. Move it back and they get pushed back.</p>
 <figure>
-<div class="scroll"><svg viewBox="0 0 620 218" role="img" aria-label="The coil moves one way, then the other. Electrons are shoved out one wire and back in the other, then reversed. At 440 Hz that back and forth happens 440 times a second.">
+<div class="scroll"><svg viewBox="0 0 620 218" role="img" aria-label="The coil moves one way, then the other. The electrons get pushed one way, then the other. At 440 Hz that back and forth happens 440 times a second.">
 <text x="150" y="24" text-anchor="middle" class="sname">air pushes in</text><rect x="106" y="66" width="26" height="72" class="comp"/><text x="119" y="106" text-anchor="middle" class="sval">M</text><g><animateTransform attributeName="transform" type="translate" values="0 0;-8 0" dur="1.4s" repeatCount="indefinite"/><rect x="186" y="62" width="8" height="80" rx="2" class="comp"/><path d="M186 82 h-12 M186 122 h-12 M174 76 v52 M167 76 v52 M160 76 v52" class="comp-line" /></g><path d="M160 76 V50 H60 M160 128 V156 H60" class="wire" /><circle cx="90.0" cy="50" r="4.5" class="elec"><animate attributeName="cx" values="154;66" dur="1.4s" begin="0s" repeatCount="indefinite"/></circle><circle cx="130.0" cy="50" r="4.5" class="elec"><animate attributeName="cx" values="154;66" dur="1.4s" begin="-0.7s" repeatCount="indefinite"/></circle><polygon points="0,0 -11,-5 -11,5" class="arrt" transform="translate(48,50) rotate(180)"/><circle cx="90.0" cy="156" r="4.5" class="elec"><animate attributeName="cx" values="66;154" dur="1.4s" begin="0s" repeatCount="indefinite"/></circle><circle cx="130.0" cy="156" r="4.5" class="elec"><animate attributeName="cx" values="66;154" dur="1.4s" begin="-0.7s" repeatCount="indefinite"/></circle><polygon points="0,0 -11,-5 -11,5" class="arrt" transform="translate(64,156) rotate(0)"/><line x1="214" y1="102" x2="236" y2="102" class="wire" /><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(206,102) rotate(180)"/><text x="202" y="124" text-anchor="start" class="slbl">pushed in</text><text x="110" y="182" text-anchor="middle" class="steal">electrons go one way</text><text x="150" y="206" text-anchor="middle" class="scop">the positive half of the wave</text><line x1="310" y1="20" x2="310" y2="212" class="divr" /><text x="465" y="24" text-anchor="middle" class="sname">air pulls out</text><rect x="421" y="66" width="26" height="72" class="comp"/><text x="434" y="106" text-anchor="middle" class="sval">M</text><g><animateTransform attributeName="transform" type="translate" values="0 0;8 0" dur="1.4s" repeatCount="indefinite"/><rect x="501" y="62" width="8" height="80" rx="2" class="comp"/><path d="M501 82 h-12 M501 122 h-12 M489 76 v52 M482 76 v52 M475 76 v52" class="comp-line" /></g><path d="M475 76 V50 H375 M475 128 V156 H375" class="wire" /><circle cx="405.0" cy="50" r="4.5" class="elec"><animate attributeName="cx" values="381;469" dur="1.4s" begin="0s" repeatCount="indefinite"/></circle><circle cx="445.0" cy="50" r="4.5" class="elec"><animate attributeName="cx" values="381;469" dur="1.4s" begin="-0.7s" repeatCount="indefinite"/></circle><polygon points="0,0 -11,-5 -11,5" class="arrt" transform="translate(379,50) rotate(0)"/><circle cx="405.0" cy="156" r="4.5" class="elec"><animate attributeName="cx" values="469;381" dur="1.4s" begin="0s" repeatCount="indefinite"/></circle><circle cx="445.0" cy="156" r="4.5" class="elec"><animate attributeName="cx" values="469;381" dur="1.4s" begin="-0.7s" repeatCount="indefinite"/></circle><polygon points="0,0 -11,-5 -11,5" class="arrt" transform="translate(363,156) rotate(180)"/><line x1="521" y1="102" x2="543" y2="102" class="wire" /><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(551,102) rotate(0)"/><text x="517" y="124" text-anchor="start" class="slbl">pulled out</text><text x="425" y="182" text-anchor="middle" class="steal">electrons go the other way</text><text x="465" y="206" text-anchor="middle" class="scop">the negative half of the wave</text>
 </svg></div>
-<figcaption>The coil moves one way, then the other. Electrons are shoved out one wire and back in the other, then reversed. At 440 Hz that back and forth happens 440 times a second.</figcaption>
+<figcaption>The coil moves one way, then the other. The electrons get pushed one way, then the other. At 440 Hz that back and forth happens 440 times a second.</figcaption>
 </figure>
-  <p>Sing that 440 Hz A into it and the current goes back and forth 440 times a second.</p>
 </section>
 <section id="speaker">
   <h2>And back to air</h2>
   <p>A speaker does the same thing in reverse. The signal goes through a coil near a magnet, the coil moves a cone, and the cone pushes the air.</p>
-  <p>You can see a big speaker move on a low note. On a high note it moves too little and too fast to see, even when it's loud.</p>
+  <p>You can see a big speaker move on a low note. On a high note it moves too little and too fast to see.</p>
 <figure>
 <div class="scroll"><svg viewBox="0 0 620 202" role="img" aria-label="For the same loudness, a low note moves the cone further and more slowly. A high note moves it a fraction of a millimetre, hundreds or thousands of times a second.">
 <text x="150" y="24" text-anchor="middle" class="sname">a low note</text><rect x="90" y="92" width="20" height="36" class="comp"/><g><animateTransform attributeName="transform" type="translate" values="0 0;12 0;0 0;-12 0;0 0" dur="1.6s" repeatCount="indefinite"/><path d="M124 98 L164 62 V158 L124 122 Z" class="comp" /><line x1="110" y1="110" x2="124" y2="110" class="comp-line" /></g><line x1="152" y1="56" x2="152" y2="164" class="pipe" stroke-dasharray="3 4"/><line x1="176" y1="56" x2="176" y2="164" class="pipe" stroke-dasharray="3 4"/><text x="200" y="114" text-anchor="start" class="slbl">travels far</text><text x="150" y="190" text-anchor="middle" class="scop">slow enough to see</text><line x1="310" y1="20" x2="310" y2="196" class="divr" /><text x="465" y="24" text-anchor="middle" class="sname">a high note</text><rect x="405" y="92" width="20" height="36" class="comp"/><g><animateTransform attributeName="transform" type="translate" values="0 0;1 0;0 0;-1 0;0 0" dur="0.12s" repeatCount="indefinite"/><path d="M439 98 L479 62 V158 L439 122 Z" class="comp" /><line x1="425" y1="110" x2="439" y2="110" class="comp-line" /></g><line x1="477" y1="56" x2="477" y2="164" class="pipe" stroke-dasharray="3 4"/><line x1="481" y1="56" x2="481" y2="164" class="pipe" stroke-dasharray="3 4"/><text x="500" y="114" text-anchor="start" class="slbl">barely moves</text><text x="465" y="190" text-anchor="middle" class="scop">looks completely still</text>
@@ -391,17 +426,18 @@
 </section>
 <section id="music">
   <h2>Music is lots of these at once</h2>
-  <p>A plain tone is one frequency. A guitar chord has dozens, all added together into one complicated wave, and one cable carries the lot.</p>
-  <p>Your ear can still pick out the low notes from the high ones, and some circuits can too. That's how the bass and treble knobs on a stereo can turn down one part of the music and leave the rest alone. We'll get to how they do it in <a href="lesson-7-filters.html">lesson 7</a>.</p>
+  <p>A plain tone is one frequency. A guitar chord has dozens, all added together into one complicated wave.</p>
+  <p>Your ear can still tell the low notes from the high ones, and some circuits can too. That's how the bass and treble knobs on a stereo turn down one part of the music and leave the rest alone. We get to how in <a href="lesson-7-filters.html">lesson 7</a>.</p>
 </section>
 <section class="try">
   <h2>Try it</h2>
-  <p>Play something with a lot of bass through a speaker with the grille off, at a normal level. Watch the big cone move, but don't touch it. Then play a solo flute or a triangle. The cone looks still, and you can hear that it isn't.</p>
+  <p>Take the grille off a speaker and play something with a lot of bass at a normal level. Watch the big cone move, but don't touch it. Then play a solo flute or a triangle. The cone looks still, though it's still moving.</p>
 </section>
 <div class="take"><p class="lh">Take this with you</p><p>A signal is a voltage that copies the movement of the air. How fast it goes back and forth is the note.</p></div>
 
-<footer><div class="pn"><a href="lesson-3-power-loops-ground.html">&#8592; Lesson 3: Power, loops and ground</a><a href="lessons.html">All lessons</a><a href="lesson-5-sharing-voltage.html">Lesson 5: Sharing voltage &#8594;</a></div></footer>
-</div>
+<nav class="pn" aria-label="Lessons"><a href="lesson-3-power-loops-ground.html">&#8592; Lesson 3: Power, loops and ground</a><a href="lessons.html">All lessons</a><a href="lesson-5-sharing-voltage.html">Lesson 5: Sharing voltage &#8594;</a></nav>
+</main>
+<footer class="foot"><div><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer>
 <script>
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());
 (function(){var ctx,cur;

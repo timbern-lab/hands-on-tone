@@ -7,7 +7,7 @@
 <meta name="description" content="How a volume knob works, and why it matters what you plug into.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Caprasimo&family=Poppins:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
@@ -156,19 +156,56 @@
   @media(prefers-reduced-motion:reduce){.hil{animation:none}}
   .eyebrow a{color:inherit;text-underline-offset:4px}
   .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+:root{--copper:#A3431F;--teal:#17443B;--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--blush:#F6DDD1}
+body{padding:0;color:#2B1A16;--ink:#2B1A16;--ink-soft:#665650}
+.wrap{max-width:900px;padding:0 20px 72px}
+h1,section>h2,.try h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;text-wrap:balance}
+.top{background:var(--pink);color:var(--deep);padding:0 20px;overflow:hidden}
+.top nav{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:22px 0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.top nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav [aria-current]{border-color:currentColor}
+.top nav .home{font:400 21px/1.3 Caprasimo,"Cooper Black",Poppins,serif;margin-right:auto;border:0}
+.top .t{max-width:860px;margin:auto;padding:clamp(28px,5vw,60px) 0 0}
+.top .n{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;margin:0 0 10px}
+.top h1{font-size:clamp(44px,8.6vw,88px);line-height:.98;margin:0 0 18px}
+.top .lede{color:var(--deep);font-size:22px;line-height:1.4}
+.top .sig-line{display:block;height:26px;margin:34px 0 26px;overflow:visible}
+.top .pipe{stroke:var(--deep);opacity:.35}.top .wflow{stroke:var(--deep)}
+section>h2{font-size:clamp(28px,4vw,36px);line-height:1.1;border:0;padding:0;margin:0 0 12px}
+section{margin:60px 0}
+.lh{font:500 15px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+.try{background:var(--teal);color:var(--blush);border:0;border-radius:6px;padding:14px 28px 16px}
+.try h2{font-size:28px;padding:10px 0 0;margin:0}
+.take{background:var(--mustard);color:var(--deep);border:0;padding:14px 28px 10px}
+.take p:last-child{font-size:24px}
+.x{border:0;margin-top:48px;padding:0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.pn>span:empty{display:none}
+.foot{background:var(--deep);color:var(--blush);padding:34px 20px;font:400 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 32px}.foot span{margin-right:auto}.foot a{color:inherit;text-underline-offset:.2em}
+@media(max-width:480px){.top nav{gap:4px 16px;font-size:15px}.top nav .home{font-size:18px}}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.try a,.take a{color:inherit}
+.sechead{border:0;padding:0;margin:0 0 12px}.sechead h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;font-size:clamp(28px,4vw,36px);line-height:1.1}
+.desig{background:var(--deep)}
+.play{background:var(--deep);color:var(--blush);border-radius:30px;font:500 16px/1.2 Poppins,"Century Gothic",sans-serif;padding:12px 26px}
+.hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
+summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
+.wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot,.top{margin:0;border:0}.top{padding-bottom:0}
+@media(max-width:480px){.top h1{font-size:40px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <p class="eyebrow"><a href="lessons.html">All lessons</a> &#183; lesson 5</p>
-  <h1>Sharing voltage</h1>
-  <p class="lede">How a volume knob works, and why it matters what you plug into.</p>
-  <svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg>
+<header class="top">
+<nav aria-label="Main"><a class="home" href="index.html">Hands on Tone</a><a href="lessons.html" aria-current="true">Lessons</a><a href="the-lagoon.html">The Lagoon</a></nav>
+<div class="t"><p class="n">Lesson 5 of 13</p><h1>Sharing voltage</h1><p class="lede">How a volume knob works, and why it matters what you plug into.</p>
+<svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg></div>
 </header>
+<main class="wrap">
 <section>
-  <p>Plug an electric guitar straight into the line input of an audio interface and it usually sounds quiet and dull. Plug the same guitar into the instrument input next to it and it wakes up. The guitar hasn't changed. What it's plugged into has.</p>
-  <p>This lesson explains that, and a volume knob, with the same idea. You'll need resistance from <a href="lesson-2-voltage-current-resistance.html">lesson 2</a> and ground from <a href="lesson-3-power-loops-ground.html">lesson 3</a>.</p>
+  <p>Plug an electric guitar into the line input of an audio interface and it usually sounds quiet and dull. Plug it into the instrument input and it sounds louder and brighter. The guitar hasn't changed. What it's plugged into has.</p>
+  <p>A volume knob works on the same idea, so we'll start there. You'll need resistance from <a href="lesson-2-voltage-current-resistance.html">lesson 2</a> and ground from <a href="lesson-3-power-loops-ground.html">lesson 3</a>.</p>
 </section>
 <section id="divider">
   <h2>Two resistors share the push</h2>
@@ -179,7 +216,7 @@
 </svg></div>
 <figcaption>Left: two tight spots in a pipe share the push between them, and the tighter one uses more. Right: twice the resistance takes twice the voltage.</figcaption>
 </figure>
-  <p>If you connect a wire to the point where they join, you get part of the voltage. Two resistors used like this are called a <em class="term">voltage divider</em>. You'll find them all through audio gear.</p>
+  <p>Connect a wire to the point where they join and you get part of the voltage. Two resistors used like this are called a <em class="term">voltage divider</em>.</p>
   <details><summary>Go deeper: working out the share</summary>
     <div class="formula">output = input &#215; <span class="hl">bottom &#247; (top + bottom)</span></div>
     <p>With 1000 &#8486; on top and 2000 &#8486; below, the output is 2000 &#247; 3000, or two thirds. Two thirds of 9 volts is 6 volts.</p>
@@ -187,7 +224,7 @@
 </section>
 <section id="volume">
   <h2>A volume knob is a divider you can turn</h2>
-  <p>Inside a volume knob there's a strip of resistive material with a contact that slides along it. The part of the strip above the contact is the top resistor. The part below is the bottom one. The whole thing is called a <em class="term">potentiometer</em>, or pot.</p>
+  <p>Inside a volume knob there's a strip that resists current, with a contact that slides along it. The strip above the contact is the top resistor and the strip below is the bottom one. The whole thing is called a <em class="term">potentiometer</em>, or pot.</p>
   <div class="demo" id="pot">
     <p class="lh">Turn it</p>
     <div class="scroll"><svg viewBox="0 0 620 190" role="img" aria-label="A volume knob drawn as a strip of resistance with a sliding contact">
@@ -199,24 +236,24 @@
     </svg></div>
     <label>Volume <input type="range" id="potr" min="0" max="10" step="0.1" value="5"><output id="poto">5</output></label>
   </div>
-  <p>Right up, the contact is at the top and you get the whole signal. Right down, it's touching ground and you get nothing.</p>
+  <p>Turned right up, you get the whole signal. Turned right down, the contact is touching ground and you get nothing.</p>
 </section>
 <section id="loading">
   <h2>Plugging in makes a divider too</h2>
-  <p>Everything that makes a signal has some resistance inside it. A microphone does, and so does a guitar pickup. You can't take it out. And every input has a resistance of its own.</p>
-  <p>So when you plug one into the other, you've made a divider. The resistance inside the guitar is on top and the input is on the bottom. They share the signal, and you only get the input's share.</p>
+  <p>Everything that makes a signal has some resistance inside it, including a microphone or a guitar pickup. Every input has a resistance of its own too.</p>
+  <p>So when you plug one into the other, you've made a divider. The guitar is the top resistor and the input is the bottom one. They share the signal, and you only get the input's share.</p>
 <figure>
 <div class="scroll"><svg viewBox="0 0 620 232" role="img" aria-label="The same guitar into two inputs. k means thousand. The green part of the bar is what the input gets, and the rest is lost inside the guitar.">
 <text x="150" y="24" text-anchor="middle" class="sname">line input</text><rect x="14" y="42" width="112" height="118" rx="6" fill="none" stroke="#CFCABB" stroke-width="1.5"/><text x="70" y="176" text-anchor="middle" class="slbl">the guitar</text><circle cx="36" cy="114" r="14" class="comp"/><path d="M28 114 q4 -9 8 0 t8 0" class="comp-line" /><line x1="36" y1="100" x2="36" y2="66" class="wire" /><line x1="36" y1="66" x2="56" y2="66" class="wire" /><path d="M56 66 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8" class="comp-line" /><line x1="104" y1="66" x2="190" y2="66" class="wire" /><text x="80" y="54" text-anchor="middle" class="slbl">10k inside</text><line x1="190" y1="66" x2="190" y2="82" class="wire" /><path d="M190 82 v4 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-8 4 v0" class="comp-line" /><line x1="190" y1="126" x2="190" y2="146" class="wire" /><line x1="190" y1="146" x2="36" y2="146" class="wire" /><line x1="36" y1="146" x2="36" y2="128" class="wire" /><text x="206" y="100" text-anchor="start" class="sval">10k</text><text x="206" y="116" text-anchor="start" class="slbl">input</text><rect x="30" y="190" width="240" height="14" fill="#A9662F"/><rect x="30" y="190" width="120" height="14" fill="#0F6E6A"/><text x="150" y="222" text-anchor="middle" class="scop">half gets through</text><line x1="310" y1="20" x2="310" y2="226" class="divr" /><text x="462" y="24" text-anchor="middle" class="sname">instrument input</text><rect x="326" y="42" width="112" height="118" rx="6" fill="none" stroke="#CFCABB" stroke-width="1.5"/><text x="382" y="176" text-anchor="middle" class="slbl">the guitar</text><circle cx="348" cy="114" r="14" class="comp"/><path d="M340 114 q4 -9 8 0 t8 0" class="comp-line" /><line x1="348" y1="100" x2="348" y2="66" class="wire" /><line x1="348" y1="66" x2="368" y2="66" class="wire" /><path d="M368 66 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8" class="comp-line" /><line x1="416" y1="66" x2="502" y2="66" class="wire" /><text x="392" y="54" text-anchor="middle" class="slbl">10k inside</text><line x1="502" y1="66" x2="502" y2="82" class="wire" /><path d="M502 82 v4 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-8 4 v0" class="comp-line" /><line x1="502" y1="126" x2="502" y2="146" class="wire" /><line x1="502" y1="146" x2="348" y2="146" class="wire" /><line x1="348" y1="146" x2="348" y2="128" class="wire" /><text x="518" y="100" text-anchor="start" class="sval">1,000k</text><text x="518" y="116" text-anchor="start" class="slbl">input</text><rect x="342" y="190" width="240" height="14" fill="#A9662F"/><rect x="342" y="190" width="238" height="14" fill="#0F6E6A"/><text x="462" y="222" text-anchor="middle" class="scop">99% gets through</text>
 </svg></div>
 <figcaption>The same guitar into two inputs. k means thousand. The green part of the bar is what the input gets, and the rest is lost inside the guitar.</figcaption>
 </figure>
-  <p>When plugging in drags the signal down, we say the input <em class="term">loads</em> it. A high-resistance input is a light load, because it hardly draws any current. A low-resistance input is a heavy load. The number goes down as the load gets heavier.</p>
-  <p>Most gear is designed so the input is at least ten times the source. Then you keep over 90% of the signal and nobody has to think about it.</p>
+  <p>When plugging in drags the signal down, we say the input <em class="term">loads</em> it. A high-resistance input is a light load, because it hardly draws any current. A low-resistance input is a heavy load.</p>
+  <p>Most gear is designed so the input is at least ten times the source. Then you keep over 90% of the signal.</p>
 </section>
 <section id="impedance">
   <h2>Impedance</h2>
-  <p>Look at the back of a preamp and it won't say resistance. It'll say <em class="term">impedance</em>. It's the same idea, and it's also in ohms, but it's the word for signals that go back and forth. The difference is that impedance can change with frequency.</p>
+  <p>The back of a preamp won't say resistance. It'll say <em class="term">impedance</em>. It's the same idea and it's also in ohms, but it's the word for signals that go back and forth. Impedance can change with frequency.</p>
   <p>A guitar pickup holds back high notes much more than low ones. So a heavy load takes more off the top than the bottom. That's why the guitar in the line input sounds dull as well as quiet.</p>
   <table>
     <tr><th>Plugging in</th><th>Its own impedance</th><th>A good input for it</th></tr>
@@ -224,16 +261,17 @@
     <tr><td>Guitar or bass</td><td>10,000 &#8486; and up, much higher for treble</td><td>1,000,000 &#8486;</td></tr>
     <tr><td>Studio gear, line level</td><td>about 100 &#8486;</td><td>10,000 &#8486;</td></tr>
   </table>
-  <p>You can use this on purpose. The MP573 and AB528 preamps have a switch that changes the load on the microphone. On a ribbon mic, 1200 is open and 300 is darker. On most condenser mics you'll hear a change in level but hardly any change in tone, because the mic has its own electronics driving the cable.</p>
+  <p>You can use this on purpose. The MP573 and AB528 preamps have a switch that changes the load on the microphone. On a ribbon mic, 1200 is brighter and 300 is darker. On most condenser mics the level changes but the tone hardly does, because the mic has its own electronics driving the cable.</p>
 </section>
 <section class="try">
   <h2>Try it</h2>
-  <p>Plug a guitar with ordinary passive pickups into the instrument input on an interface and record a few chords. Switch to a line input, turn the level up to match, and play them again. Listen to the top end.</p>
+  <p>Plug a guitar with ordinary passive pickups into the instrument input on an interface and record a few chords. Switch to a line input, turn the level up to match, and play them again. Compare the top end.</p>
 </section>
 <div class="take"><p class="lh">Take this with you</p><p>Plugging in always costs you some signal. A high-impedance input costs you the least.</p></div>
 
-<footer><div class="pn"><a href="lesson-4-sound-becomes-signal.html">&#8592; Lesson 4: How sound becomes a signal</a><a href="lessons.html">All lessons</a><a href="lesson-6-levels-decibels.html">Lesson 6: Levels and decibels &#8594;</a></div></footer>
-</div>
+<nav class="pn" aria-label="Lessons"><a href="lesson-4-sound-becomes-signal.html">&#8592; Lesson 4: How sound becomes a signal</a><a href="lessons.html">All lessons</a><a href="lesson-6-levels-decibels.html">Lesson 6: Levels and decibels &#8594;</a></nav>
+</main>
+<footer class="foot"><div><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer>
 <script>
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());(function(){
 var AC=window.AudioContext||window.webkitAudioContext,ctx,stopNow;

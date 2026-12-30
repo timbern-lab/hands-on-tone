@@ -7,7 +7,7 @@
 <meta name="description" content="What the pickup, the knobs and the cable each do to the tone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Caprasimo&family=Poppins:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
@@ -156,45 +156,82 @@
   @media(prefers-reduced-motion:reduce){.hil{animation:none}}
   .eyebrow a{color:inherit;text-underline-offset:4px}
   .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+:root{--copper:#A3431F;--teal:#17443B;--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--blush:#F6DDD1}
+body{padding:0;color:#2B1A16;--ink:#2B1A16;--ink-soft:#665650}
+.wrap{max-width:900px;padding:0 20px 72px}
+h1,section>h2,.try h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;text-wrap:balance}
+.top{background:var(--pink);color:var(--deep);padding:0 20px;overflow:hidden}
+.top nav{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:22px 0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.top nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav [aria-current]{border-color:currentColor}
+.top nav .home{font:400 21px/1.3 Caprasimo,"Cooper Black",Poppins,serif;margin-right:auto;border:0}
+.top .t{max-width:860px;margin:auto;padding:clamp(28px,5vw,60px) 0 0}
+.top .n{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;margin:0 0 10px}
+.top h1{font-size:clamp(44px,8.6vw,88px);line-height:.98;margin:0 0 18px}
+.top .lede{color:var(--deep);font-size:22px;line-height:1.4}
+.top .sig-line{display:block;height:26px;margin:34px 0 26px;overflow:visible}
+.top .pipe{stroke:var(--deep);opacity:.35}.top .wflow{stroke:var(--deep)}
+section>h2{font-size:clamp(28px,4vw,36px);line-height:1.1;border:0;padding:0;margin:0 0 12px}
+section{margin:60px 0}
+.lh{font:500 15px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+.try{background:var(--teal);color:var(--blush);border:0;border-radius:6px;padding:14px 28px 16px}
+.try h2{font-size:28px;padding:10px 0 0;margin:0}
+.take{background:var(--mustard);color:var(--deep);border:0;padding:14px 28px 10px}
+.take p:last-child{font-size:24px}
+.x{border:0;margin-top:48px;padding:0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.pn>span:empty{display:none}
+.foot{background:var(--deep);color:var(--blush);padding:34px 20px;font:400 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 32px}.foot span{margin-right:auto}.foot a{color:inherit;text-underline-offset:.2em}
+@media(max-width:480px){.top nav{gap:4px 16px;font-size:15px}.top nav .home{font-size:18px}}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.try a,.take a{color:inherit}
+.sechead{border:0;padding:0;margin:0 0 12px}.sechead h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;font-size:clamp(28px,4vw,36px);line-height:1.1}
+.desig{background:var(--deep)}
+.play{background:var(--deep);color:var(--blush);border-radius:30px;font:500 16px/1.2 Poppins,"Century Gothic",sans-serif;padding:12px 26px}
+.hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
+summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
+.wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot,.top{margin:0;border:0}.top{padding-bottom:0}
+@media(max-width:480px){.top h1{font-size:40px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <p class="eyebrow"><a href="lessons.html">All lessons</a> &#183; lesson 9</p>
-  <h1>Inside a guitar</h1>
-  <p class="lede">What the pickup, the knobs and the cable each do to the tone.</p>
-  <svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg>
+<header class="top">
+<nav aria-label="Main"><a class="home" href="index.html">Hands on Tone</a><a href="lessons.html" aria-current="true">Lessons</a><a href="the-lagoon.html">The Lagoon</a></nav>
+<div class="t"><p class="n">Lesson 9 of 13</p><h1>Inside a guitar</h1><p class="lede">What the pickup, the knobs and the cable each do to the tone.</p>
+<svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg></div>
 </header>
+<main class="wrap">
 <section>
-  <p>A passive electric guitar has no battery and no amplifier inside it. It's a magnet, a lot of thin wire, a couple of knobs and a capacitor that costs a dollar or two. With the last few lessons behind you, you can work out what every part does.</p>
-  <p>This uses the volume knob from <a href="lesson-5-sharing-voltage.html">lesson 5</a>, filters from <a href="lesson-7-filters.html">lesson 7</a> and resonance from <a href="lesson-8-resonance.html">lesson 8</a>.</p>
+  <p>A passive electric guitar has no battery and no amplifier inside it. It's a magnet, a lot of thin wire, a couple of knobs and a capacitor. This lesson goes through what each part does.</p>
+  <p>You'll need the volume knob from <a href="lesson-5-sharing-voltage.html">lesson 5</a>, filters from <a href="lesson-7-filters.html">lesson 7</a> and resonance from <a href="lesson-8-resonance.html">lesson 8</a>.</p>
 </section>
 <section id="pickup">
   <h2>The pickup</h2>
-  <p>A pickup is a magnet with thousands of turns of thin wire wrapped round it. The steel string gets magnetised, and when it moves it disturbs the magnetic field. That makes a voltage in the wire. It's a cousin of the dynamic mic from lesson 4, except it's listening to the string instead of the air.</p>
-  <p>All that wire makes the pickup an inductor. The cable to your amp is two wires side by side with a gap between them, so it acts like a small capacitor. An inductor and a capacitor together have a favourite frequency. In a guitar it usually lands somewhere between 2,000 and 5,000 Hz, where our ears are very sensitive.</p>
+  <p>A pickup is a magnet with thousands of turns of thin wire wrapped round it. The magnet magnetises the steel string. When the string moves it disturbs the magnetic field, and that makes a voltage in the wire.</p>
+  <p>All that wire makes the pickup an inductor. The cable to your amp has two conductors with a gap between them, so it acts like a small capacitor. Together they have a resonance, like the ones in lesson 8. In a guitar it usually lands somewhere between 2,000 and 5,000 Hz, where our ears are very sensitive.</p>
 <figure>
 <div class="scroll"><svg viewBox="0 0 620 186" role="img" aria-label="A pickup and its cable make the same pair as lesson 8, an inductor and a capacitor.">
 <text x="150" y="24" text-anchor="middle" class="sname">what's in the guitar</text><rect x="60" y="54" width="36" height="86" rx="4" class="comp"/><text x="78" y="102" text-anchor="middle" class="sval">M</text><path d="M54 62 q24 12 48 0" class="comp-line" /><path d="M54 70 q24 12 48 0" class="comp-line" /><path d="M54 78 q24 12 48 0" class="comp-line" /><path d="M54 86 q24 12 48 0" class="comp-line" /><path d="M54 94 q24 12 48 0" class="comp-line" /><path d="M54 102 q24 12 48 0" class="comp-line" /><path d="M54 110 q24 12 48 0" class="comp-line" /><path d="M54 118 q24 12 48 0" class="comp-line" /><path d="M54 126 q24 12 48 0" class="comp-line" /><path d="M130 48 Q150 100 130 152" class="sig" /><text x="156" y="98" text-anchor="start" class="slbl">string</text><text x="78" y="160" text-anchor="middle" class="slbl">magnet and coil</text><line x1="310" y1="20" x2="310" y2="180" class="divr" /><text x="465" y="24" text-anchor="middle" class="sname">what it amounts to</text><circle cx="360" cy="110" r="14" class="comp"/><path d="M352 110 q4 -9 8 0 t8 0" class="comp-line" /><line x1="360" y1="96" x2="360" y2="66" class="wire" /><line x1="360" y1="66" x2="385" y2="66" class="wire" /><path d="M385 66 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 " class="comp-line" /><line x1="449" y1="66" x2="570" y2="66" class="wire" /><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(582,66) rotate(0)"/><circle cx="510" cy="66" r="3.5" class="node"/><line x1="510" y1="66" x2="510" y2="98" class="wire" /><line x1="497" y1="98" x2="523" y2="98" class="comp-line" /><line x1="497" y1="107" x2="523" y2="107" class="comp-line" /><line x1="510" y1="107" x2="510" y2="146" class="wire" /><line x1="510" y1="146" x2="360" y2="146" class="wire" /><line x1="360" y1="146" x2="360" y2="124" class="wire" /><text x="417" y="50" text-anchor="middle" class="slbl">the coil</text><text x="530" y="106" text-anchor="start" class="slbl">the cable</text><text x="582" y="54" text-anchor="end" class="slbl">to the amp</text><text x="465" y="174" text-anchor="middle" class="scop">together they have a favourite frequency</text>
 </svg></div>
 <figcaption>A pickup and its cable make the same pair as lesson 8, an inductor and a capacitor.</figcaption>
 </figure>
-  <p>That bump is a big part of a pickup's voice. More wire usually means more inductance, and that moves the bump down.</p>
+  <p>That bump is a big part of how a pickup sounds. More wire usually means more inductance, and that moves the bump down.</p>
 <figure>
 <div class="scroll"><svg viewBox="0 0 620 218" role="img" aria-label="Worked out from typical values with the same knobs and cable. Real pickups vary, so go by the order more than the exact numbers.">
 <text x="310" y="22" text-anchor="middle" class="sname">where the bump sits</text><line x1="50" y1="40" x2="50" y2="190" class="pipe" /><line x1="50" y1="190" x2="590" y2="190" class="pipe" /><line x1="50.0" y1="190" x2="50.0" y2="195" class="pipe" /><text x="50.0" y="208" text-anchor="middle" class="slbl">100</text><line x1="221.2" y1="190" x2="221.2" y2="195" class="pipe" /><text x="221.2" y="208" text-anchor="middle" class="slbl">500</text><line x1="295.0" y1="190" x2="295.0" y2="195" class="pipe" /><text x="295.0" y="208" text-anchor="middle" class="slbl">1k</text><line x1="368.7" y1="190" x2="368.7" y2="195" class="pipe" /><text x="368.7" y="208" text-anchor="middle" class="slbl">2k</text><line x1="466.2" y1="190" x2="466.2" y2="195" class="pipe" /><text x="466.2" y="208" text-anchor="middle" class="slbl">5k</text><line x1="540.0" y1="190" x2="540.0" y2="195" class="pipe" /><text x="540.0" y="208" text-anchor="middle" class="slbl">10k Hz</text><path d="M50.0 132.6 L56.0 132.6 L62.0 132.6 L68.0 132.6 L74.0 132.6 L80.0 132.6 L86.0 132.6 L92.0 132.6 L98.0 132.6 L104.0 132.6 L110.0 132.6 L116.0 132.6 L122.0 132.6 L128.0 132.6 L134.0 132.6 L140.0 132.5 L146.0 132.5 L152.0 132.5 L158.0 132.5 L164.0 132.5 L170.0 132.5 L176.0 132.4 L182.0 132.4 L188.0 132.4 L194.0 132.4 L200.0 132.3 L206.0 132.3 L212.0 132.2 L218.0 132.2 L224.0 132.1 L230.0 132.1 L236.0 132.0 L242.0 131.9 L248.0 131.9 L254.0 131.8 L260.0 131.6 L266.0 131.5 L272.0 131.4 L278.0 131.2 L284.0 131.1 L290.0 130.9 L296.0 130.7 L302.0 130.4 L308.0 130.1 L314.0 129.8 L320.0 129.5 L326.0 129.1 L332.0 128.7 L338.0 128.2 L344.0 127.6 L350.0 127.0 L356.0 126.3 L362.0 125.5 L368.0 124.5 L374.0 123.5 L380.0 122.3 L386.0 121.0 L392.0 119.5 L398.0 117.7 L404.0 115.8 L410.0 113.5 L416.0 111.0 L422.0 108.2 L428.0 105.2 L434.0 102.1 L440.0 99.3 L446.0 97.5 L452.0 97.4 L458.0 99.8 L464.0 104.8 L470.0 111.5 L476.0 119.2 L482.0 127.2 L488.0 135.1 L494.0 142.8 L500.0 150.2 L506.0 157.3 L512.0 164.2 L518.0 170.8 L524.0 177.3 L530.0 183.5 L536.0 187.0 L542.0 187.0 L548.0 187.0 L554.0 187.0 L560.0 187.0 L566.0 187.0 L572.0 187.0 L578.0 187.0 L584.0 187.0 L590.0 187.0" class="sigt" /><path d="M50.0 132.6 L56.0 132.6 L62.0 132.6 L68.0 132.6 L74.0 132.6 L80.0 132.6 L86.0 132.6 L92.0 132.6 L98.0 132.6 L104.0 132.5 L110.0 132.5 L116.0 132.5 L122.0 132.5 L128.0 132.5 L134.0 132.5 L140.0 132.5 L146.0 132.4 L152.0 132.4 L158.0 132.4 L164.0 132.4 L170.0 132.3 L176.0 132.3 L182.0 132.2 L188.0 132.2 L194.0 132.1 L200.0 132.1 L206.0 132.0 L212.0 131.9 L218.0 131.9 L224.0 131.8 L230.0 131.7 L236.0 131.5 L242.0 131.4 L248.0 131.3 L254.0 131.1 L260.0 130.9 L266.0 130.7 L272.0 130.5 L278.0 130.2 L284.0 129.9 L290.0 129.6 L296.0 129.2 L302.0 128.8 L308.0 128.3 L314.0 127.8 L320.0 127.2 L326.0 126.5 L332.0 125.7 L338.0 124.9 L344.0 123.9 L350.0 122.8 L356.0 121.6 L362.0 120.2 L368.0 118.6 L374.0 116.9 L380.0 115.0 L386.0 112.9 L392.0 110.6 L398.0 108.4 L404.0 106.3 L410.0 104.8 L416.0 104.3 L422.0 105.3 L428.0 108.1 L434.0 112.7 L440.0 118.6 L446.0 125.3 L452.0 132.4 L458.0 139.5 L464.0 146.6 L470.0 153.5 L476.0 160.3 L482.0 166.8 L488.0 173.2 L494.0 179.4 L500.0 185.5 L506.0 187.0 L512.0 187.0 L518.0 187.0 L524.0 187.0 L530.0 187.0 L536.0 187.0 L542.0 187.0 L548.0 187.0 L554.0 187.0 L560.0 187.0 L566.0 187.0 L572.0 187.0 L578.0 187.0 L584.0 187.0 L590.0 187.0" class="sig" /><path d="M50.0 132.6 L56.0 132.6 L62.0 132.5 L68.0 132.5 L74.0 132.5 L80.0 132.5 L86.0 132.5 L92.0 132.5 L98.0 132.5 L104.0 132.5 L110.0 132.5 L116.0 132.4 L122.0 132.4 L128.0 132.4 L134.0 132.4 L140.0 132.3 L146.0 132.3 L152.0 132.3 L158.0 132.2 L164.0 132.2 L170.0 132.1 L176.0 132.1 L182.0 132.0 L188.0 131.9 L194.0 131.9 L200.0 131.8 L206.0 131.7 L212.0 131.6 L218.0 131.4 L224.0 131.3 L230.0 131.1 L236.0 130.9 L242.0 130.7 L248.0 130.5 L254.0 130.3 L260.0 130.0 L266.0 129.7 L272.0 129.3 L278.0 128.9 L284.0 128.4 L290.0 127.9 L296.0 127.4 L302.0 126.7 L308.0 126.0 L314.0 125.2 L320.0 124.4 L326.0 123.4 L332.0 122.3 L338.0 121.1 L344.0 119.8 L350.0 118.4 L356.0 116.9 L362.0 115.4 L368.0 113.9 L374.0 112.7 L380.0 111.9 L386.0 111.8 L392.0 112.7 L398.0 114.8 L404.0 118.2 L410.0 122.7 L416.0 128.1 L422.0 134.0 L428.0 140.3 L434.0 146.7 L440.0 153.1 L446.0 159.4 L452.0 165.7 L458.0 171.8 L464.0 177.9 L470.0 183.8 L476.0 187.0 L482.0 187.0 L488.0 187.0 L494.0 187.0 L500.0 187.0 L506.0 187.0 L512.0 187.0 L518.0 187.0 L524.0 187.0 L530.0 187.0 L536.0 187.0 L542.0 187.0 L548.0 187.0 L554.0 187.0 L560.0 187.0 L566.0 187.0 L572.0 187.0 L578.0 187.0 L584.0 187.0 L590.0 187.0" class="sigw" /><text x="461.0" y="91.1" text-anchor="start" class="steal">single coil</text><text x="415.4" y="98.3" text-anchor="middle" class="scop">humbucker</text><text x="369.6" y="105.8" text-anchor="end" class="swat">P90</text>
 </svg></div>
 <figcaption>Worked out from typical values with the same knobs and cable. Real pickups vary, so go by the order more than the exact numbers.</figcaption>
 </figure>
-  <p>People often say single coils are bright and humbuckers are dark. The P90 doesn't fit. It's a single coil, but it's wound with a lot of wire, so its bump sits lower than most humbuckers. The amount of inductance tells you more than the number of coils.</p>
+  <p>People often say single coils are bright and humbuckers are dark. The P90 doesn't fit. It's a single coil, but it's wound with a lot of wire, so its bump sits lower than most humbuckers. The inductance tells you more than the number of coils.</p>
 </section>
 <section id="tone">
   <h2>The tone knob</h2>
-  <p>The tone knob is a variable resistor and a capacitor in a row, going from the signal to ground. The capacitor only lets the highs through, so it's a way out for treble. The knob decides how easy that way out is.</p>
+  <p>The tone knob is a variable resistor and a capacitor in a row, going from the signal to ground. The capacitor lets the highs through, so it's a way out for treble. The knob sets how easy that way out is.</p>
   <ul class="principles">
-    <li><strong>On 10</strong> there's a lot of resistance in the way. The highs can't get to ground, so they go to the amp. Bright.</li>
-    <li><strong>On 0</strong> there's none. The highs pour away to ground. Dark.</li>
+    <li><strong>On 10</strong> there's a lot of resistance in the way. Most of the highs go to the amp, and it sounds bright.</li>
+    <li><strong>On 0</strong> there's none. The highs go to ground, and it sounds dark.</li>
   </ul>
 <figure>
 <div class="scroll"><svg viewBox="0 0 620 198" role="img" aria-label="The green line is the treble. The knob decides whether it can get out through the capacitor.">
@@ -214,8 +251,8 @@
 </section>
 <section id="cable">
   <h2>Why the cable matters</h2>
-  <p>A longer cable has more capacitance, so the bump moves down and the guitar gets a little darker. Coming out of a buffer pedal or an active bass, the length hardly matters. The electronics are strong enough to drive the cable without help.</p>
-  <p>Turning down the volume knob can take off some treble too. It puts resistance between the pickup and the cable, and that resistance and the cable make a low-pass filter. Some guitars have a small capacitor on the volume knob to let the highs skip past it.</p>
+  <p>A longer cable has more capacitance, so the bump moves down and the guitar gets a little darker. After a buffer pedal, or with an active bass, the length hardly matters, because the electronics are strong enough to drive the cable.</p>
+  <p>Turning down the volume knob can take off some treble too. It puts resistance between the pickup and the cable, and together with the cable that makes a low-pass filter. Some guitars have a small capacitor on the volume knob to let the highs past it.</p>
   <details><summary>Go deeper: the numbers behind the graph</summary>
     <p>I've used typical values: 2.5 henries for a single coil, 4.5 for a humbucker, 7.5 for a P90, 500,000 &#8486; knobs, a 0.022 &#181;F tone capacitor and about 100 pF of capacitance for each metre of cable, plus the pickup's own. Real pickups vary a lot, and many single coil guitars use 250,000 &#8486; knobs, which flatten the bump. So go by the shapes more than the exact numbers.</p>
   </details>
@@ -226,8 +263,9 @@
 </section>
 <div class="take"><p class="lh">Take this with you</p><p>A guitar's tone comes from the pickup, the knobs and the cable working together as one circuit.</p></div>
 
-<footer><div class="pn"><a href="lesson-8-resonance.html">&#8592; Lesson 8: Resonance</a><a href="lessons.html">All lessons</a><a href="lesson-10-transformers.html">Lesson 10: Transformers and balanced cables &#8594;</a></div></footer>
-</div>
+<nav class="pn" aria-label="Lessons"><a href="lesson-8-resonance.html">&#8592; Lesson 8: Resonance</a><a href="lessons.html">All lessons</a><a href="lesson-10-transformers.html">Lesson 10: Transformers and balanced cables &#8594;</a></nav>
+</main>
+<footer class="foot"><div><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer>
 <script>
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());(function(){
 var AC=window.AudioContext||window.webkitAudioContext,ctx,stopNow;

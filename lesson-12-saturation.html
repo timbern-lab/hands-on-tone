@@ -7,7 +7,7 @@
 <meta name="description" content="What happens when you push it, and why it can sound good.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Caprasimo&family=Poppins:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
@@ -156,25 +156,62 @@
   @media(prefers-reduced-motion:reduce){.hil{animation:none}}
   .eyebrow a{color:inherit;text-underline-offset:4px}
   .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+:root{--copper:#A3431F;--teal:#17443B;--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--blush:#F6DDD1}
+body{padding:0;color:#2B1A16;--ink:#2B1A16;--ink-soft:#665650}
+.wrap{max-width:900px;padding:0 20px 72px}
+h1,section>h2,.try h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;text-wrap:balance}
+.top{background:var(--pink);color:var(--deep);padding:0 20px;overflow:hidden}
+.top nav{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:22px 0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.top nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav [aria-current]{border-color:currentColor}
+.top nav .home{font:400 21px/1.3 Caprasimo,"Cooper Black",Poppins,serif;margin-right:auto;border:0}
+.top .t{max-width:860px;margin:auto;padding:clamp(28px,5vw,60px) 0 0}
+.top .n{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;margin:0 0 10px}
+.top h1{font-size:clamp(44px,8.6vw,88px);line-height:.98;margin:0 0 18px}
+.top .lede{color:var(--deep);font-size:22px;line-height:1.4}
+.top .sig-line{display:block;height:26px;margin:34px 0 26px;overflow:visible}
+.top .pipe{stroke:var(--deep);opacity:.35}.top .wflow{stroke:var(--deep)}
+section>h2{font-size:clamp(28px,4vw,36px);line-height:1.1;border:0;padding:0;margin:0 0 12px}
+section{margin:60px 0}
+.lh{font:500 15px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+.try{background:var(--teal);color:var(--blush);border:0;border-radius:6px;padding:14px 28px 16px}
+.try h2{font-size:28px;padding:10px 0 0;margin:0}
+.take{background:var(--mustard);color:var(--deep);border:0;padding:14px 28px 10px}
+.take p:last-child{font-size:24px}
+.x{border:0;margin-top:48px;padding:0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.pn>span:empty{display:none}
+.foot{background:var(--deep);color:var(--blush);padding:34px 20px;font:400 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 32px}.foot span{margin-right:auto}.foot a{color:inherit;text-underline-offset:.2em}
+@media(max-width:480px){.top nav{gap:4px 16px;font-size:15px}.top nav .home{font-size:18px}}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.try a,.take a{color:inherit}
+.sechead{border:0;padding:0;margin:0 0 12px}.sechead h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;font-size:clamp(28px,4vw,36px);line-height:1.1}
+.desig{background:var(--deep)}
+.play{background:var(--deep);color:var(--blush);border-radius:30px;font:500 16px/1.2 Poppins,"Century Gothic",sans-serif;padding:12px 26px}
+.hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
+summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
+.wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot,.top{margin:0;border:0}.top{padding-bottom:0}
+@media(max-width:480px){.top h1{font-size:40px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <p class="eyebrow"><a href="lessons.html">All lessons</a> &#183; lesson 12</p>
-  <h1>Saturation and harmonics</h1>
-  <p class="lede">What happens when you push it, and why it can sound good.</p>
-  <svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg>
+<header class="top">
+<nav aria-label="Main"><a class="home" href="index.html">Hands on Tone</a><a href="lessons.html" aria-current="true">Lessons</a><a href="the-lagoon.html">The Lagoon</a></nav>
+<div class="t"><p class="n">Lesson 12 of 13</p><h1>Saturation and harmonics</h1><p class="lede">What happens when you push it, and why it can sound good.</p>
+<svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg></div>
 </header>
+<main class="wrap">
 <section>
-  <p>Sing the same line quietly, then shout it. It gets louder, and it also gets rougher and brighter. Gear does something similar when you push it. This lesson is about why that adds something you can hear, and why sometimes it's lovely and sometimes it isn't.</p>
+  <p>Sing a line quietly, then shout it. It gets louder, and it also gets rougher and brighter. Gear does something similar when you push it. This lesson is about what gets added, and why it can sound good or harsh.</p>
   <p>You'll need frequency from <a href="lesson-4-sound-becomes-signal.html">lesson 4</a> and clipping from <a href="lesson-11-amplifying.html">lesson 11</a>.</p>
 </section>
 <section id="harmonics">
   <h2>Bend the wave and you add notes</h2>
-  <p>A plain tone is a smooth wave at one frequency. Push it through something that can't quite keep up and the tops get rounded off. The wave has a new shape.</p>
-  <p>The new shape is the old tone plus some extra ones, at 2, 3, 4 times the frequency and so on. They're called <em class="term">harmonics</em>. Nobody added them separately. Changing the shape and adding harmonics are the same thing.</p>
-  <p>You already know harmonics from instruments. A flute and a saxophone can play the same A, and a big part of what makes them different is how much of each harmonic they have.</p>
+  <p>A plain tone is a smooth wave at one frequency. Push it through something that can't quite keep up and the tops get rounded off.</p>
+  <p>That new shape is the same as the old tone plus some extra ones, at 2, 3, 4 times the frequency and so on. They're called <em class="term">harmonics</em>. Change the shape of a wave and you change its harmonics.</p>
+  <p>Instruments have them too. A flute and a saxophone can play the same A, and a big part of the difference is how much of each harmonic they have.</p>
 </section>
 <section id="shapes">
   <h2>The shape decides which notes</h2>
@@ -186,8 +223,8 @@
 </figure>
   <ul class="principles">
     <li><strong>Lopsided.</strong> One half of the wave gets squashed more than the other. That brings out even harmonics, mostly the 2nd, which is the same note an octave up. It blends in, so it sounds fuller.</li>
-    <li><strong>Squashed evenly.</strong> Both halves get rounded the same way. That gives you odd harmonics. The 3rd is an octave and a fifth up. It's firmer, with more edge.</li>
-    <li><strong>Chopped.</strong> The tops get cut off flat with sharp corners. That makes a long string of high harmonics, and it sounds harsh or fizzy.</li>
+    <li><strong>Squashed evenly.</strong> Both halves get rounded the same way. That gives you odd harmonics. The 3rd is an octave and a fifth up. It has more edge.</li>
+    <li><strong>Chopped.</strong> The tops get cut off flat with sharp corners. That adds a lot of high harmonics, and it sounds harsh or fizzy.</li>
   </ul>
   <div class="hear" id="sat">
     <p class="lh">Hear it</p>
@@ -199,16 +236,16 @@
       <button type="button" data-s="hard"><strong>Chopped</strong><span>adds a lot of them</span></button>
     </div>
   </div>
-  <p>Gentle bending is usually called <em class="term">saturation</em>. A fuzz pedal and a warm preamp are doing the same kind of thing by very different amounts.</p>
-  <p>It gets messier with chords. The notes also make new notes between them, and those don't always fit. That's why a clean-sounding chord can turn to mud with a lot of distortion, and why guitarists use two-note power chords.</p>
+  <p>Gentle bending is usually called <em class="term">saturation</em>. A fuzz pedal does the same kind of thing, much harder.</p>
+  <p>With chords, the notes also make new notes between them, and those don't always fit. That's why a chord can turn to mud with a lot of distortion, and why guitarists use two-note power chords.</p>
 </section>
 <section id="iron">
   <h2>What bends it</h2>
-  <p><strong>Transformers.</strong> The iron in a transformer is full of tiny magnetic regions called domains. A signal swings them into line. Push hard enough and they've nearly all swung, so the iron can't give you any more. The tops of the wave round off gently.</p>
-  <p>Low notes get there first, because each swing lasts longer and the magnetism has more time to build up. That's why driving a transformer thickens the bottom end before you notice much on top.</p>
+  <p><strong>Transformers.</strong> The iron in a transformer is full of tiny magnetic regions called domains. A signal swings them into line. Push hard enough and they've nearly all swung, so the iron can't give you any more, and the tops of the wave round off gently.</p>
+  <p>Low notes get there first, because each swing lasts longer and the magnetism has more time to build up. So driving a transformer thickens the bottom end before you notice much on top.</p>
   <p><strong>Tubes and transistors.</strong> They bend the signal as they get near the limits of their power supply. A single-ended stage tends to be lopsided. A push-pull stage tends to squash evenly.</p>
   <p><strong>Tape.</strong> It's magnetic too, so it runs out in a similar way. It squashes evenly, so you mostly get the 3rd harmonic.</p>
-  <p><strong>Diodes.</strong> A <em class="term">diode</em> works like a one-way valve. It lets current through in one direction, once there's enough voltage to push it open. Put a pair back to back across a signal and they trim the tops of the loud bits. Lots of overdrive pedals do this.</p>
+  <p><strong>Diodes.</strong> A <em class="term">diode</em> works like a one-way valve. It lets current through in one direction, once there's enough voltage to push it open. Put a pair across a signal, facing opposite ways, and they trim the tops of the loud bits. Lots of overdrive pedals do this.</p>
   <details><summary>Go deeper: iron remembers</summary>
     <p>When you stop pushing a piece of iron, some of the magnetism stays behind. So where it is now depends on where it's just been. That's called <em class="term">hysteresis</em>.</p>
     <p>It wastes a little energy as heat on every cycle and adds some distortion of its own, even at low levels. Audio transformers use iron that forgets quickly, to keep that small. A permanent magnet and a reel of tape are the opposite. They're made to remember.</p>
@@ -218,18 +255,19 @@
   <h2>In my rack</h2>
   <ul class="principles">
     <li><strong>The CP5176</strong> compressor has a switch marked Dist that makes it lopsided on purpose, to bring out the 2nd harmonic.</li>
-    <li><strong>True Grit</strong> is a tube box, but it's push-pull, so it leans to the odd harmonics. It's more bite than warmth.</li>
+    <li><strong>True Grit</strong> is a tube box, but it's push-pull, so it leans to the odd harmonics and has more edge.</li>
     <li><strong>The TS500</strong> copies the electronics of a tape machine, including a real coil that stands in for the tape head.</li>
   </ul>
 </section>
 <section class="try">
   <h2>Try it</h2>
-  <p>Put any saturation plugin or box on a bass and turn it up until you can clearly hear it. Then back it off until you only miss it when you switch it out. Match the levels as you go. Now listen on a phone. The harmonics are what let you hear a bass on a speaker that's too small to play it.</p>
+  <p>Put any saturation plugin or box on a bass and turn it up until you can clearly hear it. Then back it off until you only notice it when you switch it out. Match the levels as you go. Now listen on a phone. A phone speaker is too small to play the low notes, so the harmonics are what you're hearing.</p>
 </section>
 <div class="take"><p class="lh">Take this with you</p><p>Change the shape of a wave and you add harmonics. A gentle bend adds a few. A sharp corner adds a lot.</p></div>
 
-<footer><div class="pn"><a href="lesson-11-amplifying.html">&#8592; Lesson 11: Tubes, transistors and amplifying</a><a href="lessons.html">All lessons</a><a href="lesson-13-into-the-computer.html">Lesson 13: Into the computer &#8594;</a></div></footer>
-</div>
+<nav class="pn" aria-label="Lessons"><a href="lesson-11-amplifying.html">&#8592; Lesson 11: Tubes, transistors and amplifying</a><a href="lessons.html">All lessons</a><a href="lesson-13-into-the-computer.html">Lesson 13: Into the computer &#8594;</a></nav>
+</main>
+<footer class="foot"><div><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer>
 <script>
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());(function(){
 var AC=window.AudioContext||window.webkitAudioContext,ctx,stopNow;

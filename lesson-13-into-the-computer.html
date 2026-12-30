@@ -7,7 +7,7 @@
 <meta name="description" content="Converters, headroom and setting your levels.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Caprasimo&family=Poppins:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
@@ -156,23 +156,60 @@
   @media(prefers-reduced-motion:reduce){.hil{animation:none}}
   .eyebrow a{color:inherit;text-underline-offset:4px}
   .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+:root{--copper:#A3431F;--teal:#17443B;--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--blush:#F6DDD1}
+body{padding:0;color:#2B1A16;--ink:#2B1A16;--ink-soft:#665650}
+.wrap{max-width:900px;padding:0 20px 72px}
+h1,section>h2,.try h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;text-wrap:balance}
+.top{background:var(--pink);color:var(--deep);padding:0 20px;overflow:hidden}
+.top nav{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:22px 0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.top nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav [aria-current]{border-color:currentColor}
+.top nav .home{font:400 21px/1.3 Caprasimo,"Cooper Black",Poppins,serif;margin-right:auto;border:0}
+.top .t{max-width:860px;margin:auto;padding:clamp(28px,5vw,60px) 0 0}
+.top .n{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;margin:0 0 10px}
+.top h1{font-size:clamp(44px,8.6vw,88px);line-height:.98;margin:0 0 18px}
+.top .lede{color:var(--deep);font-size:22px;line-height:1.4}
+.top .sig-line{display:block;height:26px;margin:34px 0 26px;overflow:visible}
+.top .pipe{stroke:var(--deep);opacity:.35}.top .wflow{stroke:var(--deep)}
+section>h2{font-size:clamp(28px,4vw,36px);line-height:1.1;border:0;padding:0;margin:0 0 12px}
+section{margin:60px 0}
+.lh{font:500 15px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+.try{background:var(--teal);color:var(--blush);border:0;border-radius:6px;padding:14px 28px 16px}
+.try h2{font-size:28px;padding:10px 0 0;margin:0}
+.take{background:var(--mustard);color:var(--deep);border:0;padding:14px 28px 10px}
+.take p:last-child{font-size:24px}
+.x{border:0;margin-top:48px;padding:0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.pn>span:empty{display:none}
+.foot{background:var(--deep);color:var(--blush);padding:34px 20px;font:400 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 32px}.foot span{margin-right:auto}.foot a{color:inherit;text-underline-offset:.2em}
+@media(max-width:480px){.top nav{gap:4px 16px;font-size:15px}.top nav .home{font-size:18px}}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.try a,.take a{color:inherit}
+.sechead{border:0;padding:0;margin:0 0 12px}.sechead h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;font-size:clamp(28px,4vw,36px);line-height:1.1}
+.desig{background:var(--deep)}
+.play{background:var(--deep);color:var(--blush);border-radius:30px;font:500 16px/1.2 Poppins,"Century Gothic",sans-serif;padding:12px 26px}
+.hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
+summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
+.wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot,.top{margin:0;border:0}.top{padding-bottom:0}
+@media(max-width:480px){.top h1{font-size:40px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <p class="eyebrow"><a href="lessons.html">All lessons</a> &#183; lesson 13</p>
-  <h1>Into the computer</h1>
-  <p class="lede">Converters, headroom and setting your levels.</p>
-  <svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg>
+<header class="top">
+<nav aria-label="Main"><a class="home" href="index.html">Hands on Tone</a><a href="lessons.html" aria-current="true">Lessons</a><a href="the-lagoon.html">The Lagoon</a></nav>
+<div class="t"><p class="n">Lesson 13 of 13</p><h1>Into the computer</h1><p class="lede">Converters, headroom and setting your levels.</p>
+<svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg></div>
 </header>
+<main class="wrap">
 <section>
-  <p>Lots of people were taught to record as loud as possible without hitting the red. That was good advice for tape and early digital. With a modern setup you can leave plenty of room, and your recordings won't suffer for it.</p>
-  <p>This last lesson is about getting from a voltage to a file, and setting your levels on the way. You'll need decibels from <a href="lesson-6-levels-decibels.html">lesson 6</a> and saturation from <a href="lesson-12-saturation.html">lesson 12</a>.</p>
+  <p>Lots of people were taught to record as loud as possible without hitting the red. That made sense for tape and early digital. With a modern setup you can leave plenty of room.</p>
+  <p>This lesson is about getting from a voltage to a file, and setting your levels on the way. You'll need decibels from <a href="lesson-6-levels-decibels.html">lesson 6</a> and saturation from <a href="lesson-12-saturation.html">lesson 12</a>.</p>
 </section>
 <section id="converter">
   <h2>Measuring very fast</h2>
-  <p>A computer can't store a voltage. It can store numbers. So a <em class="term">converter</em> measures the signal over and over and writes down each answer.</p>
+  <p>A computer stores numbers, not voltages. So a <em class="term">converter</em> measures the signal over and over and writes down each answer.</p>
 <figure>
 <div class="scroll"><svg viewBox="0 0 620 174" role="img" aria-label="The converter stores the dots. On the way out, another converter turns them back into the same smooth wave.">
 <text x="150" y="24" text-anchor="middle" class="sname">measure it</text><text x="465" y="24" text-anchor="middle" class="sname">play it back</text><line x1="310" y1="20" x2="310" y2="166" class="divr" /><line x1="24" y1="92" x2="280" y2="92" class="pipe" stroke-dasharray="2 5"/><path d="M24.0 92.0 L31.1 81.1 L38.2 71.0 L45.3 62.3 L52.4 55.6 L59.6 51.4 L66.7 50.0 L73.8 51.4 L80.9 55.6 L88.0 62.3 L95.1 71.0 L102.2 81.1 L109.3 92.0 L116.4 102.9 L123.6 113.0 L130.7 121.7 L137.8 128.4 L144.9 132.6 L152.0 134.0 L159.1 132.6 L166.2 128.4 L173.3 121.7 L180.4 113.0 L187.6 102.9 L194.7 92.0 L201.8 81.1 L208.9 71.0 L216.0 62.3 L223.1 55.6 L230.2 51.4 L237.3 50.0 L244.4 51.4 L251.6 55.6 L258.7 62.3 L265.8 71.0 L272.9 81.1 L280.0 92.0" class="sig faint" /><line x1="24.0" y1="92" x2="24.0" y2="92.0" class="pipe hair" /><circle cx="24.0" cy="92.0" r="3.4" class="elec"/><line x1="34.7" y1="92" x2="34.7" y2="75.9" class="pipe hair" /><circle cx="34.7" cy="75.9" r="3.4" class="elec"/><line x1="45.3" y1="92" x2="45.3" y2="62.3" class="pipe hair" /><circle cx="45.3" cy="62.3" r="3.4" class="elec"/><line x1="56.0" y1="92" x2="56.0" y2="53.2" class="pipe hair" /><circle cx="56.0" cy="53.2" r="3.4" class="elec"/><line x1="66.7" y1="92" x2="66.7" y2="50.0" class="pipe hair" /><circle cx="66.7" cy="50.0" r="3.4" class="elec"/><line x1="77.3" y1="92" x2="77.3" y2="53.2" class="pipe hair" /><circle cx="77.3" cy="53.2" r="3.4" class="elec"/><line x1="88.0" y1="92" x2="88.0" y2="62.3" class="pipe hair" /><circle cx="88.0" cy="62.3" r="3.4" class="elec"/><line x1="98.7" y1="92" x2="98.7" y2="75.9" class="pipe hair" /><circle cx="98.7" cy="75.9" r="3.4" class="elec"/><line x1="109.3" y1="92" x2="109.3" y2="92.0" class="pipe hair" /><circle cx="109.3" cy="92.0" r="3.4" class="elec"/><line x1="120.0" y1="92" x2="120.0" y2="108.1" class="pipe hair" /><circle cx="120.0" cy="108.1" r="3.4" class="elec"/><line x1="130.7" y1="92" x2="130.7" y2="121.7" class="pipe hair" /><circle cx="130.7" cy="121.7" r="3.4" class="elec"/><line x1="141.3" y1="92" x2="141.3" y2="130.8" class="pipe hair" /><circle cx="141.3" cy="130.8" r="3.4" class="elec"/><line x1="152.0" y1="92" x2="152.0" y2="134.0" class="pipe hair" /><circle cx="152.0" cy="134.0" r="3.4" class="elec"/><line x1="162.7" y1="92" x2="162.7" y2="130.8" class="pipe hair" /><circle cx="162.7" cy="130.8" r="3.4" class="elec"/><line x1="173.3" y1="92" x2="173.3" y2="121.7" class="pipe hair" /><circle cx="173.3" cy="121.7" r="3.4" class="elec"/><line x1="184.0" y1="92" x2="184.0" y2="108.1" class="pipe hair" /><circle cx="184.0" cy="108.1" r="3.4" class="elec"/><line x1="194.7" y1="92" x2="194.7" y2="92.0" class="pipe hair" /><circle cx="194.7" cy="92.0" r="3.4" class="elec"/><line x1="205.3" y1="92" x2="205.3" y2="75.9" class="pipe hair" /><circle cx="205.3" cy="75.9" r="3.4" class="elec"/><line x1="216.0" y1="92" x2="216.0" y2="62.3" class="pipe hair" /><circle cx="216.0" cy="62.3" r="3.4" class="elec"/><line x1="226.7" y1="92" x2="226.7" y2="53.2" class="pipe hair" /><circle cx="226.7" cy="53.2" r="3.4" class="elec"/><line x1="237.3" y1="92" x2="237.3" y2="50.0" class="pipe hair" /><circle cx="237.3" cy="50.0" r="3.4" class="elec"/><line x1="248.0" y1="92" x2="248.0" y2="53.2" class="pipe hair" /><circle cx="248.0" cy="53.2" r="3.4" class="elec"/><line x1="258.7" y1="92" x2="258.7" y2="62.3" class="pipe hair" /><circle cx="258.7" cy="62.3" r="3.4" class="elec"/><line x1="269.3" y1="92" x2="269.3" y2="75.9" class="pipe hair" /><circle cx="269.3" cy="75.9" r="3.4" class="elec"/><line x1="280.0" y1="92" x2="280.0" y2="92.0" class="pipe hair" /><circle cx="280.0" cy="92.0" r="3.4" class="elec"/><text x="150" y="160" text-anchor="middle" class="scop">each dot is a number</text><line x1="338" y1="92" x2="594" y2="92" class="pipe" stroke-dasharray="2 5"/><path d="M338.0 92.0 L345.1 81.1 L352.2 71.0 L359.3 62.3 L366.4 55.6 L373.6 51.4 L380.7 50.0 L387.8 51.4 L394.9 55.6 L402.0 62.3 L409.1 71.0 L416.2 81.1 L423.3 92.0 L430.4 102.9 L437.6 113.0 L444.7 121.7 L451.8 128.4 L458.9 132.6 L466.0 134.0 L473.1 132.6 L480.2 128.4 L487.3 121.7 L494.4 113.0 L501.6 102.9 L508.7 92.0 L515.8 81.1 L522.9 71.0 L530.0 62.3 L537.1 55.6 L544.2 51.4 L551.3 50.0 L558.4 51.4 L565.6 55.6 L572.7 62.3 L579.8 71.0 L586.9 81.1 L594.0 92.0" class="sigt" /><text x="465" y="160" text-anchor="middle" class="scop">a smooth wave again</text>
@@ -183,24 +220,24 @@
     <li><strong>Sample rate</strong> is how often it measures. 48 kHz means 48,000 times a second. That's enough to capture everything up to nearly 24,000 Hz, which is higher than people can hear.</li>
     <li><strong>Bit depth</strong> is how finely it measures. More bits means less noise underneath. 24-bit has so little that the mic, the room and the preamp are nearly always noisier.</li>
   </ul>
-  <p>You might have seen pictures of digital sound as a staircase. That isn't what comes out. When it's turned back into a voltage, you get a smooth wave again.</p>
+  <p>Digital sound is often drawn as a staircase. That isn't what comes out. When it's turned back into a voltage, you get a smooth wave again.</p>
 </section>
 <section id="ceiling">
-  <h2>A hard ceiling</h2>
-  <p>Digital level is measured in <em class="term">dBFS</em>. 0 is the biggest number the converter can write down, and everything else is below it. There's nothing above 0. A signal that goes past it gets chopped flat, and it's the harsh kind of clipping from lesson 12.</p>
+  <h2>A hard limit</h2>
+  <p>Digital level is measured in <em class="term">dBFS</em>. 0 is the biggest number the converter can write down. A signal that goes past it gets chopped flat, and that's the harsh kind of clipping from lesson 12.</p>
   <p>Every converter has a voltage that matches 0 dBFS. On the Cranborne 500R8 in my rack it's +24 dBu.</p>
 <figure>
 <div class="scroll"><svg viewBox="0 0 620 222" role="img" aria-label="On a Cranborne 500R8, +24 dBu in the cable is 0 dBFS in the computer. Other converters use a different number.">
-<text x="310" y="22" text-anchor="middle" class="sname">the same signal on two rulers</text><rect x="250" y="89" width="120" height="20" fill="#0F6E6A" opacity=".8"/><rect x="250" y="48" width="120" height="10" fill="#C1432B"/><line x1="250" y1="48" x2="250" y2="211.2" class="wire" /><line x1="370" y1="48" x2="370" y2="211.2" class="wire" /><text x="250" y="40" text-anchor="end" class="slbl">dBu, in the cable</text><text x="370" y="40" text-anchor="start" class="slbl">dBFS, in the computer</text><line x1="244" y1="48.0" x2="250" y2="48.0" class="wire" /><line x1="370" y1="48.0" x2="376" y2="48.0" class="wire" /><text x="238" y="52.0" text-anchor="end" class="sval">+24</text><text x="382" y="52.0" text-anchor="start" class="sval">0</text><line x1="244" y1="88.8" x2="250" y2="88.8" class="wire" /><line x1="370" y1="88.8" x2="376" y2="88.8" class="wire" /><text x="238" y="92.8" text-anchor="end" class="sval">+12</text><text x="382" y="92.8" text-anchor="start" class="sval">&#8722;12</text><line x1="244" y1="109.19999999999999" x2="250" y2="109.19999999999999" class="wire" /><line x1="370" y1="109.19999999999999" x2="376" y2="109.19999999999999" class="wire" /><text x="238" y="113.19999999999999" text-anchor="end" class="sval">+6</text><text x="382" y="113.19999999999999" text-anchor="start" class="sval">&#8722;18</text><line x1="244" y1="129.6" x2="250" y2="129.6" class="wire" /><line x1="370" y1="129.6" x2="376" y2="129.6" class="wire" /><text x="238" y="133.6" text-anchor="end" class="sval">0</text><text x="382" y="133.6" text-anchor="start" class="sval">&#8722;24</text><line x1="244" y1="211.2" x2="250" y2="211.2" class="wire" /><line x1="370" y1="211.2" x2="376" y2="211.2" class="wire" /><text x="238" y="215.2" text-anchor="end" class="sval">&#8722;24</text><text x="382" y="215.2" text-anchor="start" class="sval">&#8722;48</text><text x="430" y="52.0" text-anchor="start" class="slbl">the ceiling</text><text x="430" y="103.0" text-anchor="start" class="steal">aim your peaks here</text>
+<text x="310" y="22" text-anchor="middle" class="sname">the same signal on two rulers</text><rect x="250" y="89" width="120" height="20" fill="#0F6E6A" opacity=".8"/><rect x="250" y="48" width="120" height="10" fill="#C1432B"/><line x1="250" y1="48" x2="250" y2="211.2" class="wire" /><line x1="370" y1="48" x2="370" y2="211.2" class="wire" /><text x="250" y="40" text-anchor="end" class="slbl">dBu, in the cable</text><text x="370" y="40" text-anchor="start" class="slbl">dBFS, in the computer</text><line x1="244" y1="48.0" x2="250" y2="48.0" class="wire" /><line x1="370" y1="48.0" x2="376" y2="48.0" class="wire" /><text x="238" y="52.0" text-anchor="end" class="sval">+24</text><text x="382" y="52.0" text-anchor="start" class="sval">0</text><line x1="244" y1="88.8" x2="250" y2="88.8" class="wire" /><line x1="370" y1="88.8" x2="376" y2="88.8" class="wire" /><text x="238" y="92.8" text-anchor="end" class="sval">+12</text><text x="382" y="92.8" text-anchor="start" class="sval">&#8722;12</text><line x1="244" y1="109.19999999999999" x2="250" y2="109.19999999999999" class="wire" /><line x1="370" y1="109.19999999999999" x2="376" y2="109.19999999999999" class="wire" /><text x="238" y="113.19999999999999" text-anchor="end" class="sval">+6</text><text x="382" y="113.19999999999999" text-anchor="start" class="sval">&#8722;18</text><line x1="244" y1="129.6" x2="250" y2="129.6" class="wire" /><line x1="370" y1="129.6" x2="376" y2="129.6" class="wire" /><text x="238" y="133.6" text-anchor="end" class="sval">0</text><text x="382" y="133.6" text-anchor="start" class="sval">&#8722;24</text><line x1="244" y1="211.2" x2="250" y2="211.2" class="wire" /><line x1="370" y1="211.2" x2="376" y2="211.2" class="wire" /><text x="238" y="215.2" text-anchor="end" class="sval">&#8722;24</text><text x="382" y="215.2" text-anchor="start" class="sval">&#8722;48</text><text x="430" y="52.0" text-anchor="start" class="slbl">the limit</text><text x="430" y="103.0" text-anchor="start" class="steal">aim your peaks here</text>
 </svg></div>
 <figcaption>On a Cranborne 500R8, +24 dBu in the cable is 0 dBFS in the computer. Other converters use a different number.</figcaption>
 </figure>
-  <p>Aim for your peaks to land around &#8722;18 to &#8722;12 dBFS. Watch the peaks and not how loud it feels. A snare hit can jump 10 or 15 dB above where it seems to sit.</p>
-  <p>If you've recorded too quietly in 24-bit, turn it up. You'll hear the room and the preamp get louder with it, and very little from the converter. If you've clipped, you can't get it back.</p>
+  <p>Aim for your peaks to land around &#8722;18 to &#8722;12 dBFS. Go by the peaks and not by how loud it feels. A snare hit can jump 10 or 15 dB above where it seems to sit.</p>
+  <p>If you've recorded too quietly in 24-bit, turn it up. You'll hear the room and the preamp get louder with it, and very little from the converter. If you've clipped, you can't undo it.</p>
 </section>
 <section id="twojobs">
-  <h2>Tone and level are two jobs</h2>
-  <p>With a preamp that has some character, how hard you push it changes the sound. If you turn it down to keep the converter safe, you lose that too. You end up with a clean recording and wonder where the character went.</p>
+  <h2>Set the tone, then the level</h2>
+  <p>On a lot of preamps, how hard you push it changes the sound. If you turn it down to keep the converter safe, you lose some of that sound too.</p>
   <p>So do it in two steps:</p>
   <ol class="steps">
     <li><strong>Push the preamp until you like the sound.</strong> Use your ears for this one.</li>
@@ -212,16 +249,17 @@
 <section id="done">
   <h2>That's the whole trip</h2>
   <p>You've followed a voice from the air, through a mic, a transformer, an amplifier, some filters and a converter, and into a computer. Going back out is the same trip in reverse, ending at a speaker.</p>
-  <p>Next we can go to the rack, one box at a time. You already know the ideas inside all of them.</p>
+  <p>Next is the rack, one box at a time.</p>
 </section>
 <section class="try">
   <h2>Try it</h2>
-  <p>Record the same part twice. The first time, set the preamp low and clean. The second time, push it until it starts to colour the sound, then turn it down after the preamp so the peaks match the first take. Listen to them one after the other.</p>
+  <p>Record the same part twice. The first time, set the preamp low and clean. The second time, push it until the sound changes, then turn it down after the preamp so the peaks match the first take. Listen to them one after the other.</p>
 </section>
-<div class="take"><p class="lh">Take this with you</p><p>Push the preamp for tone, then set the level for the converter. They're separate jobs.</p></div>
+<div class="take"><p class="lh">Take this with you</p><p>Push the preamp for tone, then set the level for the converter.</p></div>
 
-<footer><div class="pn"><a href="lesson-12-saturation.html">&#8592; Lesson 12: Saturation and harmonics</a><a href="lessons.html">All lessons</a><span>Next: the rack (coming)</span></div></footer>
-</div>
+<nav class="pn" aria-label="Lessons"><a href="lesson-12-saturation.html">&#8592; Lesson 12: Saturation and harmonics</a><a href="lessons.html">All lessons</a><span>Next: the rack (coming)</span></nav>
+</main>
+<footer class="foot"><div><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer>
 <script>
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());
 </script>

@@ -7,7 +7,7 @@
 <meta name="description" content="How a tiny signal controls a big one.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Caprasimo&family=Poppins:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
@@ -156,53 +156,90 @@
   @media(prefers-reduced-motion:reduce){.hil{animation:none}}
   .eyebrow a{color:inherit;text-underline-offset:4px}
   .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+:root{--copper:#A3431F;--teal:#17443B;--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--blush:#F6DDD1}
+body{padding:0;color:#2B1A16;--ink:#2B1A16;--ink-soft:#665650}
+.wrap{max-width:900px;padding:0 20px 72px}
+h1,section>h2,.try h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;text-wrap:balance}
+.top{background:var(--pink);color:var(--deep);padding:0 20px;overflow:hidden}
+.top nav{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:22px 0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.top nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav [aria-current]{border-color:currentColor}
+.top nav .home{font:400 21px/1.3 Caprasimo,"Cooper Black",Poppins,serif;margin-right:auto;border:0}
+.top .t{max-width:860px;margin:auto;padding:clamp(28px,5vw,60px) 0 0}
+.top .n{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;margin:0 0 10px}
+.top h1{font-size:clamp(44px,8.6vw,88px);line-height:.98;margin:0 0 18px}
+.top .lede{color:var(--deep);font-size:22px;line-height:1.4}
+.top .sig-line{display:block;height:26px;margin:34px 0 26px;overflow:visible}
+.top .pipe{stroke:var(--deep);opacity:.35}.top .wflow{stroke:var(--deep)}
+section>h2{font-size:clamp(28px,4vw,36px);line-height:1.1;border:0;padding:0;margin:0 0 12px}
+section{margin:60px 0}
+.lh{font:500 15px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+.try{background:var(--teal);color:var(--blush);border:0;border-radius:6px;padding:14px 28px 16px}
+.try h2{font-size:28px;padding:10px 0 0;margin:0}
+.take{background:var(--mustard);color:var(--deep);border:0;padding:14px 28px 10px}
+.take p:last-child{font-size:24px}
+.x{border:0;margin-top:48px;padding:0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.pn>span:empty{display:none}
+.foot{background:var(--deep);color:var(--blush);padding:34px 20px;font:400 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 32px}.foot span{margin-right:auto}.foot a{color:inherit;text-underline-offset:.2em}
+@media(max-width:480px){.top nav{gap:4px 16px;font-size:15px}.top nav .home{font-size:18px}}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.try a,.take a{color:inherit}
+.sechead{border:0;padding:0;margin:0 0 12px}.sechead h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;font-size:clamp(28px,4vw,36px);line-height:1.1}
+.desig{background:var(--deep)}
+.play{background:var(--deep);color:var(--blush);border-radius:30px;font:500 16px/1.2 Poppins,"Century Gothic",sans-serif;padding:12px 26px}
+.hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
+summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
+.wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot,.top{margin:0;border:0}.top{padding-bottom:0}
+@media(max-width:480px){.top h1{font-size:40px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <p class="eyebrow"><a href="lessons.html">All lessons</a> &#183; lesson 11</p>
-  <h1>Tubes, transistors and amplifying</h1>
-  <p class="lede">How a tiny signal controls a big one.</p>
-  <svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg>
+<header class="top">
+<nav aria-label="Main"><a class="home" href="index.html">Hands on Tone</a><a href="lessons.html" aria-current="true">Lessons</a><a href="the-lagoon.html">The Lagoon</a></nav>
+<div class="t"><p class="n">Lesson 11 of 13</p><h1>Tubes, transistors and amplifying</h1><p class="lede">How a tiny signal controls a big one.</p>
+<svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg></div>
 </header>
+<main class="wrap">
 <section>
-  <p>Turn on a tube amp and you have to wait. Nothing happens for half a minute while the tubes glow and heat up, and then the sound arrives. This lesson is about what's going on in there, and how a tiny signal ends up filling a room.</p>
+  <p>This lesson is about how a tiny signal ends up filling a room. Tubes, transistors and compressors all do it by controlling a flow, like a tap.</p>
   <p>You'll need <a href="lesson-3-power-loops-ground.html">lesson 3</a> for where energy comes from, and Ohm's law from <a href="lesson-2-voltage-current-resistance.html">lesson 2</a>.</p>
 </section>
 <section id="valve">
   <h2>A valve controls a flow</h2>
-  <p>A tap is a valve. You turn it with two fingers and a lot of water moves. Your fingers don't push the water. They decide how much gets through, and the push comes from somewhere else.</p>
-  <p>An amplifier works like that. The small signal is the hand on the tap. The power supply is the water. What comes out is a big copy of the small signal, made with energy from the wall.</p>
+  <p>A tap is a valve. You turn it with two fingers and a lot of water moves. Your fingers don't push the water. They set how much gets through, and the push comes from somewhere else.</p>
+  <p>An amplifier works like that. The small signal is like the hand on the tap, and the power supply is like the water. What comes out is a big copy of the small signal, made with energy from the wall.</p>
 <figure>
 <div class="scroll"><svg viewBox="0 0 620 188" role="img" aria-label="A small signal opens and closes the way for a much bigger flow.">
 <text x="103" y="24" text-anchor="middle" class="sname">a tap</text><path d="M20 80 H80 M20 116 H80 M126 80 H186 M126 116 H186" class="pipe" /><path d="M24 98 H182" class="wflow" /><rect x="80" y="72" width="46" height="52" rx="4" class="comp"/><line x1="103" y1="72" x2="103" y2="52" class="comp-line" /><line x1="84" y1="52" x2="122" y2="52" class="comp-line" /><text x="103" y="44" text-anchor="middle" class="slbl">small turn</text><text x="103" y="150" text-anchor="middle" class="scop">big flow</text><line x1="207" y1="34" x2="207" y2="170" class="divr" /><text x="310" y="24" text-anchor="middle" class="sname">a tube</text><rect x="262" y="40" width="96" height="118" rx="40" class="comp"/><line x1="284" y1="62" x2="336" y2="62" class="comp-line" /><text x="368" y="66" text-anchor="start" class="slbl">plate</text><path d="M276 98 H344" class="comp-line" stroke-dasharray="6 5"/><text x="368" y="102" text-anchor="start" class="slbl">grid</text><path d="M286 136 q24 -12 48 0" class="sig" /><text x="368" y="140" text-anchor="start" class="slbl">hot metal</text><circle cx="296" cy="100" r="3.5" class="elec"><animate attributeName="cy" values="128;66" dur="1.2s" begin="-0.0s" repeatCount="indefinite"/></circle><circle cx="310" cy="100" r="3.5" class="elec"><animate attributeName="cy" values="128;66" dur="1.2s" begin="-0.4s" repeatCount="indefinite"/></circle><circle cx="324" cy="100" r="3.5" class="elec"><animate attributeName="cy" values="128;66" dur="1.2s" begin="-0.8s" repeatCount="indefinite"/></circle><line x1="232" y1="98" x2="264" y2="98" class="wire" /><polygon points="0,0 -11,-5 -11,5" class="arrc" transform="translate(262,98) rotate(0)"/><text x="240" y="88" text-anchor="middle" class="slbl">signal</text><text x="310" y="176" text-anchor="middle" class="scop">electrons go up</text><line x1="420" y1="34" x2="420" y2="170" class="divr" /><text x="520" y="24" text-anchor="middle" class="sname">a transistor</text><circle cx="524" cy="98" r="34" class="comp"/><line x1="512" y1="78" x2="512" y2="118" class="comp-line" /><line x1="470" y1="98" x2="512" y2="98" class="wire" /><polygon points="0,0 -11,-5 -11,5" class="arrc" transform="translate(486,98) rotate(0)"/><line x1="512" y1="90" x2="536" y2="74" class="wire" /><line x1="536" y1="74" x2="536" y2="46" class="wire" /><line x1="512" y1="106" x2="536" y2="122" class="wire" /><line x1="536" y1="122" x2="536" y2="150" class="wire" /><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(533,120) rotate(90)"/><text x="456" y="88" text-anchor="middle" class="slbl">signal</text><text x="546" y="56" text-anchor="start" class="slbl">current</text><text x="520" y="176" text-anchor="middle" class="scop">same job, no glass</text>
 </svg></div>
 <figcaption>A small signal opens and closes the way for a much bigger flow.</figcaption>
 </figure>
-  <p><strong>A tube</strong> works like a valve for electrons, which is why it's also called a valve. Inside the glass, a heated piece of metal gives off electrons, and they fly across a gap to a metal plate. Between the two is a wire <em class="term">grid</em>. Put the signal on the grid and it lets more or fewer electrons past.</p>
+  <p><strong>A tube</strong> works like a valve for electrons, which is why it's also called a valve. Inside the glass, a heated piece of metal gives off electrons, and they fly across a gap to a metal plate. Between the two is a wire <em class="term">grid</em>. Put the signal on the grid and it lets more or fewer electrons past. The metal has to heat up first, so a tube amp takes a while to make a sound.</p>
   <p><strong>A transistor</strong> does the same job in a tiny piece of silicon. There's nothing to heat up, and it can run on much lower voltages.</p>
-  <p>Either way, the changing current goes through a resistor or a transformer, and that turns it back into a changing voltage. That's Ohm's law again. How much bigger the signal gets is called <em class="term">gain</em>.</p>
+  <p>Either way, the changing current goes through a resistor or a transformer, and that turns it back into a changing voltage. How much bigger the signal gets is called <em class="term">gain</em>.</p>
   <div class="leak"><p class="lh">Leave it closed</p><p>Most tube amps have several hundred volts inside, and some of it can still be there after you unplug them. If you haven't been shown how to work on one safely, don't open it.</p></div>
 </section>
 <section id="bias">
   <h2>Starting half open</h2>
-  <p>A signal goes both ways, up and down. A tap that's shut can only open. So you leave it partly open when nothing's playing, and the signal opens it more or closes it a bit from there. That resting point is called <em class="term">bias</em>.</p>
-  <p>Leave it open far enough that it never shuts at all and you've got <em class="term">Class A</em>. It's smooth and it runs warm, because current flows even in silence.</p>
+  <p>A signal goes both up and down. A tap that's shut can only open. So you leave it partly open when nothing's playing, and the signal opens or closes it from there. That resting point is called <em class="term">bias</em>.</p>
+  <p>Leave it open far enough that it never shuts at all and you've got <em class="term">Class A</em>. It runs warm, because current flows even in silence.</p>
 </section>
 <section id="headroom">
   <h2>Running out of room</h2>
-  <p>A tap can't give you more water than the pipe has. An amplifier can't go higher than its power supply. Ask for more and the top of the wave gets cut off flat. That's <em class="term">clipping</em>.</p>
+  <p>An amplifier can't go higher than its power supply. Ask for more and the top of the wave gets cut off flat. That's <em class="term">clipping</em>.</p>
 <figure>
 <div class="scroll"><svg viewBox="0 0 620 176" role="img" aria-label="The dashed lines are the limits set by the power supply. The same signal gets louder from left to right.">
 <text x="103" y="24" text-anchor="middle" class="sname">plenty of room</text><line x1="16" y1="56" x2="190" y2="56" class="pipe" stroke-dasharray="4 4"/><line x1="16" y1="136" x2="190" y2="136" class="pipe" stroke-dasharray="4 4"/><path d="M20.0 96.0 L21.4 93.7 L22.8 91.4 L24.1 89.2 L25.5 87.1 L26.9 85.0 L28.3 83.1 L29.7 81.3 L31.1 79.7 L32.5 78.2 L33.8 76.9 L35.2 75.9 L36.6 75.1 L38.0 74.5 L39.4 74.1 L40.8 74.0 L42.1 74.1 L43.5 74.5 L44.9 75.1 L46.3 75.9 L47.7 76.9 L49.0 78.2 L50.4 79.7 L51.8 81.3 L53.2 83.1 L54.6 85.0 L56.0 87.1 L57.4 89.2 L58.7 91.4 L60.1 93.7 L61.5 96.0 L62.9 98.3 L64.3 100.6 L65.7 102.8 L67.0 104.9 L68.4 107.0 L69.8 108.9 L71.2 110.7 L72.6 112.3 L74.0 113.8 L75.3 115.1 L76.7 116.1 L78.1 116.9 L79.5 117.5 L80.9 117.9 L82.2 118.0 L83.6 117.9 L85.0 117.5 L86.4 116.9 L87.8 116.1 L89.2 115.1 L90.5 113.8 L91.9 112.3 L93.3 110.7 L94.7 108.9 L96.1 107.0 L97.5 104.9 L98.8 102.8 L100.2 100.6 L101.6 98.3 L103.0 96.0 L104.4 93.7 L105.8 91.4 L107.2 89.2 L108.5 87.1 L109.9 85.0 L111.3 83.1 L112.7 81.3 L114.1 79.7 L115.5 78.2 L116.8 76.9 L118.2 75.9 L119.6 75.1 L121.0 74.5 L122.4 74.1 L123.8 74.0 L125.1 74.1 L126.5 74.5 L127.9 75.1 L129.3 75.9 L130.7 76.9 L132.1 78.2 L133.4 79.7 L134.8 81.3 L136.2 83.1 L137.6 85.0 L139.0 87.1 L140.3 89.2 L141.7 91.4 L143.1 93.7 L144.5 96.0 L145.9 98.3 L147.3 100.6 L148.7 102.8 L150.0 104.9 L151.4 107.0 L152.8 108.9 L154.2 110.7 L155.6 112.3 L156.9 113.8 L158.3 115.1 L159.7 116.1 L161.1 116.9 L162.5 117.5 L163.9 117.9 L165.2 118.0 L166.6 117.9 L168.0 117.5 L169.4 116.9 L170.8 116.1 L172.2 115.1 L173.6 113.8 L174.9 112.3 L176.3 110.7 L177.7 108.9 L179.1 107.0 L180.5 104.9 L181.8 102.8 L183.2 100.6 L184.6 98.3 L186.0 96.0" class="sig" /><text x="103" y="162" text-anchor="middle" class="scop">a clean copy</text><text x="310" y="24" text-anchor="middle" class="sname">near the limit</text><line x1="223" y1="56" x2="397" y2="56" class="pipe" stroke-dasharray="4 4"/><line x1="223" y1="136" x2="397" y2="136" class="pipe" stroke-dasharray="4 4"/><path d="M227.0 96.0 L228.4 89.4 L229.8 83.3 L231.2 78.0 L232.5 73.6 L233.9 70.1 L235.3 67.4 L236.7 65.4 L238.1 63.9 L239.4 62.8 L240.8 62.0 L242.2 61.5 L243.6 61.1 L245.0 60.8 L246.4 60.7 L247.8 60.6 L249.1 60.7 L250.5 60.8 L251.9 61.1 L253.3 61.5 L254.7 62.0 L256.1 62.8 L257.4 63.9 L258.8 65.4 L260.2 67.4 L261.6 70.1 L263.0 73.6 L264.4 78.0 L265.7 83.3 L267.1 89.4 L268.5 96.0 L269.9 102.6 L271.3 108.7 L272.6 114.0 L274.0 118.4 L275.4 121.9 L276.8 124.6 L278.2 126.6 L279.6 128.1 L280.9 129.2 L282.3 130.0 L283.7 130.5 L285.1 130.9 L286.5 131.2 L287.9 131.3 L289.2 131.4 L290.6 131.3 L292.0 131.2 L293.4 130.9 L294.8 130.5 L296.2 130.0 L297.6 129.2 L298.9 128.1 L300.3 126.6 L301.7 124.6 L303.1 121.9 L304.5 118.4 L305.9 114.0 L307.2 108.7 L308.6 102.6 L310.0 96.0 L311.4 89.4 L312.8 83.3 L314.1 78.0 L315.5 73.6 L316.9 70.1 L318.3 67.4 L319.7 65.4 L321.1 63.9 L322.4 62.8 L323.8 62.0 L325.2 61.5 L326.6 61.1 L328.0 60.8 L329.4 60.7 L330.8 60.6 L332.1 60.7 L333.5 60.8 L334.9 61.1 L336.3 61.5 L337.7 62.0 L339.1 62.8 L340.4 63.9 L341.8 65.4 L343.2 67.4 L344.6 70.1 L346.0 73.6 L347.4 78.0 L348.7 83.3 L350.1 89.4 L351.5 96.0 L352.9 102.6 L354.3 108.7 L355.6 114.0 L357.0 118.4 L358.4 121.9 L359.8 124.6 L361.2 126.6 L362.6 128.1 L363.9 129.2 L365.3 130.0 L366.7 130.5 L368.1 130.9 L369.5 131.2 L370.9 131.3 L372.2 131.4 L373.6 131.3 L375.0 131.2 L376.4 130.9 L377.8 130.5 L379.2 130.0 L380.6 129.2 L381.9 128.1 L383.3 126.6 L384.7 124.6 L386.1 121.9 L387.5 118.4 L388.9 114.0 L390.2 108.7 L391.6 102.6 L393.0 96.0" class="sig" /><text x="310" y="162" text-anchor="middle" class="scop">tops rounded</text><text x="517" y="24" text-anchor="middle" class="sname">past the limit</text><line x1="430" y1="56" x2="604" y2="56" class="pipe" stroke-dasharray="4 4"/><line x1="430" y1="136" x2="604" y2="136" class="pipe" stroke-dasharray="4 4"/><path d="M434.0 96.0 L435.4 87.6 L436.8 79.4 L438.1 71.3 L439.5 63.5 L440.9 56.0 L442.3 56.0 L443.7 56.0 L445.1 56.0 L446.4 56.0 L447.8 56.0 L449.2 56.0 L450.6 56.0 L452.0 56.0 L453.4 56.0 L454.8 56.0 L456.1 56.0 L457.5 56.0 L458.9 56.0 L460.3 56.0 L461.7 56.0 L463.1 56.0 L464.4 56.0 L465.8 56.0 L467.2 56.0 L468.6 56.0 L470.0 63.5 L471.4 71.3 L472.7 79.4 L474.1 87.6 L475.5 96.0 L476.9 104.4 L478.3 112.6 L479.6 120.7 L481.0 128.5 L482.4 136.0 L483.8 136.0 L485.2 136.0 L486.6 136.0 L487.9 136.0 L489.3 136.0 L490.7 136.0 L492.1 136.0 L493.5 136.0 L494.9 136.0 L496.2 136.0 L497.6 136.0 L499.0 136.0 L500.4 136.0 L501.8 136.0 L503.2 136.0 L504.6 136.0 L505.9 136.0 L507.3 136.0 L508.7 136.0 L510.1 136.0 L511.5 128.5 L512.9 120.7 L514.2 112.6 L515.6 104.4 L517.0 96.0 L518.4 87.6 L519.8 79.4 L521.1 71.3 L522.5 63.5 L523.9 56.0 L525.3 56.0 L526.7 56.0 L528.1 56.0 L529.5 56.0 L530.8 56.0 L532.2 56.0 L533.6 56.0 L535.0 56.0 L536.4 56.0 L537.8 56.0 L539.1 56.0 L540.5 56.0 L541.9 56.0 L543.3 56.0 L544.7 56.0 L546.0 56.0 L547.4 56.0 L548.8 56.0 L550.2 56.0 L551.6 56.0 L553.0 63.5 L554.4 71.3 L555.7 79.4 L557.1 87.6 L558.5 96.0 L559.9 104.4 L561.3 112.6 L562.6 120.7 L564.0 128.5 L565.4 136.0 L566.8 136.0 L568.2 136.0 L569.6 136.0 L571.0 136.0 L572.3 136.0 L573.7 136.0 L575.1 136.0 L576.5 136.0 L577.9 136.0 L579.2 136.0 L580.6 136.0 L582.0 136.0 L583.4 136.0 L584.8 136.0 L586.2 136.0 L587.5 136.0 L588.9 136.0 L590.3 136.0 L591.7 136.0 L593.1 136.0 L594.5 128.5 L595.9 120.7 L597.2 112.6 L598.6 104.4 L600.0 96.0" class="sig" /><text x="517" y="162" text-anchor="middle" class="scop">tops cut off</text><line x1="207" y1="34" x2="207" y2="166" class="divr" /><line x1="414" y1="34" x2="414" y2="166" class="divr" />
 </svg></div>
 <figcaption>The dashed lines are the limits set by the power supply. The same signal gets louder from left to right.</figcaption>
 </figure>
-  <p>The space between your normal level and that ceiling is called <em class="term">headroom</em>. How a circuit behaves on the way up to the ceiling is a lot of its character, and that's <a href="lesson-12-saturation.html">lesson 12</a>.</p>
+  <p>The space between your normal level and that limit is called <em class="term">headroom</em>. What a circuit does as it gets near the limit is a lot of its sound, and that's in <a href="lesson-12-saturation.html">lesson 12</a>.</p>
 </section>
 <section id="feedback">
-  <h2>Feedback keeps it honest</h2>
+  <h2>Feedback keeps it accurate</h2>
   <p>On its own, a tube or transistor isn't very accurate. It bends the signal, it drifts as it warms up and no two are the same.</p>
   <p>The fix is a bit like the float in a toilet cistern. As the water rises, the float closes the inlet, so it always stops at the same level. In an amplifier, you send a little of the output back to the input, upside down. If the output's too big, it gets pulled back. This is called <em class="term">negative feedback</em>. It isn't the squeal you get from a mic near a speaker.</p>
 <figure>
@@ -211,27 +248,28 @@
 </svg></div>
 <figcaption>Left: the rising water closes the inlet. Right: a little of the output comes back and is taken away from the input.</figcaption>
 </figure>
-  <p>You lose a lot of gain this way, and what's left is steadier and cleaner. On many preamps the gain knob sets how much gets sent back. Turn it up and less goes back, so you get more gain and a bit more character at the same time.</p>
-  <p>An <em class="term">op-amp</em> is a ready-made amplifier with far more gain than anyone needs, built to be used with feedback. It can be a small chip, or it can be built from separate parts, like the ones in the MP512 and MP599.</p>
+  <p>You lose a lot of gain this way, and what's left is steadier and cleaner. On many preamps the gain knob sets how much gets sent back. Turn it up and less goes back, so you get more gain and a bit more distortion at the same time.</p>
+  <p>An <em class="term">op-amp</em> is a ready-made amplifier with far more gain than you need, built to be used with feedback. It can be a small chip, or it can be built from separate parts, like the ones in the MP512 and MP599.</p>
 </section>
 <section id="pushpull">
   <h2>One valve or two</h2>
   <p>With one tube or transistor doing all the work, the top and bottom halves of the wave get treated slightly differently. That's called <em class="term">single-ended</em>.</p>
-  <p>You can also use two, with one working on an upside-down copy, then combine them. That's <em class="term">push-pull</em>. Both halves of the wave come out the same. The difference matters when you push them hard, and you'll hear it in the next lesson.</p>
+  <p>You can also use two, with one working on an upside-down copy, then combine them. That's <em class="term">push-pull</em>. Both halves of the wave get treated the same. You'll hear the difference when they're pushed hard, in the next lesson.</p>
 </section>
 <section id="compressor">
-  <h2>A compressor is a valve that listens</h2>
-  <p>A compressor works like a valve on the level. One part of it listens to how loud the signal is. When it goes past a set point, the valve closes a bit. When the signal drops, it opens again.</p>
+  <h2>A compressor works like a valve on the level</h2>
+  <p>One part of a compressor listens to how loud the signal is. When it goes past a set point, the valve closes a bit. When the signal drops, it opens again.</p>
   <p>How long it takes to close is the attack, and how long it takes to open is the release. What does the closing is different in each one. In the LA502 it's a light shining on a sensor. In the MU524 it's a tube.</p>
 </section>
 <section class="try">
   <h2>Try it</h2>
-  <p>Play a guitar through a tube amp with the volume low and hit one chord as hard as you can. Turn it up until the same chord starts to break up, then play softly. It cleans up, because the quiet notes have headroom again.</p>
+  <p>Play a guitar through a tube amp and turn it up until a hard chord starts to break up. Then play softly. It cleans up, because the quiet notes have headroom again.</p>
 </section>
 <div class="take"><p class="lh">Take this with you</p><p>An amplifier uses a small signal to control a big flow. The energy comes from the power supply.</p></div>
 
-<footer><div class="pn"><a href="lesson-10-transformers.html">&#8592; Lesson 10: Transformers and balanced cables</a><a href="lessons.html">All lessons</a><a href="lesson-12-saturation.html">Lesson 12: Saturation and harmonics &#8594;</a></div></footer>
-</div>
+<nav class="pn" aria-label="Lessons"><a href="lesson-10-transformers.html">&#8592; Lesson 10: Transformers and balanced cables</a><a href="lessons.html">All lessons</a><a href="lesson-12-saturation.html">Lesson 12: Saturation and harmonics &#8594;</a></nav>
+</main>
+<footer class="foot"><div><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer>
 <script>
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());
 </script>
