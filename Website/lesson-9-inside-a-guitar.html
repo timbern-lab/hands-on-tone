@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inside a guitar | Hands on Tone</title>
+<meta name="description" content="What the pickup, the knobs and the cable each do to the tone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
+    --copper:#A9662F;--teal:#0F6E6A;--water:#2C7DA0;--rule:#CFCABB;--grid:#D7D2C4;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;font-size:18px;line-height:1.62;padding:0 20px}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 0 96px}
+
+  header{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:14px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--water);margin:0 0 14px}
+  h1{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(30px,6vw,52px);
+    line-height:1.02;letter-spacing:-.02em;margin:0 0 12px}
+  .lede{font-size:19px;color:var(--ink-soft);max-width:62ch;margin:0}
+  .sig-line{width:100%;height:26px;margin:22px 0 0}
+
+  section{margin:48px 0}
+  .sechead{display:flex;align-items:baseline;gap:14px;margin:0 0 6px;
+    border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .desig{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:13px;
+    color:var(--panel);background:var(--ink);padding:3px 9px;border-radius:2px;
+    letter-spacing:.04em;flex:none;transform:translateY(-2px)}
+  h2{font-family:"Archivo",sans-serif;font-weight:700;font-size:23px;letter-spacing:-.01em;margin:0}
+  h3{font-family:"Archivo",sans-serif;font-weight:600;font-size:16px;margin:26px 0 0}
+  p{margin:14px 0}
+  strong{font-weight:700}
+  em.term{font-style:normal;border-bottom:1.5px dotted var(--water);color:var(--ink)}
+  .k{font-family:"IBM Plex Mono",monospace;color:var(--copper);font-size:.94em}
+
+  figure{margin:22px 0;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 16px 10px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-soft);margin-top:8px;line-height:1.5}
+
+  .formula{font-family:"IBM Plex Mono",monospace;background:var(--ink);color:var(--panel);
+    padding:14px 18px;border-radius:5px;font-size:16px;margin:18px 0;overflow-x:auto;white-space:nowrap}
+  .formula .hl{color:#E7B778}
+
+  .twin{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+  @media(max-width:640px){.twin{grid-template-columns:1fr}}
+  .twin figure{margin:0}
+
+  .principles{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--water);
+    border-radius:6px;padding:8px 24px}
+  .principles li{margin:14px 0;padding-left:4px}
+  .principles li::marker{color:var(--water);font-family:"IBM Plex Mono",monospace;font-size:.8em}
+
+  .leak{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--copper);
+    border-radius:6px;padding:2px 22px;margin:22px 0}
+  .leak .lh{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--copper);margin:14px 0 0}
+
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:16px}
+  th{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;text-align:left;
+    border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+  td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+  td:first-child{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--copper);white-space:nowrap}
+
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+  .next{display:inline-block;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+    color:var(--copper)}
+
+  /* schematic + water primitives */
+  .wire{stroke:var(--ink);stroke-width:1.7;fill:none;stroke-linecap:round}
+  .comp{stroke:var(--ink);stroke-width:1.7;fill:var(--panel)}
+  .comp-line{stroke:var(--ink);stroke-width:1.7;fill:none;stroke-linecap:round}
+  .node{fill:var(--ink)}
+  .pipe{stroke:#8B98A0;stroke-width:2;fill:none}
+  .pipefill{fill:#DCE6EA}
+  .water{stroke:var(--water);stroke-width:5;fill:none;stroke-linecap:round}
+  .wflow{stroke:var(--water);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:3 8;animation:flow 1s linear infinite}
+  .wflow.slow{animation-duration:2.4s}
+  .wflow.fast{animation-duration:.5s}
+  .wflow.thin{stroke-width:2.5}
+  .wfill{fill:var(--water);opacity:.7}
+  .memb{stroke:#7A4B3A;stroke-width:3.5;fill:none;stroke-linecap:round}
+  .arrw{fill:var(--water)}
+  .arrk{fill:var(--ink)}
+  .arrc{fill:var(--copper)}
+  .slbl{font-family:"IBM Plex Mono",monospace;font-size:11px;fill:var(--ink-soft)}
+  .sval{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--ink);font-weight:500}
+  .sname{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;fill:var(--ink)}
+  .scop{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--copper);font-weight:500}
+  .divr{stroke:var(--rule);stroke-width:1.4;stroke-dasharray:3 4}
+  .spin{transform-box:fill-box;transform-origin:center;animation:spin 5s linear infinite}
+  .spin.slow{animation-duration:11s}
+  .pulse{animation:pulse 2.4s ease-in-out infinite}
+  .sig{stroke:var(--copper);stroke-width:2.6;fill:none;stroke-linecap:round}
+  .sigt{stroke:var(--teal);stroke-width:2.6;fill:none;stroke-linecap:round}
+  @keyframes flow{to{stroke-dashoffset:-11}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+  @media(prefers-reduced-motion:reduce){.wflow,.spin,.pulse{animation:none}}
+
+  .wflow.fast{animation-duration:.5s}
+  .pipe.wide{stroke-width:12;stroke:#C6D3D8}
+  .stand{fill:var(--rule)}
+  .wheel{stroke:var(--ink);stroke-width:1.7;fill:var(--panel);fill-opacity:.75}
+  .cur{stroke:var(--copper);stroke-width:3.4;fill:none;stroke-linecap:round;stroke-dasharray:3 8;animation:flow .3s linear infinite}
+  .wflow.pale{stroke:#DCE6EA;stroke-width:3}
+  .onc{font-family:"IBM Plex Mono",monospace;font-size:14px;fill:#F4F2EB;font-weight:500}
+  .sthin{stroke-width:1.6}
+  .divr.dk{stroke:var(--ink-soft)}
+  .neg{fill:#2C7DA0} .pos{fill:#A9662F} .elec{fill:var(--teal)} .arrt{fill:var(--teal)}
+  .steal{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--teal);font-weight:500}
+  .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px 28px;margin:26px 0 0}
+  .toc a{display:flex;gap:12px;align-items:baseline;padding:6px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.35}
+  .toc a:hover,.toc a:focus-visible{color:var(--copper)}
+  .toc span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--copper);min-width:30px}
+  section{scroll-margin-top:16px}
+  @media(max-width:640px){.scroll{overflow-x:auto}.scroll svg{min-width:560px}}
+  @media(prefers-reduced-motion:reduce){.cur{animation:none}}
+
+  a{color:var(--teal)}
+  section>h2{margin:0 0 6px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .sechead h2{border:0;padding:0;margin:0}
+  .take,.hear,.try{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:4px 22px 8px;margin:32px 0}
+  .try{border-left:4px solid var(--teal)} .try h2{border:0;padding:12px 0 0;font-size:19px;margin:0}
+  .take{border-left:4px solid var(--ink)} .take p:last-child{font-size:21px;line-height:1.4;margin:8px 0 16px}
+  .hear{border-left:4px solid var(--teal)}
+  .lh{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin:14px 0 0}
+  .small{font-size:16px;color:var(--ink-soft)}
+  .tones{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .tones button{font:inherit;font-size:15px;line-height:1.35;text-align:left;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:10px 12px;cursor:pointer}
+  .tones strong{display:block;font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:500;color:var(--teal)}
+  .tones button:hover,.tones button.on{border-color:var(--teal)} .tones button.on{background:#DDE8E2}
+  .tones button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  details{border:1px solid var(--rule);border-radius:6px;padding:0 22px;margin:22px 0}
+  summary{cursor:pointer;font-family:"Archivo",sans-serif;font-weight:600;font-size:16px;padding:14px 0}
+  .demo{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--teal);border-radius:6px;padding:4px 22px 18px;margin:28px 0}
+  .demo svg{display:block;width:100%;height:auto;margin:8px 0}
+  .demo label{display:grid;grid-template-columns:120px 1fr 84px;gap:12px;align-items:center;font-size:16px;margin:8px 0}
+  .demo output{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--copper);text-align:right}
+  .demo input[type=range]{width:100%;accent-color:var(--teal)} .demo select{font:inherit;font-size:16px;padding:4px 8px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
+  .play{font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;color:var(--panel);background:var(--teal);border:0;border-radius:5px;padding:9px 22px;margin:4px 0 8px;cursor:pointer}
+  .play:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .hair{stroke-width:1;opacity:.7} .faint{opacity:.35} .hil{stroke:var(--teal);stroke-width:3;fill:none;stroke-dasharray:3 7;stroke-linecap:round;animation:flow2 1s linear infinite}
+  @keyframes flow2{to{stroke-dashoffset:-10}}
+  .sigw{stroke:var(--water);stroke-width:2.6;fill:none} .swat{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--water);font-weight:500}
+  .steps{padding-left:24px} .steps li{margin:12px 0} .steps li::marker{font-family:"IBM Plex Mono",monospace;font-size:.8em;color:var(--copper)}
+  .part{font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;margin:22px 0 2px}
+  @media(max-width:560px){.demo label{grid-template-columns:92px 1fr 70px;gap:8px}}
+  @media(prefers-reduced-motion:reduce){.hil{animation:none}}
+  .eyebrow a{color:inherit;text-underline-offset:4px}
+  .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="eyebrow"><a href="lessons.html">All lessons</a> &#183; lesson 9</p>
+  <h1>Inside a guitar</h1>
+  <p class="lede">What the pickup, the knobs and the cable each do to the tone.</p>
+  <svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg>
+</header>
+<section>
+  <p>A passive electric guitar has no battery and no amplifier inside it. It's a magnet, a lot of thin wire, a couple of knobs and a capacitor that costs a dollar or two. With the last few lessons behind you, you can work out what every part does.</p>
+  <p>This uses the volume knob from <a href="lesson-5-sharing-voltage.html">lesson 5</a>, filters from <a href="lesson-7-filters.html">lesson 7</a> and resonance from <a href="lesson-8-resonance.html">lesson 8</a>.</p>
+</section>
+<section id="pickup">
+  <h2>The pickup</h2>
+  <p>A pickup is a magnet with thousands of turns of thin wire wrapped round it. The steel string gets magnetised, and when it moves it disturbs the magnetic field. That makes a voltage in the wire. It's a cousin of the dynamic mic from lesson 4, except it's listening to the string instead of the air.</p>
+  <p>All that wire makes the pickup an inductor. The cable to your amp is two wires side by side with a gap between them, so it acts like a small capacitor. An inductor and a capacitor together have a favourite frequency. In a guitar it usually lands somewhere between 2,000 and 5,000 Hz, where our ears are very sensitive.</p>
+<figure>
+<div class="scroll"><svg viewBox="0 0 620 186" role="img" aria-label="A pickup and its cable make the same pair as lesson 8, an inductor and a capacitor.">
+<text x="150" y="24" text-anchor="middle" class="sname">what's in the guitar</text><rect x="60" y="54" width="36" height="86" rx="4" class="comp"/><text x="78" y="102" text-anchor="middle" class="sval">M</text><path d="M54 62 q24 12 48 0" class="comp-line" /><path d="M54 70 q24 12 48 0" class="comp-line" /><path d="M54 78 q24 12 48 0" class="comp-line" /><path d="M54 86 q24 12 48 0" class="comp-line" /><path d="M54 94 q24 12 48 0" class="comp-line" /><path d="M54 102 q24 12 48 0" class="comp-line" /><path d="M54 110 q24 12 48 0" class="comp-line" /><path d="M54 118 q24 12 48 0" class="comp-line" /><path d="M54 126 q24 12 48 0" class="comp-line" /><path d="M130 48 Q150 100 130 152" class="sig" /><text x="156" y="98" text-anchor="start" class="slbl">string</text><text x="78" y="160" text-anchor="middle" class="slbl">magnet and coil</text><line x1="310" y1="20" x2="310" y2="180" class="divr" /><text x="465" y="24" text-anchor="middle" class="sname">what it amounts to</text><circle cx="360" cy="110" r="14" class="comp"/><path d="M352 110 q4 -9 8 0 t8 0" class="comp-line" /><line x1="360" y1="96" x2="360" y2="66" class="wire" /><line x1="360" y1="66" x2="385" y2="66" class="wire" /><path d="M385 66 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 " class="comp-line" /><line x1="449" y1="66" x2="570" y2="66" class="wire" /><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(582,66) rotate(0)"/><circle cx="510" cy="66" r="3.5" class="node"/><line x1="510" y1="66" x2="510" y2="98" class="wire" /><line x1="497" y1="98" x2="523" y2="98" class="comp-line" /><line x1="497" y1="107" x2="523" y2="107" class="comp-line" /><line x1="510" y1="107" x2="510" y2="146" class="wire" /><line x1="510" y1="146" x2="360" y2="146" class="wire" /><line x1="360" y1="146" x2="360" y2="124" class="wire" /><text x="417" y="50" text-anchor="middle" class="slbl">the coil</text><text x="530" y="106" text-anchor="start" class="slbl">the cable</text><text x="582" y="54" text-anchor="end" class="slbl">to the amp</text><text x="465" y="174" text-anchor="middle" class="scop">together they have a favourite frequency</text>
+</svg></div>
+<figcaption>A pickup and its cable make the same pair as lesson 8, an inductor and a capacitor.</figcaption>
+</figure>
+  <p>That bump is a big part of a pickup's voice. More wire usually means more inductance, and that moves the bump down.</p>
+<figure>
+<div class="scroll"><svg viewBox="0 0 620 218" role="img" aria-label="Worked out from typical values with the same knobs and cable. Real pickups vary, so go by the order more than the exact numbers.">
+<text x="310" y="22" text-anchor="middle" class="sname">where the bump sits</text><line x1="50" y1="40" x2="50" y2="190" class="pipe" /><line x1="50" y1="190" x2="590" y2="190" class="pipe" /><line x1="50.0" y1="190" x2="50.0" y2="195" class="pipe" /><text x="50.0" y="208" text-anchor="middle" class="slbl">100</text><line x1="221.2" y1="190" x2="221.2" y2="195" class="pipe" /><text x="221.2" y="208" text-anchor="middle" class="slbl">500</text><line x1="295.0" y1="190" x2="295.0" y2="195" class="pipe" /><text x="295.0" y="208" text-anchor="middle" class="slbl">1k</text><line x1="368.7" y1="190" x2="368.7" y2="195" class="pipe" /><text x="368.7" y="208" text-anchor="middle" class="slbl">2k</text><line x1="466.2" y1="190" x2="466.2" y2="195" class="pipe" /><text x="466.2" y="208" text-anchor="middle" class="slbl">5k</text><line x1="540.0" y1="190" x2="540.0" y2="195" class="pipe" /><text x="540.0" y="208" text-anchor="middle" class="slbl">10k Hz</text><path d="M50.0 132.6 L56.0 132.6 L62.0 132.6 L68.0 132.6 L74.0 132.6 L80.0 132.6 L86.0 132.6 L92.0 132.6 L98.0 132.6 L104.0 132.6 L110.0 132.6 L116.0 132.6 L122.0 132.6 L128.0 132.6 L134.0 132.6 L140.0 132.5 L146.0 132.5 L152.0 132.5 L158.0 132.5 L164.0 132.5 L170.0 132.5 L176.0 132.4 L182.0 132.4 L188.0 132.4 L194.0 132.4 L200.0 132.3 L206.0 132.3 L212.0 132.2 L218.0 132.2 L224.0 132.1 L230.0 132.1 L236.0 132.0 L242.0 131.9 L248.0 131.9 L254.0 131.8 L260.0 131.6 L266.0 131.5 L272.0 131.4 L278.0 131.2 L284.0 131.1 L290.0 130.9 L296.0 130.7 L302.0 130.4 L308.0 130.1 L314.0 129.8 L320.0 129.5 L326.0 129.1 L332.0 128.7 L338.0 128.2 L344.0 127.6 L350.0 127.0 L356.0 126.3 L362.0 125.5 L368.0 124.5 L374.0 123.5 L380.0 122.3 L386.0 121.0 L392.0 119.5 L398.0 117.7 L404.0 115.8 L410.0 113.5 L416.0 111.0 L422.0 108.2 L428.0 105.2 L434.0 102.1 L440.0 99.3 L446.0 97.5 L452.0 97.4 L458.0 99.8 L464.0 104.8 L470.0 111.5 L476.0 119.2 L482.0 127.2 L488.0 135.1 L494.0 142.8 L500.0 150.2 L506.0 157.3 L512.0 164.2 L518.0 170.8 L524.0 177.3 L530.0 183.5 L536.0 187.0 L542.0 187.0 L548.0 187.0 L554.0 187.0 L560.0 187.0 L566.0 187.0 L572.0 187.0 L578.0 187.0 L584.0 187.0 L590.0 187.0" class="sigt" /><path d="M50.0 132.6 L56.0 132.6 L62.0 132.6 L68.0 132.6 L74.0 132.6 L80.0 132.6 L86.0 132.6 L92.0 132.6 L98.0 132.6 L104.0 132.5 L110.0 132.5 L116.0 132.5 L122.0 132.5 L128.0 132.5 L134.0 132.5 L140.0 132.5 L146.0 132.4 L152.0 132.4 L158.0 132.4 L164.0 132.4 L170.0 132.3 L176.0 132.3 L182.0 132.2 L188.0 132.2 L194.0 132.1 L200.0 132.1 L206.0 132.0 L212.0 131.9 L218.0 131.9 L224.0 131.8 L230.0 131.7 L236.0 131.5 L242.0 131.4 L248.0 131.3 L254.0 131.1 L260.0 130.9 L266.0 130.7 L272.0 130.5 L278.0 130.2 L284.0 129.9 L290.0 129.6 L296.0 129.2 L302.0 128.8 L308.0 128.3 L314.0 127.8 L320.0 127.2 L326.0 126.5 L332.0 125.7 L338.0 124.9 L344.0 123.9 L350.0 122.8 L356.0 121.6 L362.0 120.2 L368.0 118.6 L374.0 116.9 L380.0 115.0 L386.0 112.9 L392.0 110.6 L398.0 108.4 L404.0 106.3 L410.0 104.8 L416.0 104.3 L422.0 105.3 L428.0 108.1 L434.0 112.7 L440.0 118.6 L446.0 125.3 L452.0 132.4 L458.0 139.5 L464.0 146.6 L470.0 153.5 L476.0 160.3 L482.0 166.8 L488.0 173.2 L494.0 179.4 L500.0 185.5 L506.0 187.0 L512.0 187.0 L518.0 187.0 L524.0 187.0 L530.0 187.0 L536.0 187.0 L542.0 187.0 L548.0 187.0 L554.0 187.0 L560.0 187.0 L566.0 187.0 L572.0 187.0 L578.0 187.0 L584.0 187.0 L590.0 187.0" class="sig" /><path d="M50.0 132.6 L56.0 132.6 L62.0 132.5 L68.0 132.5 L74.0 132.5 L80.0 132.5 L86.0 132.5 L92.0 132.5 L98.0 132.5 L104.0 132.5 L110.0 132.5 L116.0 132.4 L122.0 132.4 L128.0 132.4 L134.0 132.4 L140.0 132.3 L146.0 132.3 L152.0 132.3 L158.0 132.2 L164.0 132.2 L170.0 132.1 L176.0 132.1 L182.0 132.0 L188.0 131.9 L194.0 131.9 L200.0 131.8 L206.0 131.7 L212.0 131.6 L218.0 131.4 L224.0 131.3 L230.0 131.1 L236.0 130.9 L242.0 130.7 L248.0 130.5 L254.0 130.3 L260.0 130.0 L266.0 129.7 L272.0 129.3 L278.0 128.9 L284.0 128.4 L290.0 127.9 L296.0 127.4 L302.0 126.7 L308.0 126.0 L314.0 125.2 L320.0 124.4 L326.0 123.4 L332.0 122.3 L338.0 121.1 L344.0 119.8 L350.0 118.4 L356.0 116.9 L362.0 115.4 L368.0 113.9 L374.0 112.7 L380.0 111.9 L386.0 111.8 L392.0 112.7 L398.0 114.8 L404.0 118.2 L410.0 122.7 L416.0 128.1 L422.0 134.0 L428.0 140.3 L434.0 146.7 L440.0 153.1 L446.0 159.4 L452.0 165.7 L458.0 171.8 L464.0 177.9 L470.0 183.8 L476.0 187.0 L482.0 187.0 L488.0 187.0 L494.0 187.0 L500.0 187.0 L506.0 187.0 L512.0 187.0 L518.0 187.0 L524.0 187.0 L530.0 187.0 L536.0 187.0 L542.0 187.0 L548.0 187.0 L554.0 187.0 L560.0 187.0 L566.0 187.0 L572.0 187.0 L578.0 187.0 L584.0 187.0 L590.0 187.0" class="sigw" /><text x="461.0" y="91.1" text-anchor="start" class="steal">single coil</text><text x="415.4" y="98.3" text-anchor="middle" class="scop">humbucker</text><text x="369.6" y="105.8" text-anchor="end" class="swat">P90</text>
+</svg></div>
+<figcaption>Worked out from typical values with the same knobs and cable. Real pickups vary, so go by the order more than the exact numbers.</figcaption>
+</figure>
+  <p>People often say single coils are bright and humbuckers are dark. The P90 doesn't fit. It's a single coil, but it's wound with a lot of wire, so its bump sits lower than most humbuckers. The amount of inductance tells you more than the number of coils.</p>
+</section>
+<section id="tone">
+  <h2>The tone knob</h2>
+  <p>The tone knob is a variable resistor and a capacitor in a row, going from the signal to ground. The capacitor only lets the highs through, so it's a way out for treble. The knob decides how easy that way out is.</p>
+  <ul class="principles">
+    <li><strong>On 10</strong> there's a lot of resistance in the way. The highs can't get to ground, so they go to the amp. Bright.</li>
+    <li><strong>On 0</strong> there's none. The highs pour away to ground. Dark.</li>
+  </ul>
+<figure>
+<div class="scroll"><svg viewBox="0 0 620 198" role="img" aria-label="The green line is the treble. The knob decides whether it can get out through the capacitor.">
+<text x="150" y="24" text-anchor="middle" class="sname">tone on 10</text><text x="14" y="58" text-anchor="start" class="slbl">pickup</text><line x1="14" y1="70" x2="268" y2="70" class="wire" /><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(280,70) rotate(0)"/><text x="280" y="58" text-anchor="end" class="slbl">amp</text><circle cx="150" cy="70" r="3.5" class="node"/><line x1="150" y1="70" x2="150" y2="80" class="wire" /><path d="M150 80 v4 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-8 4 v0" class="comp-line" /><line x1="150" y1="124" x2="150" y2="132" class="wire" /><line x1="137" y1="132" x2="163" y2="132" class="comp-line" /><line x1="137" y1="141" x2="163" y2="141" class="comp-line" /><line x1="150" y1="141" x2="150" y2="152" class="wire" /><line x1="137" y1="152" x2="163" y2="152" class="comp-line" /><line x1="142" y1="157" x2="158" y2="157" class="comp-line" /><line x1="147" y1="162" x2="153" y2="162" class="comp-line" /><text x="168" y="106" text-anchor="start" class="slbl">lots of resistance</text><path d="M20 78 H262" class="hil" /><text x="150" y="186" text-anchor="middle" class="scop">highs go to the amp</text><line x1="310" y1="20" x2="310" y2="192" class="divr" /><text x="462" y="24" text-anchor="middle" class="sname">tone on 0</text><text x="326" y="58" text-anchor="start" class="slbl">pickup</text><line x1="326" y1="70" x2="580" y2="70" class="wire" /><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(592,70) rotate(0)"/><text x="592" y="58" text-anchor="end" class="slbl">amp</text><circle cx="462" cy="70" r="3.5" class="node"/><line x1="462" y1="70" x2="462" y2="80" class="wire" /><path d="M462 80 v4 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-8 4 v0" class="comp-line" /><line x1="462" y1="124" x2="462" y2="132" class="wire" /><line x1="449" y1="132" x2="475" y2="132" class="comp-line" /><line x1="449" y1="141" x2="475" y2="141" class="comp-line" /><line x1="462" y1="141" x2="462" y2="152" class="wire" /><line x1="449" y1="152" x2="475" y2="152" class="comp-line" /><line x1="454" y1="157" x2="470" y2="157" class="comp-line" /><line x1="459" y1="162" x2="465" y2="162" class="comp-line" /><text x="480" y="106" text-anchor="start" class="slbl">no resistance</text><path d="M332 78 H450 V150" class="hil" /><text x="462" y="186" text-anchor="middle" class="scop">highs go to ground</text>
+</svg></div>
+<figcaption>The green line is the treble. The knob decides whether it can get out through the capacitor.</figcaption>
+</figure>
+  <div class="demo" id="gtr">
+    <p class="lh">Turn it</p>
+    <p>This graph is worked out from the parts in the circuit. Change the pickup, the cable and the knob, and watch the bump.</p>
+    <svg viewBox="0 0 620 210" class="plot" role="img" aria-label="Live graph of a guitar's tone"></svg>
+    <label>Pickup <select data-p="L"><option value="2.5">Single coil</option><option value="4.5" selected>Humbucker</option><option value="7.5">P90</option></select></label>
+    <label>Tone knob <input type="range" data-p="t" min="0" max="10" step="0.1" value="10"><output></output></label>
+    <label>Cable <input type="range" data-p="c" min="1" max="12" step="0.5" value="4"><output></output></label>
+  </div>
+  <p>With the tone on 0 there's still a bump, much lower down. That's the thick, vocal lead sound people get with the tone rolled right off.</p>
+</section>
+<section id="cable">
+  <h2>Why the cable matters</h2>
+  <p>A longer cable has more capacitance, so the bump moves down and the guitar gets a little darker. Coming out of a buffer pedal or an active bass, the length hardly matters. The electronics are strong enough to drive the cable without help.</p>
+  <p>Turning down the volume knob can take off some treble too. It puts resistance between the pickup and the cable, and that resistance and the cable make a low-pass filter. Some guitars have a small capacitor on the volume knob to let the highs skip past it.</p>
+  <details><summary>Go deeper: the numbers behind the graph</summary>
+    <p>I've used typical values: 2.5 henries for a single coil, 4.5 for a humbucker, 7.5 for a P90, 500,000 &#8486; knobs, a 0.022 &#181;F tone capacitor and about 100 pF of capacitance for each metre of cable, plus the pickup's own. Real pickups vary a lot, and many single coil guitars use 250,000 &#8486; knobs, which flatten the bump. So go by the shapes more than the exact numbers.</p>
+  </details>
+</section>
+<section class="try">
+  <h2>Try it</h2>
+  <p>Plug a passive guitar straight into an amp with the shortest cable you've got, then the longest. Play the same bright part both times. Then turn the volume knob down to about 5 and listen to what happens to the top end.</p>
+</section>
+<div class="take"><p class="lh">Take this with you</p><p>A guitar's tone comes from the pickup, the knobs and the cable working together as one circuit.</p></div>
+
+<footer><div class="pn"><a href="lesson-8-resonance.html">&#8592; Lesson 8: Resonance</a><a href="lessons.html">All lessons</a><a href="lesson-10-transformers.html">Lesson 10: Transformers and balanced cables &#8594;</a></div></footer>
+</div>
+<script>
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());(function(){
+var AC=window.AudioContext||window.webkitAudioContext,ctx,stopNow;
+function get(){if(!AC)return null;ctx=ctx||new AC();ctx.resume();return ctx;}
+function halt(){if(stopNow){var s=stopNow;stopNow=null;s();}}
+function lines(c,out){ // a held chord with plenty of harmonics
+  return [110,164.8,220,277.2,329.6].map(function(f,i){var o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;o.detune.value=i*3-6;g.gain.value=.2;o.connect(g).connect(out);o.start();return o;});}
+var hz=function(v){return 40*Math.pow(400,v);},fmt=function(f){return f<1000?Math.round(f)+' Hz':(f/1000).toFixed(1)+' kHz';};
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;p.appendChild(e);return e;}
+function grid(svg,h,lo,hi,zero){
+  [[100,'100'],[1000,'1k'],[10000,'10k Hz']].forEach(function(m){var x=40+560*Math.log(m[0]/lo)/Math.log(hi/lo);el('line',{x1:x,x2:x,y1:12,y2:h-26,'class':'pipe hair'},svg);el('text',{x:x,y:h-10,'text-anchor':'middle','class':'slbl'},svg,m[1]);});
+  el('line',{x1:40,x2:600,y1:zero,y2:zero,'class':'pipe hair','stroke-dasharray':'3 4'},svg);el('text',{x:34,y:zero+4,'text-anchor':'end','class':'slbl'},svg,'0 dB');
+  return el('path',{'class':'sigt',d:''},svg);}
+function curve(path,fn,lo,hi,zero,sc,max,min){var d='';for(var i=0;i<=200;i++){var y=zero-fn(lo*Math.pow(hi/lo,i/200),i)*sc;d+=(i?'L':'M')+(40+2.8*i).toFixed(1)+' '+Math.max(min,Math.min(max,y)).toFixed(1);}path.setAttribute('d',d);}
+document.querySelectorAll('[data-demo]').forEach(function(box){
+  var kind=box.dataset.demo,svg=box.querySelector('.plot'),btn=box.querySelector('.play'),zero=kind==='bell'?72:40,path=grid(svg,170,40,16000,zero),live=null;
+  if(!AC||!window.OfflineAudioContext){btn.disabled=true;return;}
+  var off=new OfflineAudioContext(1,1,48000),freqs=new Float32Array(201);for(var i=0;i<=200;i++)freqs[i]=40*Math.pow(400,i/200);
+  function make(c){return kind==='bell'?[c.createBiquadFilter()]:[c.createBiquadFilter(),c.createBiquadFilter()];}
+  function val(p){return +box.querySelector('[data-p="'+p+'"]').value;}
+  function say(p,t){box.querySelector('[data-p="'+p+'"]').nextElementSibling.textContent=t;}
+  function set(n,now){function s(a,v){if(now)a.value=v;else a.setTargetAtTime(v,ctx.currentTime,.02);}
+    if(kind==='bell'){n[0].type='peaking';s(n[0].frequency,hz(val('f')));s(n[0].gain,val('g'));s(n[0].Q,.4*Math.pow(25,val('q')));}
+    else{n[0].type='lowpass';n[1].type='highpass';s(n[0].frequency,val('lp')>=.999?20000:hz(val('lp')));s(n[1].frequency,val('hp')<=.001?10:hz(val('hp')));s(n[0].Q,-3);s(n[1].Q,-3);}}
+  function draw(){var n=make(off);set(n,true);var tot=new Float32Array(201).fill(1);n.forEach(function(f){var m=new Float32Array(201),p=new Float32Array(201);f.getFrequencyResponse(freqs,m,p);for(var i=0;i<201;i++)tot[i]*=m[i];});
+    curve(path,function(f,i){return 20*Math.log10(tot[i]+1e-6);},40,16000,zero,kind==='bell'?3.4:3,144,14);
+    if(kind==='bell'){say('f',fmt(hz(val('f'))));var g=val('g');say('g',(g>0?'+':g<0?'\u2212':'')+Math.abs(g)+' dB');say('q',val('q')>.6?'narrow':val('q')<.25?'wide':'medium');}
+    else{say('lp',val('lp')>=.999?'off':fmt(hz(val('lp'))));say('hp',val('hp')<=.001?'off':fmt(hz(val('hp'))));}
+    if(live)set(live);}
+  box.querySelectorAll('input').forEach(function(x){x.addEventListener('input',draw);});draw();
+  btn.addEventListener('click',function(){if(live){halt();return;}halt();var c=get(),g=c.createGain(),n=make(c),pre=c.createGain(),lim=c.createDynamicsCompressor();g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.16,c.currentTime+.1);
+    set(n,true);var o=lines(c,pre),last=pre;n.forEach(function(f){last.connect(f);last=f;});last.connect(lim).connect(g).connect(c.destination);live=n;btn.textContent='Stop';
+    stopNow=function(){live=null;btn.textContent='Play';g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(0,c.currentTime,.03);o.forEach(function(x){x.stop(c.currentTime+.3);});};});
+});
+document.querySelectorAll('#dbs button').forEach(function(b){b.addEventListener('click',function(){halt();var c=get();if(!c)return;var o=c.createOscillator(),g=c.createGain(),t=c.currentTime+.05,v=.16,w=v*Math.pow(10,-b.dataset.db/20);
+  o.frequency.value=440;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.setValueAtTime(v,t+.97);g.gain.linearRampToValueAtTime(w,t+1);g.gain.setValueAtTime(w,t+2);g.gain.linearRampToValueAtTime(0,t+2.05);
+  o.connect(g).connect(c.destination);o.start(t);o.stop(t+2.1);b.classList.add('on');stopNow=function(){try{o.stop();}catch(e){}};o.onended=function(){b.classList.remove('on');};});});
+var S={clean:function(x){return x;},lop:function(x){return x-.35*x*x;},even:function(x){return Math.tanh(2.2*x);},hard:function(x){return Math.max(-1,Math.min(1,4*x));}};
+document.querySelectorAll('#sat button').forEach(function(b){b.addEventListener('click',function(){halt();var c=get();if(!c)return;var fn=S[b.dataset.s],n=2048,m=0,r=0,i,y=[],curveA=new Float32Array(n);
+  for(i=0;i<n;i++)y.push(fn(Math.sin(2*Math.PI*i/n)));m=y.reduce(function(a,q){return a+q;},0)/n;r=Math.sqrt(y.reduce(function(a,q){return a+(q-m)*(q-m);},0)/n);
+  for(i=0;i<n;i++)curveA[i]=(fn(i/(n-1)*2-1)-m)*.7071/r;
+  var o=c.createOscillator(),w=c.createWaveShaper(),g=c.createGain(),t=c.currentTime;w.curve=curveA;w.oversample='4x';o.frequency.value=220;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.04);g.gain.setValueAtTime(.16,t+1.9);g.gain.linearRampToValueAtTime(0,t+2);
+  o.connect(w).connect(g).connect(c.destination);o.start(t);o.stop(t+2.05);b.classList.add('on');stopNow=function(){try{o.stop();}catch(e){}};o.onended=function(){b.classList.remove('on');};});});
+var pr=document.getElementById('potr');
+if(pr){var up=function(){var k=pr.value/10,y=170-130*k,d='';document.getElementById('poto').textContent=(+pr.value).toFixed(1).replace('.0','');document.getElementById('potfill').setAttribute('y',y);document.getElementById('potfill').setAttribute('height',130*k);document.getElementById('potarm').setAttribute('transform','translate(0,'+y+')');document.getElementById('potout').textContent=k.toFixed(2).replace(/0$/,'')+' volts out';
+  for(var i=0;i<=120;i++)d+=(i?'L':'M')+(424+i*1.3).toFixed(1)+' '+(106-50*k*Math.sin(i/120*6*Math.PI)).toFixed(1);document.getElementById('potwave').setAttribute('d',d);};pr.addEventListener('input',up);up();}
+var G=document.getElementById('gtr');
+if(G){var gs=G.querySelector('.plot'),gp=grid(gs,210,50,16000,110);
+  var gq=function(p){return +G.querySelector('[data-p="'+p+'"]').value;};
+  var gd=function(){var L=gq('L'),t=gq('t'),m=gq('c'),Rt=5e5*Math.pow(t/10,2.5),C=(m*100+120)*1e-12,Ct=22e-9,Rs=8000,Gp=1/5e5+1/1e6;
+    G.querySelector('[data-p="t"]').nextElementSibling.textContent=t.toFixed(1).replace('.0','');G.querySelector('[data-p="c"]').nextElementSibling.textContent=m+' m';
+    curve(gp,function(f){var w=2*Math.PI*f,xc=1/(w*Ct),q=Rt*Rt+xc*xc,yr=Gp+Rt/q,yi=w*C+xc/q,re=1+Rs*yr-w*L*yi,im=Rs*yi+w*L*yr;return 20*Math.log10((1+Rs*Gp)/Math.sqrt(re*re+im*im));},50,16000,110,5,184,14);};
+  G.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',gd);});gd();}
+})();
+
+</script>
+</body>
+</html>

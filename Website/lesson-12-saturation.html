@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saturation and harmonics | Hands on Tone</title>
+<meta name="description" content="What happens when you push it, and why it can sound good.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
+    --copper:#A9662F;--teal:#0F6E6A;--water:#2C7DA0;--rule:#CFCABB;--grid:#D7D2C4;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;font-size:18px;line-height:1.62;padding:0 20px}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 0 96px}
+
+  header{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:14px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--water);margin:0 0 14px}
+  h1{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(30px,6vw,52px);
+    line-height:1.02;letter-spacing:-.02em;margin:0 0 12px}
+  .lede{font-size:19px;color:var(--ink-soft);max-width:62ch;margin:0}
+  .sig-line{width:100%;height:26px;margin:22px 0 0}
+
+  section{margin:48px 0}
+  .sechead{display:flex;align-items:baseline;gap:14px;margin:0 0 6px;
+    border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .desig{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:13px;
+    color:var(--panel);background:var(--ink);padding:3px 9px;border-radius:2px;
+    letter-spacing:.04em;flex:none;transform:translateY(-2px)}
+  h2{font-family:"Archivo",sans-serif;font-weight:700;font-size:23px;letter-spacing:-.01em;margin:0}
+  h3{font-family:"Archivo",sans-serif;font-weight:600;font-size:16px;margin:26px 0 0}
+  p{margin:14px 0}
+  strong{font-weight:700}
+  em.term{font-style:normal;border-bottom:1.5px dotted var(--water);color:var(--ink)}
+  .k{font-family:"IBM Plex Mono",monospace;color:var(--copper);font-size:.94em}
+
+  figure{margin:22px 0;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 16px 10px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-soft);margin-top:8px;line-height:1.5}
+
+  .formula{font-family:"IBM Plex Mono",monospace;background:var(--ink);color:var(--panel);
+    padding:14px 18px;border-radius:5px;font-size:16px;margin:18px 0;overflow-x:auto;white-space:nowrap}
+  .formula .hl{color:#E7B778}
+
+  .twin{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+  @media(max-width:640px){.twin{grid-template-columns:1fr}}
+  .twin figure{margin:0}
+
+  .principles{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--water);
+    border-radius:6px;padding:8px 24px}
+  .principles li{margin:14px 0;padding-left:4px}
+  .principles li::marker{color:var(--water);font-family:"IBM Plex Mono",monospace;font-size:.8em}
+
+  .leak{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--copper);
+    border-radius:6px;padding:2px 22px;margin:22px 0}
+  .leak .lh{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--copper);margin:14px 0 0}
+
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:16px}
+  th{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;text-align:left;
+    border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+  td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+  td:first-child{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--copper);white-space:nowrap}
+
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+  .next{display:inline-block;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+    color:var(--copper)}
+
+  /* schematic + water primitives */
+  .wire{stroke:var(--ink);stroke-width:1.7;fill:none;stroke-linecap:round}
+  .comp{stroke:var(--ink);stroke-width:1.7;fill:var(--panel)}
+  .comp-line{stroke:var(--ink);stroke-width:1.7;fill:none;stroke-linecap:round}
+  .node{fill:var(--ink)}
+  .pipe{stroke:#8B98A0;stroke-width:2;fill:none}
+  .pipefill{fill:#DCE6EA}
+  .water{stroke:var(--water);stroke-width:5;fill:none;stroke-linecap:round}
+  .wflow{stroke:var(--water);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:3 8;animation:flow 1s linear infinite}
+  .wflow.slow{animation-duration:2.4s}
+  .wflow.fast{animation-duration:.5s}
+  .wflow.thin{stroke-width:2.5}
+  .wfill{fill:var(--water);opacity:.7}
+  .memb{stroke:#7A4B3A;stroke-width:3.5;fill:none;stroke-linecap:round}
+  .arrw{fill:var(--water)}
+  .arrk{fill:var(--ink)}
+  .arrc{fill:var(--copper)}
+  .slbl{font-family:"IBM Plex Mono",monospace;font-size:11px;fill:var(--ink-soft)}
+  .sval{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--ink);font-weight:500}
+  .sname{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;fill:var(--ink)}
+  .scop{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--copper);font-weight:500}
+  .divr{stroke:var(--rule);stroke-width:1.4;stroke-dasharray:3 4}
+  .spin{transform-box:fill-box;transform-origin:center;animation:spin 5s linear infinite}
+  .spin.slow{animation-duration:11s}
+  .pulse{animation:pulse 2.4s ease-in-out infinite}
+  .sig{stroke:var(--copper);stroke-width:2.6;fill:none;stroke-linecap:round}
+  .sigt{stroke:var(--teal);stroke-width:2.6;fill:none;stroke-linecap:round}
+  @keyframes flow{to{stroke-dashoffset:-11}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+  @media(prefers-reduced-motion:reduce){.wflow,.spin,.pulse{animation:none}}
+
+  .wflow.fast{animation-duration:.5s}
+  .pipe.wide{stroke-width:12;stroke:#C6D3D8}
+  .stand{fill:var(--rule)}
+  .wheel{stroke:var(--ink);stroke-width:1.7;fill:var(--panel);fill-opacity:.75}
+  .cur{stroke:var(--copper);stroke-width:3.4;fill:none;stroke-linecap:round;stroke-dasharray:3 8;animation:flow .3s linear infinite}
+  .wflow.pale{stroke:#DCE6EA;stroke-width:3}
+  .onc{font-family:"IBM Plex Mono",monospace;font-size:14px;fill:#F4F2EB;font-weight:500}
+  .sthin{stroke-width:1.6}
+  .divr.dk{stroke:var(--ink-soft)}
+  .neg{fill:#2C7DA0} .pos{fill:#A9662F} .elec{fill:var(--teal)} .arrt{fill:var(--teal)}
+  .steal{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--teal);font-weight:500}
+  .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px 28px;margin:26px 0 0}
+  .toc a{display:flex;gap:12px;align-items:baseline;padding:6px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.35}
+  .toc a:hover,.toc a:focus-visible{color:var(--copper)}
+  .toc span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--copper);min-width:30px}
+  section{scroll-margin-top:16px}
+  @media(max-width:640px){.scroll{overflow-x:auto}.scroll svg{min-width:560px}}
+  @media(prefers-reduced-motion:reduce){.cur{animation:none}}
+
+  a{color:var(--teal)}
+  section>h2{margin:0 0 6px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .sechead h2{border:0;padding:0;margin:0}
+  .take,.hear,.try{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:4px 22px 8px;margin:32px 0}
+  .try{border-left:4px solid var(--teal)} .try h2{border:0;padding:12px 0 0;font-size:19px;margin:0}
+  .take{border-left:4px solid var(--ink)} .take p:last-child{font-size:21px;line-height:1.4;margin:8px 0 16px}
+  .hear{border-left:4px solid var(--teal)}
+  .lh{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin:14px 0 0}
+  .small{font-size:16px;color:var(--ink-soft)}
+  .tones{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .tones button{font:inherit;font-size:15px;line-height:1.35;text-align:left;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:10px 12px;cursor:pointer}
+  .tones strong{display:block;font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:500;color:var(--teal)}
+  .tones button:hover,.tones button.on{border-color:var(--teal)} .tones button.on{background:#DDE8E2}
+  .tones button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  details{border:1px solid var(--rule);border-radius:6px;padding:0 22px;margin:22px 0}
+  summary{cursor:pointer;font-family:"Archivo",sans-serif;font-weight:600;font-size:16px;padding:14px 0}
+  .demo{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--teal);border-radius:6px;padding:4px 22px 18px;margin:28px 0}
+  .demo svg{display:block;width:100%;height:auto;margin:8px 0}
+  .demo label{display:grid;grid-template-columns:120px 1fr 84px;gap:12px;align-items:center;font-size:16px;margin:8px 0}
+  .demo output{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--copper);text-align:right}
+  .demo input[type=range]{width:100%;accent-color:var(--teal)} .demo select{font:inherit;font-size:16px;padding:4px 8px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
+  .play{font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;color:var(--panel);background:var(--teal);border:0;border-radius:5px;padding:9px 22px;margin:4px 0 8px;cursor:pointer}
+  .play:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .hair{stroke-width:1;opacity:.7} .faint{opacity:.35} .hil{stroke:var(--teal);stroke-width:3;fill:none;stroke-dasharray:3 7;stroke-linecap:round;animation:flow2 1s linear infinite}
+  @keyframes flow2{to{stroke-dashoffset:-10}}
+  .sigw{stroke:var(--water);stroke-width:2.6;fill:none} .swat{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--water);font-weight:500}
+  .steps{padding-left:24px} .steps li{margin:12px 0} .steps li::marker{font-family:"IBM Plex Mono",monospace;font-size:.8em;color:var(--copper)}
+  .part{font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;margin:22px 0 2px}
+  @media(max-width:560px){.demo label{grid-template-columns:92px 1fr 70px;gap:8px}}
+  @media(prefers-reduced-motion:reduce){.hil{animation:none}}
+  .eyebrow a{color:inherit;text-underline-offset:4px}
+  .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="eyebrow"><a href="lessons.html">All lessons</a> &#183; lesson 12</p>
+  <h1>Saturation and harmonics</h1>
+  <p class="lede">What happens when you push it, and why it can sound good.</p>
+  <svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg>
+</header>
+<section>
+  <p>Sing the same line quietly, then shout it. It gets louder, and it also gets rougher and brighter. Gear does something similar when you push it. This lesson is about why that adds something you can hear, and why sometimes it's lovely and sometimes it isn't.</p>
+  <p>You'll need frequency from <a href="lesson-4-sound-becomes-signal.html">lesson 4</a> and clipping from <a href="lesson-11-amplifying.html">lesson 11</a>.</p>
+</section>
+<section id="harmonics">
+  <h2>Bend the wave and you add notes</h2>
+  <p>A plain tone is a smooth wave at one frequency. Push it through something that can't quite keep up and the tops get rounded off. The wave has a new shape.</p>
+  <p>The new shape is the old tone plus some extra ones, at 2, 3, 4 times the frequency and so on. They're called <em class="term">harmonics</em>. Nobody added them separately. Changing the shape and adding harmonics are the same thing.</p>
+  <p>You already know harmonics from instruments. A flute and a saxophone can play the same A, and a big part of what makes them different is how much of each harmonic they have.</p>
+</section>
+<section id="shapes">
+  <h2>The shape decides which notes</h2>
+<figure>
+<div class="scroll"><svg viewBox="0 0 620 212" role="img" aria-label="The wave on top, and the notes inside it below. 1 is the note you played.">
+<text x="82" y="22" text-anchor="middle" class="sname">clean</text><line x1="18" y1="64" x2="146" y2="64" class="pipe" stroke-dasharray="2 5"/><path d="M18.0 64.0 L19.0 61.3 L20.0 58.5 L21.0 55.9 L22.0 53.3 L23.0 50.8 L24.0 48.4 L25.0 46.2 L26.0 44.2 L27.0 42.4 L28.0 40.7 L29.0 39.3 L30.0 38.1 L31.0 37.2 L32.0 36.5 L33.0 36.1 L34.0 36.0 L35.0 36.1 L36.0 36.5 L37.0 37.2 L38.0 38.1 L39.0 39.3 L40.0 40.7 L41.0 42.4 L42.0 44.2 L43.0 46.2 L44.0 48.4 L45.0 50.8 L46.0 53.3 L47.0 55.9 L48.0 58.5 L49.0 61.3 L50.0 64.0 L51.0 66.7 L52.0 69.5 L53.0 72.1 L54.0 74.7 L55.0 77.2 L56.0 79.6 L57.0 81.8 L58.0 83.8 L59.0 85.6 L60.0 87.3 L61.0 88.7 L62.0 89.9 L63.0 90.8 L64.0 91.5 L65.0 91.9 L66.0 92.0 L67.0 91.9 L68.0 91.5 L69.0 90.8 L70.0 89.9 L71.0 88.7 L72.0 87.3 L73.0 85.6 L74.0 83.8 L75.0 81.8 L76.0 79.6 L77.0 77.2 L78.0 74.7 L79.0 72.1 L80.0 69.5 L81.0 66.7 L82.0 64.0 L83.0 61.3 L84.0 58.5 L85.0 55.9 L86.0 53.3 L87.0 50.8 L88.0 48.4 L89.0 46.2 L90.0 44.2 L91.0 42.4 L92.0 40.7 L93.0 39.3 L94.0 38.1 L95.0 37.2 L96.0 36.5 L97.0 36.1 L98.0 36.0 L99.0 36.1 L100.0 36.5 L101.0 37.2 L102.0 38.1 L103.0 39.3 L104.0 40.7 L105.0 42.4 L106.0 44.2 L107.0 46.2 L108.0 48.4 L109.0 50.8 L110.0 53.3 L111.0 55.9 L112.0 58.5 L113.0 61.3 L114.0 64.0 L115.0 66.7 L116.0 69.5 L117.0 72.1 L118.0 74.7 L119.0 77.2 L120.0 79.6 L121.0 81.8 L122.0 83.8 L123.0 85.6 L124.0 87.3 L125.0 88.7 L126.0 89.9 L127.0 90.8 L128.0 91.5 L129.0 91.9 L130.0 92.0 L131.0 91.9 L132.0 91.5 L133.0 90.8 L134.0 89.9 L135.0 88.7 L136.0 87.3 L137.0 85.6 L138.0 83.8 L139.0 81.8 L140.0 79.6 L141.0 77.2 L142.0 74.7 L143.0 72.1 L144.0 69.5 L145.0 66.7 L146.0 64.0" class="sig" /><line x1="18" y1="170" x2="146" y2="170" class="pipe" /><rect x="21" y="116.0" width="9" height="54.0" fill="#A9662F"/><text x="25.5" y="183" text-anchor="middle" class="slbl">1</text><text x="39.5" y="183" text-anchor="middle" class="slbl">2</text><text x="53.5" y="183" text-anchor="middle" class="slbl">3</text><text x="67.5" y="183" text-anchor="middle" class="slbl">4</text><text x="81.5" y="183" text-anchor="middle" class="slbl">5</text><text x="95.5" y="183" text-anchor="middle" class="slbl">6</text><text x="109.5" y="183" text-anchor="middle" class="slbl">7</text><text x="123.5" y="183" text-anchor="middle" class="slbl">8</text><text x="137.5" y="183" text-anchor="middle" class="slbl">9</text><text x="234" y="22" text-anchor="middle" class="sname">lopsided</text><line x1="170" y1="64" x2="298" y2="64" class="pipe" stroke-dasharray="2 5"/><path d="M170.0 59.8 L171.0 57.6 L172.0 55.5 L173.0 53.6 L174.0 51.9 L175.0 50.4 L176.0 49.2 L177.0 48.1 L178.0 47.1 L179.0 46.4 L180.0 45.8 L181.0 45.3 L182.0 44.9 L183.0 44.7 L184.0 44.5 L185.0 44.4 L186.0 44.3 L187.0 44.4 L188.0 44.5 L189.0 44.7 L190.0 44.9 L191.0 45.3 L192.0 45.8 L193.0 46.4 L194.0 47.1 L195.0 48.1 L196.0 49.2 L197.0 50.4 L198.0 51.9 L199.0 53.6 L200.0 55.5 L201.0 57.6 L202.0 59.8 L203.0 62.2 L204.0 64.8 L205.0 67.5 L206.0 70.2 L207.0 72.9 L208.0 75.6 L209.0 78.3 L210.0 80.9 L211.0 83.2 L212.0 85.4 L213.0 87.3 L214.0 89.0 L215.0 90.3 L216.0 91.2 L217.0 91.8 L218.0 92.0 L219.0 91.8 L220.0 91.2 L221.0 90.3 L222.0 89.0 L223.0 87.3 L224.0 85.4 L225.0 83.2 L226.0 80.9 L227.0 78.3 L228.0 75.6 L229.0 72.9 L230.0 70.2 L231.0 67.5 L232.0 64.8 L233.0 62.2 L234.0 59.8 L235.0 57.6 L236.0 55.5 L237.0 53.6 L238.0 51.9 L239.0 50.4 L240.0 49.2 L241.0 48.1 L242.0 47.1 L243.0 46.4 L244.0 45.8 L245.0 45.3 L246.0 44.9 L247.0 44.7 L248.0 44.5 L249.0 44.4 L250.0 44.3 L251.0 44.4 L252.0 44.5 L253.0 44.7 L254.0 44.9 L255.0 45.3 L256.0 45.8 L257.0 46.4 L258.0 47.1 L259.0 48.1 L260.0 49.2 L261.0 50.4 L262.0 51.9 L263.0 53.6 L264.0 55.5 L265.0 57.6 L266.0 59.8 L267.0 62.2 L268.0 64.8 L269.0 67.5 L270.0 70.2 L271.0 72.9 L272.0 75.6 L273.0 78.3 L274.0 80.9 L275.0 83.2 L276.0 85.4 L277.0 87.3 L278.0 89.0 L279.0 90.3 L280.0 91.2 L281.0 91.8 L282.0 92.0 L283.0 91.8 L284.0 91.2 L285.0 90.3 L286.0 89.0 L287.0 87.3 L288.0 85.4 L289.0 83.2 L290.0 80.9 L291.0 78.3 L292.0 75.6 L293.0 72.9 L294.0 70.2 L295.0 67.5 L296.0 64.8 L297.0 62.2 L298.0 59.8" class="sig" /><line x1="170" y1="170" x2="298" y2="170" class="pipe" /><rect x="173" y="116.0" width="9" height="54.0" fill="#A9662F"/><text x="177.5" y="183" text-anchor="middle" class="slbl">1</text><rect x="187" y="134.2" width="9" height="35.8" fill="#0F6E6A"/><text x="191.5" y="183" text-anchor="middle" class="slbl">2</text><text x="205.5" y="183" text-anchor="middle" class="slbl">3</text><text x="219.5" y="183" text-anchor="middle" class="slbl">4</text><text x="233.5" y="183" text-anchor="middle" class="slbl">5</text><text x="247.5" y="183" text-anchor="middle" class="slbl">6</text><text x="261.5" y="183" text-anchor="middle" class="slbl">7</text><text x="275.5" y="183" text-anchor="middle" class="slbl">8</text><text x="289.5" y="183" text-anchor="middle" class="slbl">9</text><text x="386" y="22" text-anchor="middle" class="sname">squashed evenly</text><line x1="322" y1="64" x2="450" y2="64" class="pipe" stroke-dasharray="2 5"/><path d="M322.0 64.0 L323.0 57.9 L324.0 52.4 L325.0 47.8 L326.0 44.3 L327.0 41.7 L328.0 39.9 L329.0 38.6 L330.0 37.8 L331.0 37.2 L332.0 36.7 L333.0 36.5 L334.0 36.3 L335.0 36.1 L336.0 36.1 L337.0 36.0 L338.0 36.0 L339.0 36.0 L340.0 36.1 L341.0 36.1 L342.0 36.3 L343.0 36.5 L344.0 36.7 L345.0 37.2 L346.0 37.8 L347.0 38.6 L348.0 39.9 L349.0 41.7 L350.0 44.3 L351.0 47.8 L352.0 52.4 L353.0 57.9 L354.0 64.0 L355.0 70.1 L356.0 75.6 L357.0 80.2 L358.0 83.7 L359.0 86.3 L360.0 88.1 L361.0 89.4 L362.0 90.2 L363.0 90.8 L364.0 91.3 L365.0 91.5 L366.0 91.7 L367.0 91.9 L368.0 91.9 L369.0 92.0 L370.0 92.0 L371.0 92.0 L372.0 91.9 L373.0 91.9 L374.0 91.7 L375.0 91.5 L376.0 91.3 L377.0 90.8 L378.0 90.2 L379.0 89.4 L380.0 88.1 L381.0 86.3 L382.0 83.7 L383.0 80.2 L384.0 75.6 L385.0 70.1 L386.0 64.0 L387.0 57.9 L388.0 52.4 L389.0 47.8 L390.0 44.3 L391.0 41.7 L392.0 39.9 L393.0 38.6 L394.0 37.8 L395.0 37.2 L396.0 36.7 L397.0 36.5 L398.0 36.3 L399.0 36.1 L400.0 36.1 L401.0 36.0 L402.0 36.0 L403.0 36.0 L404.0 36.1 L405.0 36.1 L406.0 36.3 L407.0 36.5 L408.0 36.7 L409.0 37.2 L410.0 37.8 L411.0 38.6 L412.0 39.9 L413.0 41.7 L414.0 44.3 L415.0 47.8 L416.0 52.4 L417.0 57.9 L418.0 64.0 L419.0 70.1 L420.0 75.6 L421.0 80.2 L422.0 83.7 L423.0 86.3 L424.0 88.1 L425.0 89.4 L426.0 90.2 L427.0 90.8 L428.0 91.3 L429.0 91.5 L430.0 91.7 L431.0 91.9 L432.0 91.9 L433.0 92.0 L434.0 92.0 L435.0 92.0 L436.0 91.9 L437.0 91.9 L438.0 91.7 L439.0 91.5 L440.0 91.3 L441.0 90.8 L442.0 90.2 L443.0 89.4 L444.0 88.1 L445.0 86.3 L446.0 83.7 L447.0 80.2 L448.0 75.6 L449.0 70.1 L450.0 64.0" class="sig" /><line x1="322" y1="170" x2="450" y2="170" class="pipe" /><rect x="325" y="116.0" width="9" height="54.0" fill="#A9662F"/><text x="329.5" y="183" text-anchor="middle" class="slbl">1</text><text x="343.5" y="183" text-anchor="middle" class="slbl">2</text><rect x="353" y="133.6" width="9" height="36.4" fill="#2C7DA0"/><text x="357.5" y="183" text-anchor="middle" class="slbl">3</text><text x="371.5" y="183" text-anchor="middle" class="slbl">4</text><rect x="381" y="147.9" width="9" height="22.1" fill="#2C7DA0"/><text x="385.5" y="183" text-anchor="middle" class="slbl">5</text><text x="399.5" y="183" text-anchor="middle" class="slbl">6</text><rect x="409" y="161.8" width="9" height="8.2" fill="#2C7DA0"/><text x="413.5" y="183" text-anchor="middle" class="slbl">7</text><text x="427.5" y="183" text-anchor="middle" class="slbl">8</text><text x="441.5" y="183" text-anchor="middle" class="slbl">9</text><text x="538" y="22" text-anchor="middle" class="sname">chopped</text><line x1="474" y1="64" x2="602" y2="64" class="pipe" stroke-dasharray="2 5"/><path d="M474.0 64.0 L475.0 53.0 L476.0 42.1 L477.0 36.0 L478.0 36.0 L479.0 36.0 L480.0 36.0 L481.0 36.0 L482.0 36.0 L483.0 36.0 L484.0 36.0 L485.0 36.0 L486.0 36.0 L487.0 36.0 L488.0 36.0 L489.0 36.0 L490.0 36.0 L491.0 36.0 L492.0 36.0 L493.0 36.0 L494.0 36.0 L495.0 36.0 L496.0 36.0 L497.0 36.0 L498.0 36.0 L499.0 36.0 L500.0 36.0 L501.0 36.0 L502.0 36.0 L503.0 36.0 L504.0 42.1 L505.0 53.0 L506.0 64.0 L507.0 75.0 L508.0 85.9 L509.0 92.0 L510.0 92.0 L511.0 92.0 L512.0 92.0 L513.0 92.0 L514.0 92.0 L515.0 92.0 L516.0 92.0 L517.0 92.0 L518.0 92.0 L519.0 92.0 L520.0 92.0 L521.0 92.0 L522.0 92.0 L523.0 92.0 L524.0 92.0 L525.0 92.0 L526.0 92.0 L527.0 92.0 L528.0 92.0 L529.0 92.0 L530.0 92.0 L531.0 92.0 L532.0 92.0 L533.0 92.0 L534.0 92.0 L535.0 92.0 L536.0 85.9 L537.0 75.0 L538.0 64.0 L539.0 53.0 L540.0 42.1 L541.0 36.0 L542.0 36.0 L543.0 36.0 L544.0 36.0 L545.0 36.0 L546.0 36.0 L547.0 36.0 L548.0 36.0 L549.0 36.0 L550.0 36.0 L551.0 36.0 L552.0 36.0 L553.0 36.0 L554.0 36.0 L555.0 36.0 L556.0 36.0 L557.0 36.0 L558.0 36.0 L559.0 36.0 L560.0 36.0 L561.0 36.0 L562.0 36.0 L563.0 36.0 L564.0 36.0 L565.0 36.0 L566.0 36.0 L567.0 36.0 L568.0 42.1 L569.0 53.0 L570.0 64.0 L571.0 75.0 L572.0 85.9 L573.0 92.0 L574.0 92.0 L575.0 92.0 L576.0 92.0 L577.0 92.0 L578.0 92.0 L579.0 92.0 L580.0 92.0 L581.0 92.0 L582.0 92.0 L583.0 92.0 L584.0 92.0 L585.0 92.0 L586.0 92.0 L587.0 92.0 L588.0 92.0 L589.0 92.0 L590.0 92.0 L591.0 92.0 L592.0 92.0 L593.0 92.0 L594.0 92.0 L595.0 92.0 L596.0 92.0 L597.0 92.0 L598.0 92.0 L599.0 92.0 L600.0 85.9 L601.0 75.0 L602.0 64.0" class="sig" /><line x1="474" y1="170" x2="602" y2="170" class="pipe" /><rect x="477" y="116.0" width="9" height="54.0" fill="#A9662F"/><text x="481.5" y="183" text-anchor="middle" class="slbl">1</text><text x="495.5" y="183" text-anchor="middle" class="slbl">2</text><rect x="505" y="128.4" width="9" height="41.6" fill="#2C7DA0"/><text x="509.5" y="183" text-anchor="middle" class="slbl">3</text><text x="523.5" y="183" text-anchor="middle" class="slbl">4</text><rect x="533" y="135.6" width="9" height="34.4" fill="#2C7DA0"/><text x="537.5" y="183" text-anchor="middle" class="slbl">5</text><text x="551.5" y="183" text-anchor="middle" class="slbl">6</text><rect x="561" y="142.3" width="9" height="27.7" fill="#2C7DA0"/><text x="565.5" y="183" text-anchor="middle" class="slbl">7</text><text x="579.5" y="183" text-anchor="middle" class="slbl">8</text><rect x="589" y="150.0" width="9" height="20.0" fill="#2C7DA0"/><text x="593.5" y="183" text-anchor="middle" class="slbl">9</text><text x="310" y="204" text-anchor="middle" class="scop">each bar is a harmonic: green is even, blue is odd</text>
+</svg></div>
+<figcaption>The wave on top, and the notes inside it below. 1 is the note you played.</figcaption>
+</figure>
+  <ul class="principles">
+    <li><strong>Lopsided.</strong> One half of the wave gets squashed more than the other. That brings out even harmonics, mostly the 2nd, which is the same note an octave up. It blends in, so it sounds fuller.</li>
+    <li><strong>Squashed evenly.</strong> Both halves get rounded the same way. That gives you odd harmonics. The 3rd is an octave and a fifth up. It's firmer, with more edge.</li>
+    <li><strong>Chopped.</strong> The tops get cut off flat with sharp corners. That makes a long string of high harmonics, and it sounds harsh or fizzy.</li>
+  </ul>
+  <div class="hear" id="sat">
+    <p class="lh">Hear it</p>
+    <p>The same low note four ways, all at about the same level. Start with your volume low.</p>
+    <div class="tones">
+      <button type="button" data-s="clean"><strong>Clean</strong><span>one frequency</span></button>
+      <button type="button" data-s="lop"><strong>Lopsided</strong><span>adds the octave</span></button>
+      <button type="button" data-s="even"><strong>Squashed evenly</strong><span>adds odd harmonics</span></button>
+      <button type="button" data-s="hard"><strong>Chopped</strong><span>adds a lot of them</span></button>
+    </div>
+  </div>
+  <p>Gentle bending is usually called <em class="term">saturation</em>. A fuzz pedal and a warm preamp are doing the same kind of thing by very different amounts.</p>
+  <p>It gets messier with chords. The notes also make new notes between them, and those don't always fit. That's why a clean-sounding chord can turn to mud with a lot of distortion, and why guitarists use two-note power chords.</p>
+</section>
+<section id="iron">
+  <h2>What bends it</h2>
+  <p><strong>Transformers.</strong> The iron in a transformer is full of tiny magnetic regions called domains. A signal swings them into line. Push hard enough and they've nearly all swung, so the iron can't give you any more. The tops of the wave round off gently.</p>
+  <p>Low notes get there first, because each swing lasts longer and the magnetism has more time to build up. That's why driving a transformer thickens the bottom end before you notice much on top.</p>
+  <p><strong>Tubes and transistors.</strong> They bend the signal as they get near the limits of their power supply. A single-ended stage tends to be lopsided. A push-pull stage tends to squash evenly.</p>
+  <p><strong>Tape.</strong> It's magnetic too, so it runs out in a similar way. It squashes evenly, so you mostly get the 3rd harmonic.</p>
+  <p><strong>Diodes.</strong> A <em class="term">diode</em> works like a one-way valve. It lets current through in one direction, once there's enough voltage to push it open. Put a pair back to back across a signal and they trim the tops of the loud bits. Lots of overdrive pedals do this.</p>
+  <details><summary>Go deeper: iron remembers</summary>
+    <p>When you stop pushing a piece of iron, some of the magnetism stays behind. So where it is now depends on where it's just been. That's called <em class="term">hysteresis</em>.</p>
+    <p>It wastes a little energy as heat on every cycle and adds some distortion of its own, even at low levels. Audio transformers use iron that forgets quickly, to keep that small. A permanent magnet and a reel of tape are the opposite. They're made to remember.</p>
+  </details>
+</section>
+<section id="rack">
+  <h2>In my rack</h2>
+  <ul class="principles">
+    <li><strong>The CP5176</strong> compressor has a switch marked Dist that makes it lopsided on purpose, to bring out the 2nd harmonic.</li>
+    <li><strong>True Grit</strong> is a tube box, but it's push-pull, so it leans to the odd harmonics. It's more bite than warmth.</li>
+    <li><strong>The TS500</strong> copies the electronics of a tape machine, including a real coil that stands in for the tape head.</li>
+  </ul>
+</section>
+<section class="try">
+  <h2>Try it</h2>
+  <p>Put any saturation plugin or box on a bass and turn it up until you can clearly hear it. Then back it off until you only miss it when you switch it out. Match the levels as you go. Now listen on a phone. The harmonics are what let you hear a bass on a speaker that's too small to play it.</p>
+</section>
+<div class="take"><p class="lh">Take this with you</p><p>Change the shape of a wave and you add harmonics. A gentle bend adds a few. A sharp corner adds a lot.</p></div>
+
+<footer><div class="pn"><a href="lesson-11-amplifying.html">&#8592; Lesson 11: Tubes, transistors and amplifying</a><a href="lessons.html">All lessons</a><a href="lesson-13-into-the-computer.html">Lesson 13: Into the computer &#8594;</a></div></footer>
+</div>
+<script>
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());(function(){
+var AC=window.AudioContext||window.webkitAudioContext,ctx,stopNow;
+function get(){if(!AC)return null;ctx=ctx||new AC();ctx.resume();return ctx;}
+function halt(){if(stopNow){var s=stopNow;stopNow=null;s();}}
+function lines(c,out){ // a held chord with plenty of harmonics
+  return [110,164.8,220,277.2,329.6].map(function(f,i){var o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;o.detune.value=i*3-6;g.gain.value=.2;o.connect(g).connect(out);o.start();return o;});}
+var hz=function(v){return 40*Math.pow(400,v);},fmt=function(f){return f<1000?Math.round(f)+' Hz':(f/1000).toFixed(1)+' kHz';};
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;p.appendChild(e);return e;}
+function grid(svg,h,lo,hi,zero){
+  [[100,'100'],[1000,'1k'],[10000,'10k Hz']].forEach(function(m){var x=40+560*Math.log(m[0]/lo)/Math.log(hi/lo);el('line',{x1:x,x2:x,y1:12,y2:h-26,'class':'pipe hair'},svg);el('text',{x:x,y:h-10,'text-anchor':'middle','class':'slbl'},svg,m[1]);});
+  el('line',{x1:40,x2:600,y1:zero,y2:zero,'class':'pipe hair','stroke-dasharray':'3 4'},svg);el('text',{x:34,y:zero+4,'text-anchor':'end','class':'slbl'},svg,'0 dB');
+  return el('path',{'class':'sigt',d:''},svg);}
+function curve(path,fn,lo,hi,zero,sc,max,min){var d='';for(var i=0;i<=200;i++){var y=zero-fn(lo*Math.pow(hi/lo,i/200),i)*sc;d+=(i?'L':'M')+(40+2.8*i).toFixed(1)+' '+Math.max(min,Math.min(max,y)).toFixed(1);}path.setAttribute('d',d);}
+document.querySelectorAll('[data-demo]').forEach(function(box){
+  var kind=box.dataset.demo,svg=box.querySelector('.plot'),btn=box.querySelector('.play'),zero=kind==='bell'?72:40,path=grid(svg,170,40,16000,zero),live=null;
+  if(!AC||!window.OfflineAudioContext){btn.disabled=true;return;}
+  var off=new OfflineAudioContext(1,1,48000),freqs=new Float32Array(201);for(var i=0;i<=200;i++)freqs[i]=40*Math.pow(400,i/200);
+  function make(c){return kind==='bell'?[c.createBiquadFilter()]:[c.createBiquadFilter(),c.createBiquadFilter()];}
+  function val(p){return +box.querySelector('[data-p="'+p+'"]').value;}
+  function say(p,t){box.querySelector('[data-p="'+p+'"]').nextElementSibling.textContent=t;}
+  function set(n,now){function s(a,v){if(now)a.value=v;else a.setTargetAtTime(v,ctx.currentTime,.02);}
+    if(kind==='bell'){n[0].type='peaking';s(n[0].frequency,hz(val('f')));s(n[0].gain,val('g'));s(n[0].Q,.4*Math.pow(25,val('q')));}
+    else{n[0].type='lowpass';n[1].type='highpass';s(n[0].frequency,val('lp')>=.999?20000:hz(val('lp')));s(n[1].frequency,val('hp')<=.001?10:hz(val('hp')));s(n[0].Q,-3);s(n[1].Q,-3);}}
+  function draw(){var n=make(off);set(n,true);var tot=new Float32Array(201).fill(1);n.forEach(function(f){var m=new Float32Array(201),p=new Float32Array(201);f.getFrequencyResponse(freqs,m,p);for(var i=0;i<201;i++)tot[i]*=m[i];});
+    curve(path,function(f,i){return 20*Math.log10(tot[i]+1e-6);},40,16000,zero,kind==='bell'?3.4:3,144,14);
+    if(kind==='bell'){say('f',fmt(hz(val('f'))));var g=val('g');say('g',(g>0?'+':g<0?'\u2212':'')+Math.abs(g)+' dB');say('q',val('q')>.6?'narrow':val('q')<.25?'wide':'medium');}
+    else{say('lp',val('lp')>=.999?'off':fmt(hz(val('lp'))));say('hp',val('hp')<=.001?'off':fmt(hz(val('hp'))));}
+    if(live)set(live);}
+  box.querySelectorAll('input').forEach(function(x){x.addEventListener('input',draw);});draw();
+  btn.addEventListener('click',function(){if(live){halt();return;}halt();var c=get(),g=c.createGain(),n=make(c),pre=c.createGain(),lim=c.createDynamicsCompressor();g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.16,c.currentTime+.1);
+    set(n,true);var o=lines(c,pre),last=pre;n.forEach(function(f){last.connect(f);last=f;});last.connect(lim).connect(g).connect(c.destination);live=n;btn.textContent='Stop';
+    stopNow=function(){live=null;btn.textContent='Play';g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(0,c.currentTime,.03);o.forEach(function(x){x.stop(c.currentTime+.3);});};});
+});
+document.querySelectorAll('#dbs button').forEach(function(b){b.addEventListener('click',function(){halt();var c=get();if(!c)return;var o=c.createOscillator(),g=c.createGain(),t=c.currentTime+.05,v=.16,w=v*Math.pow(10,-b.dataset.db/20);
+  o.frequency.value=440;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.setValueAtTime(v,t+.97);g.gain.linearRampToValueAtTime(w,t+1);g.gain.setValueAtTime(w,t+2);g.gain.linearRampToValueAtTime(0,t+2.05);
+  o.connect(g).connect(c.destination);o.start(t);o.stop(t+2.1);b.classList.add('on');stopNow=function(){try{o.stop();}catch(e){}};o.onended=function(){b.classList.remove('on');};});});
+var S={clean:function(x){return x;},lop:function(x){return x-.35*x*x;},even:function(x){return Math.tanh(2.2*x);},hard:function(x){return Math.max(-1,Math.min(1,4*x));}};
+document.querySelectorAll('#sat button').forEach(function(b){b.addEventListener('click',function(){halt();var c=get();if(!c)return;var fn=S[b.dataset.s],n=2048,m=0,r=0,i,y=[],curveA=new Float32Array(n);
+  for(i=0;i<n;i++)y.push(fn(Math.sin(2*Math.PI*i/n)));m=y.reduce(function(a,q){return a+q;},0)/n;r=Math.sqrt(y.reduce(function(a,q){return a+(q-m)*(q-m);},0)/n);
+  for(i=0;i<n;i++)curveA[i]=(fn(i/(n-1)*2-1)-m)*.7071/r;
+  var o=c.createOscillator(),w=c.createWaveShaper(),g=c.createGain(),t=c.currentTime;w.curve=curveA;w.oversample='4x';o.frequency.value=220;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.04);g.gain.setValueAtTime(.16,t+1.9);g.gain.linearRampToValueAtTime(0,t+2);
+  o.connect(w).connect(g).connect(c.destination);o.start(t);o.stop(t+2.05);b.classList.add('on');stopNow=function(){try{o.stop();}catch(e){}};o.onended=function(){b.classList.remove('on');};});});
+var pr=document.getElementById('potr');
+if(pr){var up=function(){var k=pr.value/10,y=170-130*k,d='';document.getElementById('poto').textContent=(+pr.value).toFixed(1).replace('.0','');document.getElementById('potfill').setAttribute('y',y);document.getElementById('potfill').setAttribute('height',130*k);document.getElementById('potarm').setAttribute('transform','translate(0,'+y+')');document.getElementById('potout').textContent=k.toFixed(2).replace(/0$/,'')+' volts out';
+  for(var i=0;i<=120;i++)d+=(i?'L':'M')+(424+i*1.3).toFixed(1)+' '+(106-50*k*Math.sin(i/120*6*Math.PI)).toFixed(1);document.getElementById('potwave').setAttribute('d',d);};pr.addEventListener('input',up);up();}
+var G=document.getElementById('gtr');
+if(G){var gs=G.querySelector('.plot'),gp=grid(gs,210,50,16000,110);
+  var gq=function(p){return +G.querySelector('[data-p="'+p+'"]').value;};
+  var gd=function(){var L=gq('L'),t=gq('t'),m=gq('c'),Rt=5e5*Math.pow(t/10,2.5),C=(m*100+120)*1e-12,Ct=22e-9,Rs=8000,Gp=1/5e5+1/1e6;
+    G.querySelector('[data-p="t"]').nextElementSibling.textContent=t.toFixed(1).replace('.0','');G.querySelector('[data-p="c"]').nextElementSibling.textContent=m+' m';
+    curve(gp,function(f){var w=2*Math.PI*f,xc=1/(w*Ct),q=Rt*Rt+xc*xc,yr=Gp+Rt/q,yi=w*C+xc/q,re=1+Rs*yr-w*L*yi,im=Rs*yi+w*L*yr;return 20*Math.log10((1+Rs*Gp)/Math.sqrt(re*re+im*im));},50,16000,110,5,184,14);};
+  G.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',gd);});gd();}
+})();
+
+</script>
+</body>
+</html>

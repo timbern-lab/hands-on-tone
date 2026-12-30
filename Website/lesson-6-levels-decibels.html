@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Levels and decibels | Hands on Tone</title>
+<meta name="description" content="How we measure loud and quiet, and why mics need a preamp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
+    --copper:#A9662F;--teal:#0F6E6A;--water:#2C7DA0;--rule:#CFCABB;--grid:#D7D2C4;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;font-size:18px;line-height:1.62;padding:0 20px}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 0 96px}
+
+  header{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:14px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--water);margin:0 0 14px}
+  h1{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(30px,6vw,52px);
+    line-height:1.02;letter-spacing:-.02em;margin:0 0 12px}
+  .lede{font-size:19px;color:var(--ink-soft);max-width:62ch;margin:0}
+  .sig-line{width:100%;height:26px;margin:22px 0 0}
+
+  section{margin:48px 0}
+  .sechead{display:flex;align-items:baseline;gap:14px;margin:0 0 6px;
+    border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .desig{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:13px;
+    color:var(--panel);background:var(--ink);padding:3px 9px;border-radius:2px;
+    letter-spacing:.04em;flex:none;transform:translateY(-2px)}
+  h2{font-family:"Archivo",sans-serif;font-weight:700;font-size:23px;letter-spacing:-.01em;margin:0}
+  h3{font-family:"Archivo",sans-serif;font-weight:600;font-size:16px;margin:26px 0 0}
+  p{margin:14px 0}
+  strong{font-weight:700}
+  em.term{font-style:normal;border-bottom:1.5px dotted var(--water);color:var(--ink)}
+  .k{font-family:"IBM Plex Mono",monospace;color:var(--copper);font-size:.94em}
+
+  figure{margin:22px 0;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 16px 10px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-soft);margin-top:8px;line-height:1.5}
+
+  .formula{font-family:"IBM Plex Mono",monospace;background:var(--ink);color:var(--panel);
+    padding:14px 18px;border-radius:5px;font-size:16px;margin:18px 0;overflow-x:auto;white-space:nowrap}
+  .formula .hl{color:#E7B778}
+
+  .twin{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+  @media(max-width:640px){.twin{grid-template-columns:1fr}}
+  .twin figure{margin:0}
+
+  .principles{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--water);
+    border-radius:6px;padding:8px 24px}
+  .principles li{margin:14px 0;padding-left:4px}
+  .principles li::marker{color:var(--water);font-family:"IBM Plex Mono",monospace;font-size:.8em}
+
+  .leak{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--copper);
+    border-radius:6px;padding:2px 22px;margin:22px 0}
+  .leak .lh{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--copper);margin:14px 0 0}
+
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:16px}
+  th{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;text-align:left;
+    border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+  td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+  td:first-child{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--copper);white-space:nowrap}
+
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+  .next{display:inline-block;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+    color:var(--copper)}
+
+  /* schematic + water primitives */
+  .wire{stroke:var(--ink);stroke-width:1.7;fill:none;stroke-linecap:round}
+  .comp{stroke:var(--ink);stroke-width:1.7;fill:var(--panel)}
+  .comp-line{stroke:var(--ink);stroke-width:1.7;fill:none;stroke-linecap:round}
+  .node{fill:var(--ink)}
+  .pipe{stroke:#8B98A0;stroke-width:2;fill:none}
+  .pipefill{fill:#DCE6EA}
+  .water{stroke:var(--water);stroke-width:5;fill:none;stroke-linecap:round}
+  .wflow{stroke:var(--water);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:3 8;animation:flow 1s linear infinite}
+  .wflow.slow{animation-duration:2.4s}
+  .wflow.fast{animation-duration:.5s}
+  .wflow.thin{stroke-width:2.5}
+  .wfill{fill:var(--water);opacity:.7}
+  .memb{stroke:#7A4B3A;stroke-width:3.5;fill:none;stroke-linecap:round}
+  .arrw{fill:var(--water)}
+  .arrk{fill:var(--ink)}
+  .arrc{fill:var(--copper)}
+  .slbl{font-family:"IBM Plex Mono",monospace;font-size:11px;fill:var(--ink-soft)}
+  .sval{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--ink);font-weight:500}
+  .sname{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;fill:var(--ink)}
+  .scop{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--copper);font-weight:500}
+  .divr{stroke:var(--rule);stroke-width:1.4;stroke-dasharray:3 4}
+  .spin{transform-box:fill-box;transform-origin:center;animation:spin 5s linear infinite}
+  .spin.slow{animation-duration:11s}
+  .pulse{animation:pulse 2.4s ease-in-out infinite}
+  .sig{stroke:var(--copper);stroke-width:2.6;fill:none;stroke-linecap:round}
+  .sigt{stroke:var(--teal);stroke-width:2.6;fill:none;stroke-linecap:round}
+  @keyframes flow{to{stroke-dashoffset:-11}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+  @media(prefers-reduced-motion:reduce){.wflow,.spin,.pulse{animation:none}}
+
+  .wflow.fast{animation-duration:.5s}
+  .pipe.wide{stroke-width:12;stroke:#C6D3D8}
+  .stand{fill:var(--rule)}
+  .wheel{stroke:var(--ink);stroke-width:1.7;fill:var(--panel);fill-opacity:.75}
+  .cur{stroke:var(--copper);stroke-width:3.4;fill:none;stroke-linecap:round;stroke-dasharray:3 8;animation:flow .3s linear infinite}
+  .wflow.pale{stroke:#DCE6EA;stroke-width:3}
+  .onc{font-family:"IBM Plex Mono",monospace;font-size:14px;fill:#F4F2EB;font-weight:500}
+  .sthin{stroke-width:1.6}
+  .divr.dk{stroke:var(--ink-soft)}
+  .neg{fill:#2C7DA0} .pos{fill:#A9662F} .elec{fill:var(--teal)} .arrt{fill:var(--teal)}
+  .steal{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--teal);font-weight:500}
+  .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px 28px;margin:26px 0 0}
+  .toc a{display:flex;gap:12px;align-items:baseline;padding:6px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.35}
+  .toc a:hover,.toc a:focus-visible{color:var(--copper)}
+  .toc span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--copper);min-width:30px}
+  section{scroll-margin-top:16px}
+  @media(max-width:640px){.scroll{overflow-x:auto}.scroll svg{min-width:560px}}
+  @media(prefers-reduced-motion:reduce){.cur{animation:none}}
+
+  a{color:var(--teal)}
+  section>h2{margin:0 0 6px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .sechead h2{border:0;padding:0;margin:0}
+  .take,.hear,.try{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:4px 22px 8px;margin:32px 0}
+  .try{border-left:4px solid var(--teal)} .try h2{border:0;padding:12px 0 0;font-size:19px;margin:0}
+  .take{border-left:4px solid var(--ink)} .take p:last-child{font-size:21px;line-height:1.4;margin:8px 0 16px}
+  .hear{border-left:4px solid var(--teal)}
+  .lh{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin:14px 0 0}
+  .small{font-size:16px;color:var(--ink-soft)}
+  .tones{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .tones button{font:inherit;font-size:15px;line-height:1.35;text-align:left;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:10px 12px;cursor:pointer}
+  .tones strong{display:block;font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:500;color:var(--teal)}
+  .tones button:hover,.tones button.on{border-color:var(--teal)} .tones button.on{background:#DDE8E2}
+  .tones button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  details{border:1px solid var(--rule);border-radius:6px;padding:0 22px;margin:22px 0}
+  summary{cursor:pointer;font-family:"Archivo",sans-serif;font-weight:600;font-size:16px;padding:14px 0}
+  .demo{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--teal);border-radius:6px;padding:4px 22px 18px;margin:28px 0}
+  .demo svg{display:block;width:100%;height:auto;margin:8px 0}
+  .demo label{display:grid;grid-template-columns:120px 1fr 84px;gap:12px;align-items:center;font-size:16px;margin:8px 0}
+  .demo output{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--copper);text-align:right}
+  .demo input[type=range]{width:100%;accent-color:var(--teal)} .demo select{font:inherit;font-size:16px;padding:4px 8px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
+  .play{font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;color:var(--panel);background:var(--teal);border:0;border-radius:5px;padding:9px 22px;margin:4px 0 8px;cursor:pointer}
+  .play:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .hair{stroke-width:1;opacity:.7} .faint{opacity:.35} .hil{stroke:var(--teal);stroke-width:3;fill:none;stroke-dasharray:3 7;stroke-linecap:round;animation:flow2 1s linear infinite}
+  @keyframes flow2{to{stroke-dashoffset:-10}}
+  .sigw{stroke:var(--water);stroke-width:2.6;fill:none} .swat{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--water);font-weight:500}
+  .steps{padding-left:24px} .steps li{margin:12px 0} .steps li::marker{font-family:"IBM Plex Mono",monospace;font-size:.8em;color:var(--copper)}
+  .part{font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;margin:22px 0 2px}
+  @media(max-width:560px){.demo label{grid-template-columns:92px 1fr 70px;gap:8px}}
+  @media(prefers-reduced-motion:reduce){.hil{animation:none}}
+  .eyebrow a{color:inherit;text-underline-offset:4px}
+  .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="eyebrow"><a href="lessons.html">All lessons</a> &#183; lesson 6</p>
+  <h1>Levels and decibels</h1>
+  <p class="lede">How we measure loud and quiet, and why mics need a preamp.</p>
+  <svg class="sig-line" viewBox="0 0 860 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="13" x2="860" y2="13" class="pipe"/><path d="M0 13 H 860" class="wflow"/></svg>
+</header>
+<section>
+  <p>The fader on a mixer says 0 near the top, then &#8722;5, &#8722;10, &#8722;20 and so on down. Zero is loud, and everything below it is a minus number. A fader doesn't tell you how much signal there is. It tells you how much it's changing it.</p>
+  <p>You'll need voltage from <a href="lesson-2-voltage-current-resistance.html">lesson 2</a> and signals from <a href="lesson-4-sound-becomes-signal.html">lesson 4</a>.</p>
+</section>
+<section id="ratio">
+  <h2>A decibel compares two things</h2>
+  <p>The <em class="term">decibel</em>, or dB, says how much bigger or smaller one level is than another. 0 dB means no change. Plus is up, minus is down.</p>
+  <table>
+    <tr><th>Change</th><th>What happens to the voltage</th></tr>
+    <tr><td>+20 dB</td><td>10 times bigger</td></tr>
+    <tr><td>+6 dB</td><td>about double</td></tr>
+    <tr><td>0 dB</td><td>the same</td></tr>
+    <tr><td>&#8722;6 dB</td><td>about half</td></tr>
+    <tr><td>&#8722;20 dB</td><td>a tenth</td></tr>
+    <tr><td>&#8722;60 dB</td><td>a thousandth</td></tr>
+  </table>
+  <p>There are two good reasons to count this way. Our ears work in steps like this, so going from 1 to 2 volts sounds like the same size jump as going from 2 to 4. And you can add them up. A preamp giving +40 dB into a fader at &#8722;10 dB is +30 dB altogether.</p>
+  <div class="hear" id="dbs">
+    <p class="lh">Hear it</p>
+    <p>Each button plays a tone, then the same tone turned down by that much.</p>
+    <div class="tones">
+      <button type="button" data-db="1"><strong>&#8722;1 dB</strong><span>can you hear it?</span></button>
+      <button type="button" data-db="3"><strong>&#8722;3 dB</strong><span>a small step</span></button>
+      <button type="button" data-db="6"><strong>&#8722;6 dB</strong><span>half the voltage</span></button>
+      <button type="button" data-db="10"><strong>&#8722;10 dB</strong><span>about half as loud to most people</span></button>
+      <button type="button" data-db="20"><strong>&#8722;20 dB</strong><span>a tenth of the voltage</span></button>
+    </div>
+    <p class="small">Half the voltage doesn't sound half as loud. That takes about 10 dB.</p>
+  </div>
+  <details><summary>Go deeper: the formula</summary>
+    <div class="formula">dB = 20 &#215; <span class="hl">log(new voltage &#247; old voltage)</span></div>
+    <p>If you're comparing power instead of voltage, it's 10 instead of 20. That's why doubling the watts of an amp is only 3 dB.</p>
+  </details>
+</section>
+<section id="dbu">
+  <h2>When dB is an actual amount</h2>
+  <p>To use dB for a real level, you have to say what zero is. The letters on the end tell you.</p>
+  <ul class="principles">
+    <li><strong>dBu</strong> is for voltage in a cable. Zero is 0.775 volts. Studio gear usually runs around +4 dBu, which is about 1.2 volts.</li>
+    <li><strong>dB SPL</strong> is for sound in the air. Zero is about the quietest thing a person can hear.</li>
+    <li><strong>dBFS</strong> is for digital. Zero is the loudest number the system can hold. That one's in <a href="lesson-13-into-the-computer.html">lesson 13</a>.</li>
+  </ul>
+</section>
+<section id="levels">
+  <h2>Mic, instrument and line</h2>
+  <p>Signals come in three rough sizes, and inputs are built to suit them.</p>
+<figure>
+<div class="scroll"><svg viewBox="0 0 620 198" role="img" aria-label="Rough sizes. A quiet singer on a ribbon mic can be lower than this, and a snare drum close up can be a lot higher.">
+<text x="310" y="22" text-anchor="middle" class="sname">how big the signals are</text><line x1="40" y1="120" x2="584" y2="120" class="pipe" /><line x1="104.0" y1="114" x2="104.0" y2="126" class="pipe" /><text x="104.0" y="144" text-anchor="middle" class="slbl">&#8722;60 dBu</text><line x1="232.0" y1="114" x2="232.0" y2="126" class="pipe" /><text x="232.0" y="144" text-anchor="middle" class="slbl">&#8722;40 dBu</text><line x1="360.0" y1="114" x2="360.0" y2="126" class="pipe" /><text x="360.0" y="144" text-anchor="middle" class="slbl">&#8722;20 dBu</text><line x1="488.0" y1="114" x2="488.0" y2="126" class="pipe" /><text x="488.0" y="144" text-anchor="middle" class="slbl">0 dBu</text><rect x="104" y="86" width="160" height="26" rx="3" fill="#2C7DA0"/><text x="184.0" y="76" text-anchor="middle" class="sval">mic</text><rect x="328" y="86" width="147" height="26" rx="3" fill="#0F6E6A"/><text x="401.6" y="76" text-anchor="middle" class="sval">guitar</text><rect x="488" y="86" width="51" height="26" rx="3" fill="#A9662F"/><text x="513.6" y="76" text-anchor="middle" class="sval">line</text><text x="187.20000000000002" y="58" text-anchor="middle" class="slbl">thousandths of a volt</text><text x="404.8" y="58" text-anchor="middle" class="slbl">tenths of a volt</text><text x="526.4000000000001" y="58" text-anchor="middle" class="slbl">about 1 volt</text><line x1="187.20000000000002" y1="168" x2="494.40000000000003" y2="168" class="wire" /><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(513.6,168) rotate(0)"/><text x="347.20000000000005" y="186" text-anchor="middle" class="scop">a preamp's job</text>
+</svg></div>
+<figcaption>Rough sizes. A quiet singer on a ribbon mic can be lower than this, and a snare drum close up can be a lot higher.</figcaption>
+</figure>
+  <p>A microphone gives you a few thousandths of a volt. Studio gear wants about a volt. So a preamp has to make the signal hundreds of times bigger, which is 40 to 60 dB. That's why it's the first box in the chain and why it matters which one you use.</p>
+  <h3>Noise</h3>
+  <p>Every circuit adds a little hiss. If the signal is much bigger than the hiss, you won't notice it. If the signal is tiny, turning it up later turns up the hiss as well. So make the signal bigger early, before it goes through everything else.</p>
+</section>
+<section class="try">
+  <h2>Try it</h2>
+  <p>Play a song you know well. Close your eyes and have someone turn it down by 1 dB, then 3 dB, without telling you when. Most people miss some of the 1 dB moves and catch the 3 dB ones.</p>
+</section>
+<div class="take"><p class="lh">Take this with you</p><p>Decibels count in multiples. 6 dB is double the voltage and 20 dB is ten times.</p></div>
+
+<footer><div class="pn"><a href="lesson-5-sharing-voltage.html">&#8592; Lesson 5: Sharing voltage</a><a href="lessons.html">All lessons</a><a href="lesson-7-filters.html">Lesson 7: Capacitors, inductors and filters &#8594;</a></div></footer>
+</div>
+<script>
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());(function(){
+var AC=window.AudioContext||window.webkitAudioContext,ctx,stopNow;
+function get(){if(!AC)return null;ctx=ctx||new AC();ctx.resume();return ctx;}
+function halt(){if(stopNow){var s=stopNow;stopNow=null;s();}}
+function lines(c,out){ // a held chord with plenty of harmonics
+  return [110,164.8,220,277.2,329.6].map(function(f,i){var o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;o.detune.value=i*3-6;g.gain.value=.2;o.connect(g).connect(out);o.start();return o;});}
+var hz=function(v){return 40*Math.pow(400,v);},fmt=function(f){return f<1000?Math.round(f)+' Hz':(f/1000).toFixed(1)+' kHz';};
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;p.appendChild(e);return e;}
+function grid(svg,h,lo,hi,zero){
+  [[100,'100'],[1000,'1k'],[10000,'10k Hz']].forEach(function(m){var x=40+560*Math.log(m[0]/lo)/Math.log(hi/lo);el('line',{x1:x,x2:x,y1:12,y2:h-26,'class':'pipe hair'},svg);el('text',{x:x,y:h-10,'text-anchor':'middle','class':'slbl'},svg,m[1]);});
+  el('line',{x1:40,x2:600,y1:zero,y2:zero,'class':'pipe hair','stroke-dasharray':'3 4'},svg);el('text',{x:34,y:zero+4,'text-anchor':'end','class':'slbl'},svg,'0 dB');
+  return el('path',{'class':'sigt',d:''},svg);}
+function curve(path,fn,lo,hi,zero,sc,max,min){var d='';for(var i=0;i<=200;i++){var y=zero-fn(lo*Math.pow(hi/lo,i/200),i)*sc;d+=(i?'L':'M')+(40+2.8*i).toFixed(1)+' '+Math.max(min,Math.min(max,y)).toFixed(1);}path.setAttribute('d',d);}
+document.querySelectorAll('[data-demo]').forEach(function(box){
+  var kind=box.dataset.demo,svg=box.querySelector('.plot'),btn=box.querySelector('.play'),zero=kind==='bell'?72:40,path=grid(svg,170,40,16000,zero),live=null;
+  if(!AC||!window.OfflineAudioContext){btn.disabled=true;return;}
+  var off=new OfflineAudioContext(1,1,48000),freqs=new Float32Array(201);for(var i=0;i<=200;i++)freqs[i]=40*Math.pow(400,i/200);
+  function make(c){return kind==='bell'?[c.createBiquadFilter()]:[c.createBiquadFilter(),c.createBiquadFilter()];}
+  function val(p){return +box.querySelector('[data-p="'+p+'"]').value;}
+  function say(p,t){box.querySelector('[data-p="'+p+'"]').nextElementSibling.textContent=t;}
+  function set(n,now){function s(a,v){if(now)a.value=v;else a.setTargetAtTime(v,ctx.currentTime,.02);}
+    if(kind==='bell'){n[0].type='peaking';s(n[0].frequency,hz(val('f')));s(n[0].gain,val('g'));s(n[0].Q,.4*Math.pow(25,val('q')));}
+    else{n[0].type='lowpass';n[1].type='highpass';s(n[0].frequency,val('lp')>=.999?20000:hz(val('lp')));s(n[1].frequency,val('hp')<=.001?10:hz(val('hp')));s(n[0].Q,-3);s(n[1].Q,-3);}}
+  function draw(){var n=make(off);set(n,true);var tot=new Float32Array(201).fill(1);n.forEach(function(f){var m=new Float32Array(201),p=new Float32Array(201);f.getFrequencyResponse(freqs,m,p);for(var i=0;i<201;i++)tot[i]*=m[i];});
+    curve(path,function(f,i){return 20*Math.log10(tot[i]+1e-6);},40,16000,zero,kind==='bell'?3.4:3,144,14);
+    if(kind==='bell'){say('f',fmt(hz(val('f'))));var g=val('g');say('g',(g>0?'+':g<0?'\u2212':'')+Math.abs(g)+' dB');say('q',val('q')>.6?'narrow':val('q')<.25?'wide':'medium');}
+    else{say('lp',val('lp')>=.999?'off':fmt(hz(val('lp'))));say('hp',val('hp')<=.001?'off':fmt(hz(val('hp'))));}
+    if(live)set(live);}
+  box.querySelectorAll('input').forEach(function(x){x.addEventListener('input',draw);});draw();
+  btn.addEventListener('click',function(){if(live){halt();return;}halt();var c=get(),g=c.createGain(),n=make(c),pre=c.createGain(),lim=c.createDynamicsCompressor();g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.16,c.currentTime+.1);
+    set(n,true);var o=lines(c,pre),last=pre;n.forEach(function(f){last.connect(f);last=f;});last.connect(lim).connect(g).connect(c.destination);live=n;btn.textContent='Stop';
+    stopNow=function(){live=null;btn.textContent='Play';g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(0,c.currentTime,.03);o.forEach(function(x){x.stop(c.currentTime+.3);});};});
+});
+document.querySelectorAll('#dbs button').forEach(function(b){b.addEventListener('click',function(){halt();var c=get();if(!c)return;var o=c.createOscillator(),g=c.createGain(),t=c.currentTime+.05,v=.16,w=v*Math.pow(10,-b.dataset.db/20);
+  o.frequency.value=440;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.setValueAtTime(v,t+.97);g.gain.linearRampToValueAtTime(w,t+1);g.gain.setValueAtTime(w,t+2);g.gain.linearRampToValueAtTime(0,t+2.05);
+  o.connect(g).connect(c.destination);o.start(t);o.stop(t+2.1);b.classList.add('on');stopNow=function(){try{o.stop();}catch(e){}};o.onended=function(){b.classList.remove('on');};});});
+var S={clean:function(x){return x;},lop:function(x){return x-.35*x*x;},even:function(x){return Math.tanh(2.2*x);},hard:function(x){return Math.max(-1,Math.min(1,4*x));}};
+document.querySelectorAll('#sat button').forEach(function(b){b.addEventListener('click',function(){halt();var c=get();if(!c)return;var fn=S[b.dataset.s],n=2048,m=0,r=0,i,y=[],curveA=new Float32Array(n);
+  for(i=0;i<n;i++)y.push(fn(Math.sin(2*Math.PI*i/n)));m=y.reduce(function(a,q){return a+q;},0)/n;r=Math.sqrt(y.reduce(function(a,q){return a+(q-m)*(q-m);},0)/n);
+  for(i=0;i<n;i++)curveA[i]=(fn(i/(n-1)*2-1)-m)*.7071/r;
+  var o=c.createOscillator(),w=c.createWaveShaper(),g=c.createGain(),t=c.currentTime;w.curve=curveA;w.oversample='4x';o.frequency.value=220;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.04);g.gain.setValueAtTime(.16,t+1.9);g.gain.linearRampToValueAtTime(0,t+2);
+  o.connect(w).connect(g).connect(c.destination);o.start(t);o.stop(t+2.05);b.classList.add('on');stopNow=function(){try{o.stop();}catch(e){}};o.onended=function(){b.classList.remove('on');};});});
+var pr=document.getElementById('potr');
+if(pr){var up=function(){var k=pr.value/10,y=170-130*k,d='';document.getElementById('poto').textContent=(+pr.value).toFixed(1).replace('.0','');document.getElementById('potfill').setAttribute('y',y);document.getElementById('potfill').setAttribute('height',130*k);document.getElementById('potarm').setAttribute('transform','translate(0,'+y+')');document.getElementById('potout').textContent=k.toFixed(2).replace(/0$/,'')+' volts out';
+  for(var i=0;i<=120;i++)d+=(i?'L':'M')+(424+i*1.3).toFixed(1)+' '+(106-50*k*Math.sin(i/120*6*Math.PI)).toFixed(1);document.getElementById('potwave').setAttribute('d',d);};pr.addEventListener('input',up);up();}
+var G=document.getElementById('gtr');
+if(G){var gs=G.querySelector('.plot'),gp=grid(gs,210,50,16000,110);
+  var gq=function(p){return +G.querySelector('[data-p="'+p+'"]').value;};
+  var gd=function(){var L=gq('L'),t=gq('t'),m=gq('c'),Rt=5e5*Math.pow(t/10,2.5),C=(m*100+120)*1e-12,Ct=22e-9,Rs=8000,Gp=1/5e5+1/1e6;
+    G.querySelector('[data-p="t"]').nextElementSibling.textContent=t.toFixed(1).replace('.0','');G.querySelector('[data-p="c"]').nextElementSibling.textContent=m+' m';
+    curve(gp,function(f){var w=2*Math.PI*f,xc=1/(w*Ct),q=Rt*Rt+xc*xc,yr=Gp+Rt/q,yi=w*C+xc/q,re=1+Rs*yr-w*L*yi,im=Rs*yi+w*L*yr;return 20*Math.log10((1+Rs*Gp)/Math.sqrt(re*re+im*im));},50,16000,110,5,184,14);};
+  G.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',gd);});gd();}
+})();
+
+</script>
+</body>
+</html>
