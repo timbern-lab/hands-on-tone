@@ -234,20 +234,45 @@ summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
 <main class="wrap">
 <section>
   <p>A compressor turns the loud bits down. That puts the loud and quiet bits closer together, and then you can turn the whole lot up.</p>
-  <p>It's like a hand on a fader, following the music. One part listens to how loud it is. When it gets louder than a point you set, called the <em class="term">threshold</em>, another part turns it down. When it gets quieter, it lets go again.</p>
+  <p>It's like having your hand on a fader while the music plays. When it gets loud you pull the fader down, and when it gets quiet you let it back up. Inside, one part listens to how loud the signal is, and another part does the turning down.</p>
+  <p>Most of the knobs are answers to four questions. When does it start? How much does it turn down? How fast does it grab? How fast does it let go?</p>
+</section>
+<section id="threshold">
+  <h2>Threshold is where it starts</h2>
+  <p>The <em class="term">threshold</em> is a level you set. When the signal goes over it, the compressor turns it down. When the signal drops back under, the compressor lets go. Anything that stays under comes out the way it went in.</p>
+  <div class="demo tri wv" id="thd">
+    <p class="lh">Move the threshold</p>
+    <p>Six notes, some louder than others. The taller it is, the louder it is. Drag the dashed line up and down, or use the slider.</p>
+    <svg viewBox="0 0 420 300" class="plot" role="img" aria-label="Six notes drawn by how loud they are, with a line across for the threshold. The part of each note that gets turned down is orange."><g class="gg"></g><path class="ph" stroke="var(--copper)" stroke-width="2" d=""/><g class="knb hd"><rect x="44" y="-16" width="362" height="32" fill="transparent"/><path d="M44 0H392" stroke="var(--deep)" stroke-width="2.4" stroke-dasharray="7 5"/><circle cx="396" cy="0" r="10" fill="var(--deep)"/><path d="M392 -2l4 -4 4 4M392 2l4 4 4 -4" fill="none" stroke="#F6DDD1" stroke-width="1.8"/></g></svg>
+    <p class="gss sy" aria-live="polite"></p>
+    <label>Threshold <input type="range" data-k="t" min="-36" max="0" step="0.5" value="-12"><output></output></label>
+    <button type="button" class="play">Play</button> <button type="button" class="play alt" id="thd-b">Bypass</button><p class="small">The ratio is fixed at 4 to 1 here.</p>
+  </div>
+  <p>The loud notes don't get cut off at the line. They still come out a bit over it, just not as far over as they went in. The ratio sets how far, and that's coming up.</p>
+  <p>The numbers count down from 0 dB, which is the loudest point on this drawing. Go from −10 to −20 and you've turned the threshold down, so more of the music goes over it and more gets squashed.</p>
+</section>
+<section id="makeup">
+  <h2>Makeup turns it back up</h2>
+  <p>Turning the loud bits down makes the whole thing quieter. The <em class="term">makeup</em> knob is a volume knob at the end that brings it back up. It turns everything up by the same amount, so the quiet bits end up louder than they started.</p>
   <div class="demo tri wv" id="sq">
     <p class="lh">Squash it, then turn it up</p>
-    <p>The top is what goes in and the bottom is what comes out. Anything past the dashed lines gets turned down.</p>
+    <p>The top is what goes in and the bottom is what comes out. The dashed lines are the threshold again. There are two because a wave swings both ways.</p>
     <svg viewBox="0 0 420 306" class="plot" role="img" aria-label="A guitar part before and after a compressor, with lights showing how much it is being turned down"><g class="gg"></g><path class="ph" stroke="var(--copper)" stroke-width="2" d=""/></svg>
     <p class="gss sy" aria-live="polite"></p>
     <label>Threshold <input type="range" data-k="t" min="-36" max="0" step="0.5" value="-14"><output></output></label><label>Makeup <input type="range" data-k="m" min="0" max="18" step="0.5" value="0"><output></output></label>
     <button type="button" class="play">Play</button> <button type="button" class="play alt" id="sq-show">Show me</button> <button type="button" class="play alt" id="sq-b">Bypass</button><p class="small">These drawings all use one simple compressor I made for this page. It isn't a copy of a real one.</p>
   </div>
-  <p>The <em class="term">makeup</em> knob is just a volume knob at the end. Louder nearly always sounds better, so match the level with the bypass before you decide if you like it.</p>
+  <p>Louder nearly always sounds better. Bypass means the signal skips the compressor, so set the makeup to give you the same loudness with it in and bypassed. Then you can tell if you like what it's doing.</p>
 </section>
 <section id="how-hard">
-  <h2>Ratio is how hard it squashes</h2>
-  <p>Say the signal goes 8 dB over the threshold. At 4 to 1, only 2 of those 8 come out. At 2 to 1 you'd get 4. Up around 20 to 1 hardly anything gets past, and that's called limiting.</p>
+  <h2>Ratio is how much it turns down</h2>
+  <p>Once a peak is loud enough to cross the threshold, the compressor starts pulling the volume down. The <em class="term">ratio</em> decides how much. The higher the ratio, the harder it pulls.</p>
+  <p>The ratio only applies to the part that's over the threshold. To work out how much of that is left, divide it by the first number in the ratio. Say a peak goes 8 dB over:</p>
+  <ul class="principles">
+    <li><strong>2 to 1:</strong> 8 ÷ 2 = 4, so it comes out 4 dB over.</li>
+    <li><strong>4 to 1:</strong> 8 ÷ 4 = 2, so it comes out 2 dB over.</li>
+    <li><strong>20 to 1:</strong> 8 ÷ 20 = 0.4, so it comes out 0.4 dB over. Hardly anything gets past, and that's called limiting.</li>
+  </ul>
   <div class="demo tri" id="rat">
     <p class="lh">Turn the ratio</p>
     <p>Going across is the level in, and going up is the level out. Slide the level in and watch the dot.</p>
@@ -260,7 +285,7 @@ summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
 </section>
 <section id="attack">
   <h2>Attack is how fast it grabs</h2>
-  <p>A compressor takes a moment to react. With a slow <em class="term">attack</em>, the front of the wave gets through big, and then the rest gets squashed. With a fast one, the front gets squashed too.</p>
+  <p>A compressor takes a moment to turn the signal down. The <em class="term">attack</em> sets how long. With a slow attack, the front of the sound gets through before the compressor has caught up, and then the rest gets squashed. With a fast one, the front gets squashed too.</p>
   <div class="demo tri wv" id="atk">
     <p class="lh">Slow the attack down</p>
     <p>This is one drum hit, stretched out so you can see the front of it. The orange part is what gets through before the compressor grabs.</p>
@@ -269,19 +294,19 @@ summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
     <label>Attack <input type="range" data-k="a" min="0" max="1" step="0.01" value="0.72"><output></output></label>
     <button type="button" class="play">Play</button>
   </div>
-  <p>That's why a slow attack can make a drum sound punchier. The crack at the front stays the same and everything after it gets quieter.</p>
+  <p>That's why a slow attack can make a drum sound punchier. The crack of the stick stays loud and everything after it gets quieter, so the crack stands out more.</p>
 </section>
 <section id="release">
   <h2>Release is how fast it lets go</h2>
-  <p>This is the one you hear when it's wrong. It's hard to put into words, so try all three of these and listen.</p>
+  <p>When the signal drops back under the threshold, the compressor doesn't let go all at once. The <em class="term">release</em> sets how long it takes. It's the one you hear when it's wrong, and it's hard to put into words, so try all three of these sounds.</p>
   <ul class="principles">
-    <li><strong>Pumping:</strong> every kick pushes the bass down, and it swells back up in between. It can sound great if you meant it.</li>
-    <li><strong>Sustain:</strong> as a note dies away, the compressor lets go and holds the level up, so it rings for longer.</li>
-    <li><strong>The room coming up:</strong> the quiet sounds around the instrument get louder between the hits. You hear more of the room, and more of everything else in it.</li>
+    <li><strong>Pumping (kick and bass):</strong> every kick pushes the bass down, and the bass swells back up before the next one. It can sound great if you meant it.</li>
+    <li><strong>Sustain (one long note):</strong> as the note dies away, the compressor lets go and the level comes back up. The two nearly balance out, so the note seems to ring for longer.</li>
+    <li><strong>The room coming up (drums in a room):</strong> between the hits, the compressor lets go and the quiet sounds get louder. You hear more of the room, and more of everything else in it.</li>
   </ul>
   <div class="demo tri wv" id="rel">
     <p class="lh">Change the release</p>
-    <p>The compressor is working hard here, and the makeup is set for you.</p>
+    <p>The compressor is working hard here, so it's easy to hear. The makeup is set for you.</p>
     <svg viewBox="0 0 420 306" class="plot" role="img" aria-label="A sound before and after a compressor, with the release changing how it recovers between hits"><g class="gg"></g><path class="ph" stroke="var(--copper)" stroke-width="2" d=""/></svg>
     <p class="gss sy" aria-live="polite"></p>
     <label>Sound <select data-k="s"><option value="0">Kick and bass</option><option value="1">One long note</option><option value="2">Drums in a room</option></select></label><label>Release <input type="range" data-k="l" min="0" max="1" step="0.01" value="0.52"><output></output></label><label>Threshold <input type="range" data-k="t" min="-36" max="0" step="0.5" value="-22"><output></output></label>
@@ -290,8 +315,8 @@ summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
 </section>
 <section id="bass">
   <h2>Stopping the bass from setting it off</h2>
-  <p>Low notes take up a lot of level. So a kick or a bass can turn everything else down each time it hits, even if it doesn't sound that loud.</p>
-  <p>Most compressors have a filter for this, usually marked HPF. It only goes on the part that listens. The bass still goes through to the output, but the compressor can't hear it, so it stops reacting to it.</p>
+  <p>Low notes take up a lot of level, even when they don't sound that loud. So each time a kick or a bass note goes over the threshold, the compressor turns everything down, including the vocal or the chords on top.</p>
+  <p>Lots of compressors have a filter for this, usually marked HPF, for high-pass filter. It lets the highs pass and holds back the lows. It only goes on the part that listens, so the bass still goes through to the output, but the compressor hardly hears it and mostly stops reacting to it.</p>
   <div class="demo tri wv" id="hpf">
     <p class="lh">Take the bass away from the part that listens</p>
     <p>The kick is thumping under a steady chord. Turn the filter on and watch the chord stop ducking.</p>
@@ -300,11 +325,11 @@ summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
     <label>Filter <input type="range" data-k="h" min="0" max="2" step="1" value="0"><output></output></label>
     <button type="button" class="play">Play</button>
   </div>
-  <p>The bass isn't skipping the compressor. If a loud vocal sets it off, the bass gets turned down along with everything else.</p>
+  <p>The bass still goes through the compressor. If a loud vocal sets it off, the bass gets turned down along with everything else.</p>
 </section>
 <section id="kinds">
-  <h2>What does the squashing</h2>
-  <p>Something has to do the turning down, and there are lots of ways to build it. My rack has five of them. The part that does the work sets how quickly it can react, so it's a big piece of how each one sounds.</p>
+  <h2>What does the turning down</h2>
+  <p>There are lots of ways to build the part that turns the signal down. My rack has five of them. Some can react much faster than others, and some colour the sound as they work. That's a big piece of why compressors sound different from each other.</p>
   <div class="demo tri wv" id="five">
     <p class="lh">Look inside</p>
     <p>They all get the same drum hits. This is slowed right down, so press play to hear it at full speed.</p>
@@ -317,9 +342,15 @@ summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
 </section>
 <section class="try">
   <h2>Try it</h2>
-  <p>Put a compressor on a drum loop and turn the threshold down until it's squashing far too much. Now move the attack, then the release, from one end to the other. It's much easier to hear what they do when it's overdone. Then back the threshold off until it sounds right.</p>
+  <p>It's much easier to hear what each knob does when it's overdone.</p>
+  <ol>
+    <li>Put a compressor on a drum loop and turn the threshold down until it's squashing far too much.</li>
+    <li>Move the attack from one end to the other and listen to the front of each hit.</li>
+    <li>Do the same with the release, and listen to what happens between the hits.</li>
+    <li>Turn the threshold back up until it sounds right.</li>
+  </ol>
 </section>
-<div class="take"><p class="lh">Take this with you</p><p>The attack decides how much of the front gets through. The release decides what happens in between.</p></div>
+<div class="take"><p class="lh">Take this with you</p><p>The threshold decides when it starts, and the ratio decides how much it turns down. The attack decides how much of the front gets through. The release decides what happens in between.</p></div>
 
 <nav class="pn" aria-label="Lessons"><a href="lesson-12-saturation.html">&#8592; Lesson 12: Saturation and harmonics</a><a href="lessons.html">All lessons</a><a href="lesson-14-into-the-computer.html">Lesson 14: Into the computer &#8594;</a></nav>
 </main>
@@ -679,11 +710,26 @@ if(gid('sq')&&AC&&window.OfflineAudioContext){(function(){var R=24000,seed=7,rnd
   var full=function(b,x,s,T,bp,ghostOnTop){var bpY=bp?x:s.y;b.querySelector('.gg').innerHTML=env(x,72,48,'cmi',0,x.length,14,392)+thr(72,48,T)+env(x,240,48,'cmg',0,x.length,14,392)+env(bpY,240,48,'cmo',0,x.length,14,392)+'<g class="tpx">'+txt(14,14,'in')+txt(14,182,'out')+txt(406,14,'threshold','end')+txt(14,152,'turned down by')+'</g>'+leds(147);};
   var soon=function(f){var w=0;return function(){if(!w)w=setTimeout(function(){w=0;f();},35);};};
 
-  // 1. threshold and makeup
-  (function(){var b=gid('sq'),c=ctl(b),bp=false,ch=function(t,a){return [82.41,123.47,164.81,207.65].map(function(f,i){return [f,t+i*.006,a,.9];});},x=norm(pl(4,[].concat(ch(0,1),[[329.6,.6,.34,.7],[246.9,.85,.3,.7],[207.7,1.1,.36,.7]],ch(1.6,.95),[[246.9,2.2,.3,.7],[329.6,2.45,.38,.7],[246.9,2.7,.3,.7]],ch(3.1,.6))),1),s,q=0,i,bb=gid('sq-b'),sh=gid('sq-show'),an=0;for(i=Math.round(.62*R);i<1.55*R;i++)q=Math.max(q,Math.abs(x[i]));q=20*Math.log10(q);
+  // 1. threshold on its own: how loud each note is, with the part that gets turned down in orange
+  (function(){var b=gid('thd'),c=ctl(b),bp=false,bb=gid('thd-b'),hd=b.querySelector('.hd'),N=[[146.8,-15],[220,-3],[164.8,-21],[196,-8],[130.8,-27],[174.6,0]],x=make(3.6),s,V=[],n=348,i,j,X0=44,Y=function(d){return 28+Math.max(-40,Math.min(0,d))*-4.6;};
+    N.forEach(function(k,i){mix(x,norm(make(.55,function(t){for(var v=0,h=1;h<8;h++)v+=Math.sin(2*Math.PI*k[0]*h*t)*Math.exp(-h*t*1.3)/h;return v*Math.exp(-t*2.2)*Math.min(1,t/.012)*Math.min(1,Math.max(0,(.5-t)/.07));}),1),.04+i*.59,Math.pow(10,k[1]/20));});
+    for(i=0;i<n;i++){var m=0,q=Math.floor(i*x.length/n);for(j=Math.max(0,q-90);j<Math.min(x.length,q+230);j++)m=Math.max(m,Math.abs(x[j]));V.push(m>.0001?20*Math.log10(m):-100);}
+    var area=function(top,bot,f){var u='',d='';for(var i=0;i<n;i++){u+=(i?'L':'M')+(X0+i)+' '+Y(top[i]).toFixed(1);d='L'+(X0+i)+' '+(bot?Y(bot[i]):Y(-40)).toFixed(1)+d;}return '<path d="'+u+d+'Z" fill="'+f+'"/>';};
+    var at=function(f){var g=bp?0:s.gr[Math.min(x.length-1,Math.floor(f*x.length))];b.querySelector('.ph').setAttribute('d','M'+(X0+n*f).toFixed(1)+' 28V212');lit(b,g);},p=player(P(b),.34,at,function(){head(b,-1);lit(b,bp?0:s.mx);});
+    var draw=function(){var T=+c.t.value,O=[],over=0,g='';s=squash(x,{T:T,k:.75,a:.3,r:45});for(i=0;i<n;i++){var q=Math.floor(i*x.length/n),m=0;for(j=q;j<Math.min(x.length,q+230);j++)m=Math.max(m,s.gr[j]);O.push(bp?V[i]:V[i]-m);}N.forEach(function(k){if(k[1]>T+.05)over++;});b.over=over;
+      [0,-10,-20,-30,-40].forEach(function(d){g+='<path class="pipe hair" d="M'+X0+' '+Y(d)+'H392"/>'+txt(38,Y(d)+4,db(d).replace(' dB',''),'end');});
+      b.querySelector('.gg').innerHTML='<g class="tpx">'+g+txt(6,14,'dB')+txt(406,14,'orange: turned down','end')+txt(14,262,'turned down by')+'</g>'+area(V,O,'#E2572B')+area(O,null,'#2FB58A')+leds(257);
+      hd.setAttribute('transform','translate(0 '+Y(T).toFixed(1)+')');hd.style.opacity=bp?.35:1;lab(c.t,db(T));bb.textContent=bp?'Switch it in':'Bypass';if(!p.live())lit(b,bp?0:s.mx);
+      say2(b.querySelector('.sy'),bp?'Bypassed, so every note comes out as loud as it went in.':!over?'None of the notes go over the line, so nothing gets turned down.':over===6?'All six notes go over the line, so they all get turned down. The loudest ones get turned down the most.':over===1?'Only the loudest note goes over the line, so that\'s the only one that gets turned down.':over+' of the 6 notes go over the line, so they get turned down. The '+(over===5?'other one comes':'other '+(6-over)+' come')+' out the same.');p.set(bp?x:s.y);};
+    var go=soon(draw),drag=false,mv=function(e){var r=b.querySelector('svg').getBoundingClientRect(),d=((e.clientY-r.top)*300/r.height-28)/-4.6;c.t.value=Math.max(-36,Math.min(0,d));go();};
+    hd.addEventListener('pointerdown',function(e){drag=true;hd.setPointerCapture(e.pointerId);e.preventDefault();});hd.addEventListener('pointermove',function(e){if(drag)mv(e);});['pointerup','pointercancel'].forEach(function(k){hd.addEventListener(k,function(){drag=false;});});
+    c.t.addEventListener('input',go);bb.addEventListener('click',function(){bp=!bp;draw();});draw();b.S=function(){return {mx:s.mx,x:x,s:s,over:over()};};function over(){return b.over;}})();
+
+  // 1b. threshold and makeup on the wave itself
+  (function(){var b=gid('sq'),c=ctl(b),bp=false,ch=function(t,a,l){return [82.41,123.47,164.81,207.65].map(function(f,i){return [f,t+i*.006,a,l||.9];});},x=norm(pl(4,[].concat(ch(0,1),[[329.6,.6,.34,.7],[246.9,.85,.3,.7],[207.7,1.1,.36,.7]],ch(1.6,.95),[[246.9,2.2,.3,.7],[329.6,2.45,.38,.7],[246.9,2.7,.3,.7]],ch(3.2,.6,.78))),1),s,q=0,i,bb=gid('sq-b'),sh=gid('sq-show'),an=0;for(i=Math.round(.62*R);i<1.55*R;i++)q=Math.max(q,Math.abs(x[i]));q=20*Math.log10(q);
     var p=player(P(b),.3,function(f){head(b,f,20,292);lit(b,bp?0:s.gr[Math.min(x.length-1,Math.floor(f*x.length))]);},function(){head(b,-1);lit(b,bp?0:s.mx);});
     var draw=function(){var T=+c.t.value,m=+c.m.value;s=squash(x,{T:T,k:.75,a:2,r:130,m:m});lab(c.t,db(T));lab(c.m,m?'+'+onoff(m)+' dB':'0 dB');full(b,x,s,T,bp);if(!p.live())lit(b,bp?0:s.mx);bb.textContent=bp?'Switch it in':'Bypass';
-      say2(b.querySelector('.sy'),bp?'Bypassed, so what comes out is the same as what went in.':s.mx<.5?'Nothing\'s loud enough to reach the threshold, so nothing changes. Pull it down.':m<1?(T<q-1?'Now even the quiet bits are over the threshold, so everything gets turned down.':'The loud bits are getting squashed and the quiet ones are hardly touched. Now turn the makeup up.'):'Makeup has turned everything up by '+onoff(m)+' dB. The quiet bits come up with it, so they\'re a lot closer to the loud ones.');p.set(bp?x:s.y);};
+      say2(b.querySelector('.sy'),bp?'Bypassed, so what comes out is the same as what went in.':s.mx<.5?'Nothing\'s loud enough to reach the threshold, so nothing changes. Pull it down.':m<1?(T<q-1?'Now even the quiet bits go over the threshold, so everything gets turned down.':'The loud bits are getting squashed and the quiet ones are hardly touched. Now turn the makeup up.'):'Makeup has turned everything up by '+onoff(m)+' dB. The quiet bits come up with it, so they\'re a lot closer to the loud ones.');p.set(bp?x:s.y);};
     var go=soon(draw);c.t.addEventListener('input',function(){an=0;go();});c.m.addEventListener('input',function(){an=0;go();});bb.addEventListener('click',function(){bp=!bp;draw();});
     sh.addEventListener('click',function(){var t0=performance.now(),me=an=t0;bp=false;var st=function(n){if(an!==me)return;var t=(n-t0)/1000,e=function(z){z=Math.max(0,Math.min(1,z));return z*z*(3-2*z);};c.t.value=-15*e((t-.7)/2.6);c.m.value=9*e((t-4.3)/2.4);go();if(t<6.9)requestAnimationFrame(st);else an=0;};if(still){c.t.value=-15;c.m.value=9;draw();}else requestAnimationFrame(st);});
     draw();b.S=function(){return {mx:s.mx,x:x,s:s};};})();
@@ -692,7 +738,7 @@ if(gid('sq')&&AC&&window.OfflineAudioContext){(function(){var R=24000,seed=7,rnd
   (function(){var i=gid('ra-i'),r=gid('ra-r'),t=gid('ra-t'),X=function(d){return 60+(d+40)*8;},Y=function(d){return 250-(d+40)*5.6;},f=function(d,T,k){return d<=T?d:T+(d-T)/k;};
     var draw=function(){var I=+i.value,k=+r.value,T=+t.value,o=f(I,T,k);lab(i,db(I));lab(r,onoff(k)+' to 1');lab(t,db(T));var g='';[-40,-30,-20,-10,0].forEach(function(d){g+='<path class="pipe hair" d="M'+X(d)+' 26V250M60 '+Y(d)+'H380"/>'+txt(X(d),268,db(d).replace(' dB',''),'middle')+txt(52,Y(d)+4,db(d).replace(' dB',''),'end');});
       gid('ra-g').innerHTML='<g class="tpx">'+g+txt(380,288,'level in, dB','end')+txt(60,16,'level out, dB')+'</g><path d="M'+X(-40)+' '+Y(-40)+'L'+X(0)+' '+Y(0)+'" stroke="#BDB6A2" stroke-width="2" stroke-dasharray="5 5"/><path d="M'+X(T)+' 26V250" stroke="var(--copper)" stroke-width="1.6" stroke-dasharray="5 4"/><path class="pkw" d="M'+X(-40)+' '+Y(-40)+'L'+X(T)+' '+Y(T)+'L'+X(0)+' '+Y(f(0,T,k)).toFixed(1)+'"/>'+(I>o+.05?'<path d="M'+X(I)+' '+Y(I).toFixed(1)+'V'+(Y(o)-9).toFixed(1)+'" stroke="#E2572B" stroke-width="5"/>':'')+'<circle cx="'+X(I)+'" cy="'+Y(o).toFixed(1)+'" r="8" fill="#E2572B" stroke="#fff" stroke-width="2"/>';
-      var z=function(v){return onoff(Math.abs(v));};say2(gid('ra-say'),I<=T?'It\'s under the threshold, so it comes out at the level it went in.':k<1.05?'1 to 1 means it isn\'t squashing at all.':'It\'s going in '+z(I-T)+' dB over the threshold and coming out '+z(o-T)+' dB over. So it\'s been turned down by '+z(I-o)+' dB, which is the orange line.');};
+      var z=function(v){return onoff(Math.abs(v));};say2(gid('ra-say'),I<=T?'It\'s under the threshold, so it comes out at the level it went in.':k<1.05?'1 to 1 means it isn\'t squashing at all.':'It goes in '+z(I-T)+' dB over the threshold and comes out '+z(o-T)+' dB over. So it\'s been turned down by '+z(I-o)+' dB, which is the orange line.');};
     [i,r,t].forEach(function(e){e.addEventListener('input',draw);});draw();})();
 
   // 3. attack, on one hit
