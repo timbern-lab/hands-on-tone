@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Inside a guitar | Hands on Tone</title>
+<meta name="description" content="What the pickup, the knobs and the cable each do to the tone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Poppins:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
+    --copper:#A9662F;--teal:#0F6E6A;--water:#2C7DA0;--rule:#CFCABB;--grid:#D7D2C4;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;font-size:18px;line-height:1.62;padding:0 20px}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 0 96px}
+
+  header{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:14px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--water);margin:0 0 14px}
+  h1{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(30px,6vw,52px);
+    line-height:1.02;letter-spacing:-.02em;margin:0 0 12px}
+  .lede{font-size:19px;color:var(--ink-soft);max-width:62ch;margin:0}
+  .sig-line{width:100%;height:26px;margin:22px 0 0}
+
+  section{margin:48px 0}
+  .sechead{display:flex;align-items:baseline;gap:14px;margin:0 0 6px;
+    border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .desig{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:13px;
+    color:var(--panel);background:var(--ink);padding:3px 9px;border-radius:2px;
+    letter-spacing:.04em;flex:none;transform:translateY(-2px)}
+  h2{font-family:"Archivo",sans-serif;font-weight:700;font-size:23px;letter-spacing:-.01em;margin:0}
+  h3{font-family:"Archivo",sans-serif;font-weight:600;font-size:16px;margin:26px 0 0}
+  p{margin:14px 0}
+  strong{font-weight:700}
+  em.term{font-style:normal;border-bottom:1.5px dotted var(--water);color:var(--ink)}
+  .k{font-family:"IBM Plex Mono",monospace;color:var(--copper);font-size:.94em}
+
+  figure{margin:22px 0;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 16px 10px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-soft);margin-top:8px;line-height:1.5}
+
+  .formula{font-family:"IBM Plex Mono",monospace;background:var(--ink);color:var(--panel);
+    padding:14px 18px;border-radius:5px;font-size:16px;margin:18px 0;overflow-x:auto;white-space:nowrap}
+  .formula .hl{color:#E7B778}
+
+  .twin{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+  @media(max-width:640px){.twin{grid-template-columns:1fr}}
+  .twin figure{margin:0}
+
+  .principles{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--water);
+    border-radius:6px;padding:8px 24px}
+  .principles li{margin:14px 0;padding-left:4px}
+  .principles li::marker{color:var(--water);font-family:"IBM Plex Mono",monospace;font-size:.8em}
+
+  .leak{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--copper);
+    border-radius:6px;padding:2px 22px;margin:22px 0}
+  .leak .lh{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--copper);margin:14px 0 0}
+
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:16px}
+  th{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;text-align:left;
+    border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+  td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+  td:first-child{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--copper);white-space:nowrap}
+
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+  .next{display:inline-block;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+    color:var(--copper)}
+
+  /* schematic + water primitives */
+  .wire{stroke:var(--ink);stroke-width:1.7;fill:none;stroke-linecap:round}
+  .comp{stroke:var(--ink);stroke-width:1.7;fill:var(--panel)}
+  .comp-line{stroke:var(--ink);stroke-width:1.7;fill:none;stroke-linecap:round}
+  .node{fill:var(--ink)}
+  .pipe{stroke:#8B98A0;stroke-width:2;fill:none}
+  .pipefill{fill:#DCE6EA}
+  .water{stroke:var(--water);stroke-width:5;fill:none;stroke-linecap:round}
+  .wflow{stroke:var(--water);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:3 8;animation:flow 1s linear infinite}
+  .wflow.slow{animation-duration:2.4s}
+  .wflow.fast{animation-duration:.5s}
+  .wflow.thin{stroke-width:2.5}
+  .wfill{fill:var(--water);opacity:.7}
+  .memb{stroke:#7A4B3A;stroke-width:3.5;fill:none;stroke-linecap:round}
+  .arrw{fill:var(--water)}
+  .arrk{fill:var(--ink)}
+  .arrc{fill:var(--copper)}
+  .slbl{font-family:"IBM Plex Mono",monospace;font-size:11px;fill:var(--ink-soft)}
+  .sval{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--ink);font-weight:500}
+  .sname{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;fill:var(--ink)}
+  .scop{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--copper);font-weight:500}
+  .divr{stroke:var(--rule);stroke-width:1.4;stroke-dasharray:3 4}
+  .spin{transform-box:fill-box;transform-origin:center;animation:spin 5s linear infinite}
+  .spin.slow{animation-duration:11s}
+  .pulse{animation:pulse 2.4s ease-in-out infinite}
+  .sig{stroke:var(--copper);stroke-width:2.6;fill:none;stroke-linecap:round}
+  .sigt{stroke:var(--teal);stroke-width:2.6;fill:none;stroke-linecap:round}
+  @keyframes flow{to{stroke-dashoffset:-11}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+  @media(prefers-reduced-motion:reduce){.wflow,.spin,.pulse{animation:none}}
+
+  .wflow.fast{animation-duration:.5s}
+  .pipe.wide{stroke-width:12;stroke:#C6D3D8}
+  .stand{fill:var(--rule)}
+  .wheel{stroke:var(--ink);stroke-width:1.7;fill:var(--panel);fill-opacity:.75}
+  .cur{stroke:var(--copper);stroke-width:3.4;fill:none;stroke-linecap:round;stroke-dasharray:3 8;animation:flow .3s linear infinite}
+  .wflow.pale{stroke:#DCE6EA;stroke-width:3}
+  .onc{font-family:"IBM Plex Mono",monospace;font-size:14px;fill:#F4F2EB;font-weight:500}
+  .sthin{stroke-width:1.6}
+  .divr.dk{stroke:var(--ink-soft)}
+  .neg{fill:#2C7DA0} .pos{fill:#A9662F} .elec{fill:var(--teal)} .arrt{fill:var(--teal)}
+  .steal{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--teal);font-weight:500}
+  .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px 28px;margin:26px 0 0}
+  .toc a{display:flex;gap:12px;align-items:baseline;padding:6px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.35}
+  .toc a:hover,.toc a:focus-visible{color:var(--copper)}
+  .toc span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--copper);min-width:30px}
+  section{scroll-margin-top:16px}
+  @media(max-width:640px){.scroll{overflow-x:auto}.scroll svg{min-width:560px}}
+  @media(prefers-reduced-motion:reduce){.cur{animation:none}}
+
+  a{color:var(--teal)}
+  section>h2{margin:0 0 6px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .sechead h2{border:0;padding:0;margin:0}
+  .take,.hear,.try{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:4px 22px 8px;margin:32px 0}
+  .try{border-left:4px solid var(--teal)} .try h2{border:0;padding:12px 0 0;font-size:19px;margin:0}
+  .take{border-left:4px solid var(--ink)} .take p:last-child{font-size:21px;line-height:1.4;margin:8px 0 16px}
+  .hear{border-left:4px solid var(--teal)}
+  .lh{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin:14px 0 0}
+  .small{font-size:16px;color:var(--ink-soft)}
+  .tones{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .tones button{font:inherit;font-size:15px;line-height:1.35;text-align:left;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:10px 12px;cursor:pointer}
+  .tones strong{display:block;font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:500;color:var(--teal)}
+  .tones button:hover,.tones button.on{border-color:var(--teal)} .tones button.on{background:#DDE8E2}
+  .tones button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  details{border:1px solid var(--rule);border-radius:6px;padding:0 22px;margin:22px 0}
+  summary{cursor:pointer;font-family:"Archivo",sans-serif;font-weight:600;font-size:16px;padding:14px 0}
+  .demo{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--teal);border-radius:6px;padding:4px 22px 18px;margin:28px 0}
+  .demo svg{display:block;width:100%;height:auto;margin:8px 0}
+  .demo label{display:grid;grid-template-columns:120px 1fr 84px;gap:12px;align-items:center;font-size:16px;margin:8px 0}
+  .demo output{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--copper);text-align:right}
+  .demo input[type=range]{width:100%;accent-color:var(--teal)} .demo select{font:inherit;font-size:16px;padding:4px 8px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
+  .play{font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;color:var(--panel);background:var(--teal);border:0;border-radius:5px;padding:9px 22px;margin:4px 0 8px;cursor:pointer}
+  .play:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .hair{stroke-width:1;opacity:.7} .faint{opacity:.35} .hil{stroke:var(--teal);stroke-width:3;fill:none;stroke-dasharray:3 7;stroke-linecap:round;animation:flow2 1s linear infinite}
+  @keyframes flow2{to{stroke-dashoffset:-10}}
+  .sigw{stroke:var(--water);stroke-width:2.6;fill:none} .swat{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--water);font-weight:500}
+  .steps{padding-left:24px} .steps li{margin:12px 0} .steps li::marker{font-family:"IBM Plex Mono",monospace;font-size:.8em;color:var(--copper)}
+  .part{font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;margin:22px 0 2px}
+  @media(max-width:560px){.demo label{grid-template-columns:92px 1fr 70px;gap:8px}}
+  @media(prefers-reduced-motion:reduce){.hil{animation:none}}
+  .eyebrow a{color:inherit;text-underline-offset:4px}
+  .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+:root{--copper:#A3431F;--teal:#17443B;--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--blush:#F6DDD1}
+body{padding:0;color:#2B1A16;--ink:#2B1A16;--ink-soft:#665650}
+.wrap{max-width:900px;padding:0 20px 72px}
+h1,section>h2,.try h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;text-wrap:balance}
+.top{background:var(--pink);color:var(--deep);padding:0 20px;overflow:hidden}
+.top nav{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:22px 0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.top nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav [aria-current]{border-color:currentColor}
+.top nav .home{font:400 21px/1.3 Caprasimo,"Cooper Black",Poppins,serif;margin-right:auto;border:0}
+.top .t{max-width:860px;margin:auto;padding:clamp(28px,5vw,60px) 0 0}
+.top .n{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;margin:0 0 10px}
+.top h1{font-size:clamp(44px,8.6vw,88px);line-height:.98;margin:0 0 18px}
+.top .lede{color:var(--deep);font-size:22px;line-height:1.4}
+.top .sig-line{display:block;height:26px;margin:34px 0 26px;overflow:visible}
+.top .pipe{stroke:var(--deep);opacity:.35}.top .wflow{stroke:var(--deep)}
+section>h2{font-size:clamp(28px,4vw,36px);line-height:1.1;border:0;padding:0;margin:0 0 12px}
+section{margin:60px 0}
+.lh{font:500 15px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+.try{background:var(--teal);color:var(--blush);border:0;border-radius:6px;padding:14px 28px 16px}
+.try h2{font-size:28px;padding:10px 0 0;margin:0}
+.take{background:var(--mustard);color:var(--deep);border:0;padding:14px 28px 10px}
+.take p:last-child{font-size:24px}
+.x{border:0;margin-top:48px;padding:0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.pn>span:empty{display:none}
+.foot{background:var(--deep);color:var(--blush);padding:34px 20px;font:400 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 32px}.foot span{margin-right:auto}.foot a{color:inherit;text-underline-offset:.2em}
+@media(max-width:480px){.top nav{gap:6px 20px;font-size:15px}.top nav .home{font-size:18px;flex-basis:100%}}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.try a,.take a{color:inherit}
+.sechead{border:0;padding:0;margin:0 0 12px}.sechead h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;font-size:clamp(28px,4vw,36px);line-height:1.1}
+.desig{background:var(--deep)}
+.play{background:var(--deep);color:var(--blush);border-radius:30px;font:500 16px/1.2 Poppins,"Century Gothic",sans-serif;padding:12px 26px}
+.hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
+summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
+.wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.play.alt{background:none;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}.tpw{stroke:var(--deep);stroke-width:2.2;fill:none}.tpb{fill:#E6E1D3;stroke:var(--deep);stroke-width:2.2}.tpl{fill:#CFC8B4;stroke:var(--deep);stroke-width:1.4}.tpt,.tpu{fill:none;stroke:#BDB6A2;stroke-width:9}.tpu{stroke:#E08A4F}.tpa{stroke:var(--deep);stroke-width:5;stroke-linecap:round}#tp-can,.knb{cursor:grab;touch-action:none}.spb{stroke:#D8D1BE;stroke-width:17;fill:none;stroke-linejoin:round}.spc{stroke:var(--deep);stroke-width:3}#split .tpt,#split .tpu{stroke-width:15}#split .tpu{stroke:#F3CDB2}#split .lo{stroke:#C98A00}#split i.lo{background:#C98A00}#sp-flow{pointer-events:none}.tpf{fill:none;stroke-width:4;stroke-dasharray:6 6;animation:tpgo .9s linear infinite}.tpf.hi{stroke:#2FB58A}.tpf.lo{stroke:#E0A02C}.tpf.mi{stroke:#C2557E}@keyframes tpgo{to{stroke-dashoffset:-24}}@media (prefers-reduced-motion:reduce){.tpf{animation:none}}#tpot svg,#split svg,.tri svg{max-width:560px;display:block;margin:0 auto}.tpx text{font:12px "IBM Plex Mono",monospace;fill:#5b524b}.tpx .big{font-size:15px;fill:var(--copper)}.tpk{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.95em}.tpk i{display:inline-block;width:20px;height:4px;margin-right:7px;vertical-align:middle;background:#2FB58A}.tpk i.lo{background:#E0A02C}.tpk i.mi{background:#C2557E}.tri .tpt,.tri .tpu{stroke-width:15}.tri .tpu{stroke:#F3CDB2}.tri .lo{stroke:#C98A00}.tri i.lo{background:#C98A00}#band .wide .spb{stroke-width:32}.tpf.f0{stroke:#C98A00}.tpf.f1{stroke:#D8602C}.tpf.f2{stroke:#C2557E}.tpf.f3{stroke:#6D62B5}.tpf.f4{stroke:#2FB58A}.tpk i.f0{background:#C98A00}.tpk i.f1{background:#D8602C}.tpk i.f2{background:#C2557E}.tpk i.f3{background:#6D62B5}.tpk i.f4{background:#2FB58A}.tui{fill:none;stroke-width:4;stroke-linecap:round}.ppb{stroke:#8F85DB!important}.tuf{fill:none;stroke:#2FB58A;stroke-width:5;stroke-dasharray:6 8}.v-flow,#bd-flow,#bd-top{pointer-events:none}.pul1,.pul2{fill:none;stroke:#C98A00;stroke-width:1.6;stroke-dasharray:5 4}.pul2{stroke:#6D62B5}.cmi{fill:#17443B}.cmg{fill:#D8D1BE}.cmo{fill:#2FB58A}.cmf{fill:#E2572B}.el,.fl,.tp{pointer-events:none}.cml rect{fill:#54332B!important}.cml .a{fill:#FFB62E!important}.gst{font:600 14px Poppins,sans-serif;fill:var(--deep)}.gsc{fill:none;stroke:#E2572B;stroke-width:4.5;stroke-linecap:round}.gsm{fill:none;stroke:var(--copper);stroke-width:2}#gst svg{max-width:560px;display:block;margin:0 auto}.gss{min-height:3.2em}.gsl rect{fill:#D8D1BE}#gsv .gsl rect{fill:#54332B}#gsv .gsl .g{fill:#45D08A}#gsv .gsl .a{fill:#FFB62E}#gsv .gsl .r{fill:#FF4A32}.gsl .g{fill:#2FB58A}.gsl .a{fill:#F0A51E}.gsl .r{fill:#D8321C}.pkw{stroke:var(--teal);stroke-width:3;fill:none;stroke-linejoin:round}.pkf{stroke:var(--copper);stroke-width:1.2;stroke-dasharray:2 3;fill:none;opacity:.75}
+.pk-s,.pk-g{fill:var(--water)}.pkk{fill:var(--deep)}.pkp{stroke:var(--mustard);stroke-width:3;stroke-linecap:round}.pkc{fill:var(--paper);stroke:var(--ink);stroke-width:1.7}
+#pick svg .slbl{font-size:9.5px}#pick svg .sname{font-size:12px}
+@media(max-width:600px){#pick svg .slbl,#pick svg .sname{font-size:16px}}
+.fdw{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;margin:10px 0}.fdw svg{width:250px;max-width:100%;flex:none}.fdw>div{flex:1 1 170px}.fdn{font:600 2.3em/1.1 Poppins,sans-serif;color:var(--deep);margin:0}#fd-say{margin:4px 0 16px;min-height:3.2em}.fdt{font:600 14px Poppins,sans-serif;fill:#F6DDD1}.fds{font:11px Poppins,sans-serif;fill:#C9A79A}.fdp{font:14px Poppins,sans-serif;fill:#34150F}#fd{cursor:grab;touch-action:none;outline:none}#fd:focus-visible #fd-cap rect{stroke:#E3AE43;stroke-width:4}#fd-cap{transition:transform .11s cubic-bezier(.3,1.7,.6,1)}#fd-leds rect{fill:#54332B}#fd-leds .g{fill:#45D08A}#fd-leds .a{fill:#FFB62E}@media (prefers-reduced-motion:reduce){#fd-cap{transition:none}}
+.foot,.top{margin:0;border:0}.top{padding-bottom:0}
+@media(max-width:480px){.top h1{font-size:40px}}
+
+.side{display:none}.lay{position:relative}
+.side a,.jump nav a{display:flex;gap:10px;padding:6px 10px;border-radius:5px;color:var(--ink);text-decoration:none;font:400 14px/1.35 Poppins,"Century Gothic",sans-serif}
+.side a span,.jump nav a span{flex:0 0 18px;text-align:right;color:var(--copper);font-variant-numeric:tabular-nums}
+.side nav>div+div,.jump nav>div+div{margin-top:8px;padding-top:8px;border-top:1px solid var(--rule)}
+.side a:hover,.jump nav a:hover{background:var(--blush)}
+.side a[aria-current],.jump nav a[aria-current]{background:var(--deep);color:var(--blush);font-weight:500}
+.side a[aria-current] span,.jump nav a[aria-current] span{color:var(--mustard)}
+.jump{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--deep);color:var(--blush);padding:0 20px;font:500 15px/1.4 Poppins,"Century Gothic",sans-serif}
+.jump>a{color:inherit;text-decoration:none;padding:12px 0}.jump>a:last-child{text-align:right}.jump>a:hover{text-decoration:underline}
+.jump details{margin:0;padding:0;border:0;background:none}.jump summary{cursor:pointer;padding:12px 14px;color:inherit;font:inherit;text-align:center;list-style:none}.jump summary::-webkit-details-marker{display:none}
+.jump summary::after{content:"";display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 0 3px 9px}.jump details[open] summary::after{transform:rotate(225deg);margin-bottom:-1px}
+.jump nav{position:absolute;left:50%;transform:translateX(-50%);top:100%;width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 70px);overflow:auto;background:var(--panel);border:1px solid var(--rule);border-radius:0 0 8px 8px;padding:10px;box-shadow:0 10px 24px rgba(52,21,15,.25)}
+.jump nav a{padding:9px 10px;font-size:15px}.top .n .tn{display:none}html{scroll-padding-top:60px}
+.jump a:focus-visible,.jump summary:focus-visible,.side a:focus-visible{outline:3px solid var(--mustard);outline-offset:-3px}
+@media (min-width:1150px){.jump{display:none}html{scroll-padding-top:16px}
+.side{display:block;position:absolute;top:0;bottom:0;left:max(20px,calc(50% - 620px));width:215px;margin:0;border:0;background:none;padding:0 0 72px}.side nav{margin:0;padding:0;border:0;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.lay .wrap{margin-left:max(240px,calc(50% - 410px));margin-right:0}.top .t{margin-left:max(240px,calc(50% - 390px))}
+.top .n .tn{display:inline}.top .n .tn a{color:inherit;margin-left:22px;text-decoration:none;border-bottom:2px solid transparent}.top .n .tn a:hover{border-color:currentColor}}
+@media (max-width:370px){.wrap table{display:block;overflow-x:auto}.hl{white-space:normal}}
+@media print{.jump,.side{display:none}}
+:root{--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--green:#17443B;--clay:#B9532F;--pool:#7FBDBB;--blush:#F6DDD1;--panel:#FBF4EC;--paper:#F1E4D8}
+html{padding:0}body{margin:0;padding:0;background:var(--pink);color:var(--deep);font:400 18px/1.6 Poppins,"Century Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+.nw *{box-sizing:border-box}
+.nw h1,.nw h2,.nw h3,.nw .dis{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;line-height:1.04;margin:0;border:0;padding:0;text-wrap:balance;color:inherit}
+.nw p{margin:0 0 1.1em;max-width:58ch}.nw p:last-child{margin-bottom:0}
+.nw a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+.nw .in{width:min(1240px,100% - 48px);margin-inline:auto;max-width:none}
+.nw .nav{display:flex;flex-wrap:wrap;gap:6px 30px;align-items:baseline;padding:24px 0;font-weight:500;font-size:16px;border:0;margin-top:0;margin-bottom:0}
+.nw .nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}.nw .nav .cur{border-color:currentColor}
+.nw .nav .home{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-size:21px;font-weight:400;margin-right:auto}
+.nw .hero{overflow:hidden}
+.nw .htop{display:grid;grid-template-columns:7fr 5fr;gap:24px clamp(32px,6vw,96px);align-items:end;padding:clamp(12px,3vw,40px) 0 0}
+.nw .hero h1{font-size:clamp(3.4rem,8.6vw,7.8rem);line-height:.92;margin:0}
+.nw .hero .no{font-weight:500;margin:0 0 18px}
+.nw .hero .big{max-width:30ch;margin:0 0 .5em}
+.nw .big,.nw .intro p:first-child{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.5}
+.nw .wave{display:block;width:100%;height:clamp(130px,19vw,250px);margin:18px 0 0}
+.nw .band{padding:clamp(64px,8.4vw,116px) 0;margin:0}
+.nw .pink{background:var(--pink)}.nw .mustard{background:var(--mustard)}.nw .blush{background:var(--blush)}.nw .pool{background:var(--pool)}
+.nw .green{background:var(--green)}.nw .deep{background:var(--deep)}
+.nw .pink,.nw .mustard,.nw .blush,.nw .pool{color:var(--deep)}.nw .green,.nw .deep{color:var(--blush)}
+.nw .band h2{font-size:clamp(2.3rem,5vw,4.1rem);max-width:17ch;margin-bottom:clamp(28px,3.6vw,52px)}
+.nw .band h3{font-size:1.6rem;margin:1.4em 0 .5em}.nw .txt>h3:first-child{margin-top:0}
+.nw .intro .in,.nw .plain .in{display:grid;grid-template-columns:5fr 6fr;gap:24px clamp(32px,6vw,96px);align-items:start}
+.nw .intro .in{grid-template-columns:1fr 1fr}.nw .intro .in.one{grid-template-columns:1fr}.nw .plain h2{margin:0}
+.nw .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-areas:"a m" "b m";grid-template-rows:auto 1fr;gap:0 clamp(32px,5vw,72px)}
+.nw .row+.row{margin-top:clamp(48px,6vw,84px)}
+.nw .ta{grid-area:a}.nw .tb{grid-area:b;padding-top:1.1em}.nw .med{grid-area:m;display:grid;gap:24px;align-content:start}
+.nw .row.only{grid-template-columns:1fr;grid-template-areas:"m"}
+.nw .med>*{margin:0;border:0;border-radius:30px;background:var(--panel);color:var(--deep);padding:28px 32px;max-width:none}
+.nw figcaption{font:400 15px/1.45 Poppins,sans-serif;color:#5f463e;padding:12px 0 0;margin:0}
+.nw .lh,.nw .demo>p.lh,.nw .hear>p.lh,.nw .leak .lh{font:400 1.45rem/1.15 Caprasimo,"Cooper Black",Poppins,serif;letter-spacing:0;text-transform:none;color:var(--clay);margin:0 0 .5em}
+.nw .demo p,.nw .leak p,.nw .hear p{font-size:16.5px;line-height:1.5}
+.nw .demo label{font-size:16px;margin:12px 0}.nw .demo input[type=range]{accent-color:var(--deep);height:26px}
+.nw .demo output{font:500 15px Poppins,sans-serif;color:var(--clay)}
+.nw .demo select{font:400 16px Poppins,sans-serif;border:2px solid var(--deep);border-radius:24px;padding:8px 14px;background:none;color:var(--deep)}
+.nw .play{font:500 16px/1.2 Poppins,sans-serif;background:var(--deep);color:var(--blush);border:0;border-radius:40px;padding:14px 26px;margin:10px 6px 10px 0;min-height:44px}
+.nw .play.alt{background:none;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
+.nw .small{font-size:15px;color:#5f463e}
+.nw .tones button{border:2px solid var(--deep);border-radius:20px;background:none;font-family:Poppins,sans-serif}.nw .tones strong{font-family:Poppins,sans-serif;color:var(--clay)}
+.nw em.term{color:inherit;font-weight:500;border-bottom:3px dotted currentColor}
+.nw .principles{list-style:none;background:none;border:0;border-radius:0;margin:1.1em 0;padding:0;border-bottom:2px solid}
+.nw .principles li{margin:0;padding:14px 0;border-top:2px solid;line-height:1.5}
+.nw .principles strong{font-weight:500}
+.nw .plain .principles{margin-top:0}
+.nw .steps{padding-left:1.4em}.nw .steps li{margin:10px 0}.nw .steps li::marker{font:400 1em Caprasimo,"Cooper Black",serif;color:inherit}
+.nw .formula{font:400 clamp(1.2rem,2vw,1.6rem)/1.35 Caprasimo,"Cooper Black",Poppins,serif;background:none;color:inherit;padding:0;margin:0 0 1em;border:0}.nw .formula .hl{color:inherit;border-bottom:3px solid}
+.nw .med>table{display:table;width:100%;border-collapse:separate;border-spacing:0;overflow:hidden}.nw .med>.tabw{padding:16px 32px}
+.nw table{margin:0;font-size:17px;color:inherit}.nw th{font:500 16px Poppins,sans-serif;color:inherit;text-transform:none;letter-spacing:0}
+.nw details{background:none;border:0;border-top:2px solid;border-bottom:2px solid;border-radius:0;padding:0;margin:clamp(40px,5vw,64px) 0 0}
+.nw summary{display:flex;justify-content:space-between;align-items:center;list-style:none;padding:18px 0;font:400 clamp(1.4rem,2.2vw,1.9rem)/1.2 Caprasimo,"Cooper Black",Poppins,serif}
+.nw summary::-webkit-details-marker{display:none}
+.nw summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center/100% 3px no-repeat,linear-gradient(currentColor,currentColor) center/3px 100% no-repeat}
+.nw .toc{gap:0 40px;margin:0 0 26px!important}.nw .toc a{color:inherit;font-size:17px;border-bottom:2px solid;padding:10px 0}.nw .toc span{font:400 1.1rem Caprasimo,"Cooper Black",serif;color:inherit}
+.nw .part{font:400 1.5rem/1.2 Caprasimo,"Cooper Black",Poppins,serif;margin:0 0 4px}
+.nw .tk p.dis{font-size:clamp(1.7rem,3.3vw,2.7rem);line-height:1.22;max-width:30ch}.nw .tk .no{font-weight:500}
+.nw .next .dis{display:block;font-size:clamp(2.6rem,6.6vw,5.6rem);line-height:1;text-decoration-thickness:5px;margin:0 0 .5em}.nw .next .more{display:flex;flex-wrap:wrap;gap:10px 34px}
+.nw .ft{background:var(--deep);color:var(--blush);padding:44px 0;font-size:16px;margin:0;border:0}.nw .ft .in{display:flex;flex-wrap:wrap;gap:10px 36px}.nw .ft .in>:first-child{margin-right:auto}
+.nw .deep+.ft{border-top:1px solid #8a5a4c}
+.nw .li{display:grid;grid-template-columns:90px minmax(0,6fr) minmax(0,5fr);gap:12px 32px;align-items:center;border-top:2px solid;padding:26px 0;text-decoration:none}
+.nw .li:last-child{border-bottom:2px solid}.nw .li .n{font:400 3.4rem/1 Caprasimo,"Cooper Black",serif}.nw .li h3{font-size:clamp(1.5rem,2.6vw,2.2rem);margin:0 0 .3em}.nw .li svg{display:block;width:100%;height:84px}.nw .li p{font-size:17px}
+@media(max-width:820px){.nw .htop,.nw .intro .in,.nw .plain .in{grid-template-columns:1fr}.nw .row{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "m" "b";grid-template-rows:auto;gap:28px}.nw .tb{padding:0}.nw .med>*{padding:20px 18px;border-radius:22px}.nw .li{grid-template-columns:56px 1fr}.nw .li svg{grid-column:1/-1;height:60px}}
+.nw header,.nw main,.nw section,.nw nav,.nw footer{border:0;margin:0;max-width:none;box-shadow:none}
+.nw .in{margin-inline:auto}.nw .hero{padding:0}.nw .hero .nav{margin-inline:auto}
+.nw .next{display:block;font:400 18px/1.6 Poppins,"Century Gothic",sans-serif;width:auto}.nw .next .no{font-weight:500}.nw .ft{font-family:Poppins,"Century Gothic",sans-serif;font-size:16px}
+.nw .band{padding:clamp(56px,7vw,92px) 0}
+.nw .med{grid-template-columns:minmax(0,1fr)}.nw .med>*{min-width:0;overflow-x:auto}.nw svg.plot{max-width:460px;margin-inline:auto}
+.nw .li .n{font-family:Caprasimo,"Cooper Black",Poppins,serif}
+.nw table td:first-child,.nw table tbody th{font:500 16px/1.4 Poppins,sans-serif;color:inherit}
+@media(max-width:820px){.nw .demo label{grid-template-columns:86px minmax(0,1fr) 66px;gap:8px}.nw .demo select{min-width:0;max-width:100%}.nw .next .dis{overflow-wrap:anywhere;font-size:2.5rem}}
+@media(max-width:820px){.nw .wave path{stroke-width:8px}.nw .hero h1{font-size:clamp(2.7rem,12.4vw,6rem)}.nw .li svg path{stroke-width:5px}}
+.nw .row.solo{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b"}
+@media(min-width:821px){.nw .row.solo .ta{columns:2;column-gap:clamp(32px,5vw,72px)}.nw .row.solo .ta>*{break-inside:avoid}}
+.nw.sb{display:grid;grid-template-columns:292px minmax(0,1fr)}.nw.sb .col{min-width:0}
+.nw .sd,.nw .mb{background:#FBF4EC;color:var(--deep)}.nw .mb{display:none}
+.nw .sd{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:30px 20px 36px 28px;font-size:15.5px;line-height:1.35}
+.nw.sb{background:#FBF4EC}
+.nw .logo{display:block;font:400 23px/1.2 Caprasimo,"Cooper Black",Poppins,serif;text-decoration:none;margin-bottom:22px}
+.nw.sb nav.next{display:block}.nw .sd nav,.nw .mb nav{display:block;padding:0;border:0}
+.nw .all{display:inline-block;font-weight:500;margin-bottom:6px}
+.nw .pt{display:flex;align-items:center;gap:9px;font:400 1.08rem/1.2 Caprasimo,"Cooper Black",Poppins,serif;margin:18px 0 5px!important}
+.nw .pt i{width:13px;height:13px;border-radius:50%;flex:none}.nw .pt i.blush{background:var(--clay)}
+.nw .sd ul,.nw .mb ul{list-style:none;margin:0;padding:0}
+.nw .ln{display:grid;grid-template-columns:22px 1fr;gap:4px;text-decoration:none;padding:6px 12px 6px 10px;margin-left:-10px;border-radius:18px}.nw .ln b{font-weight:500}
+.nw .ln:hover span{text-decoration:underline}.nw .ln.on{font-weight:500}.nw .ln.on.blush{background:var(--mustard)}
+.nw ul.here{margin:5px 0 8px 15px!important;border-left:2px solid var(--deep)}.nw .here a{display:block;text-decoration:none;padding:5px 0 5px 13px;font-size:14.5px}.nw .here a:hover{text-decoration:underline}
+.nw .mo{display:flex;gap:20px;margin:24px 0 0!important;padding-top:18px;border-top:2px solid var(--deep);font-weight:500}
+.nw.sb .in{width:min(1120px,100% - 96px)}.nw.sb .htop{padding-top:52px;grid-template-columns:8fr 5fr}
+.nw.sb .hero h1{font-size:clamp(3.2rem,6.4vw,5.9rem)}.nw.sb .band h2{font-size:clamp(2.2rem,4vw,3.6rem)}
+.nw.sb .next .dis{font-size:clamp(2.5rem,5vw,4.6rem)}
+@media(max-width:1000px){.nw.sb{display:block}.nw .sd{display:none}.nw .mb{display:block;padding:14px 24px;position:relative}.nw .mb .logo{position:absolute;left:24px;top:22px;margin:0;font-size:20px}
+.nw .mb details{border:0;margin:0}.nw .mb summary{justify-content:flex-end;gap:12px;font:500 15.5px/1.2 Poppins,sans-serif;padding:12px 0;min-height:44px;cursor:pointer}.nw .mb nav{padding:8px 0 12px;font-size:17px;line-height:1.35}.nw .mb .ln{padding-block:9px}.nw .mb .here a{font-size:16px;padding-block:7px}
+.nw.sb .in{width:calc(100% - 48px)}.nw.sb .htop{padding-top:28px}.nw.sb .hero h1{font-size:clamp(2.7rem,12vw,6rem)}}
+@media(max-width:820px){.nw.sb .htop{grid-template-columns:1fr}}
+.nw .sd{max-height:none;overflow:visible}
+.nw .mb details[open]>summary::after{background:linear-gradient(currentColor,currentColor) center/100% 3px no-repeat}
+.nw .formula{white-space:normal;overflow:visible}
+.nw.sb .plain h2{font-size:clamp(2.1rem,3.4vw,3.05rem)}
+.nw .sd{position:sticky;top:0;max-height:100vh;max-height:100dvh;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.nw .here a.now{font-weight:500;box-shadow:inset 4px 0 0 var(--deep)}
+.nw a:focus-visible,.nw button:focus-visible,.nw summary:focus-visible,.nw input:focus-visible,.nw select:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;z-index:20;background:var(--deep);color:var(--blush);padding:12px 20px;font:500 16px Poppins,sans-serif}.skip:focus{left:0}
+.nw .play{cursor:pointer}.nw .play:hover{background:var(--clay);color:#fff;box-shadow:none}
+@media(max-width:1000px){html{scroll-padding-top:74px}.nw .mb{position:sticky;top:0;z-index:10;max-height:100vh;max-height:100dvh;overflow-y:auto}.nw .mb .logo{z-index:1}}
+.lz{font-family:Poppins,"Century Gothic",sans-serif}
+.nw section[id]{scroll-margin-top:0}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#lesson">Skip to the lesson</a>
+<div class="nw sb"><aside class="sd"><a class="logo" href="index.html">Hands on Tone</a><nav aria-label="Lessons"><a class="all" href="lessons.html">All the lessons</a><p class="pt"><i class="blush"></i>Start</p><ul><li><a class="ln" href="lesson-1-follow-a-sound.html"><b>1</b><span>Follow a sound</span></a></li></ul><p class="pt"><i class="pool"></i>Electricity</p><ul><li><a class="ln" href="lesson-2-voltage-current-resistance.html"><b>2</b><span>Voltage, current and resistance</span></a></li><li><a class="ln" href="lesson-3-power-loops-ground.html"><b>3</b><span>Power, loops and ground</span></a></li><li><a class="ln" href="lesson-4-sound-becomes-signal.html"><b>4</b><span>How sound becomes a signal</span></a></li></ul><p class="pt"><i class="pink"></i>Shaping a signal</p><ul><li><a class="ln" href="lesson-5-sharing-voltage.html"><b>5</b><span>Sharing voltage</span></a></li><li><a class="ln" href="lesson-6-levels-decibels.html"><b>6</b><span>Levels and decibels</span></a></li><li><a class="ln" href="lesson-7-filters.html"><b>7</b><span>Capacitors, inductors and filters</span></a></li><li><a class="ln" href="lesson-8-resonance.html"><b>8</b><span>Resonance</span></a></li><li><a class="ln on pink" aria-current="page" href="lesson-9-inside-a-guitar.html"><b>9</b><span>Inside a guitar</span></a><ul class="here"><li><a href="#pickup">The pickup</a></li><li><a href="#tone">The tone knob</a></li><li><a href="#cable">Why the cable matters</a></li></ul></li></ul><p class="pt"><i class="green"></i>Making it bigger</p><ul><li><a class="ln" href="lesson-10-transformers.html"><b>10</b><span>Transformers and balanced cables</span></a></li><li><a class="ln" href="lesson-11-amplifying.html"><b>11</b><span>Tubes, transistors and amplifying</span></a></li><li><a class="ln" href="lesson-12-saturation.html"><b>12</b><span>Saturation and harmonics</span></a></li></ul><p class="pt"><i class="mustard"></i>Controlling the level</p><ul><li><a class="ln" href="lesson-13-compressors.html"><b>13</b><span>Compressors</span></a></li></ul><p class="pt"><i class="pool"></i>Recording</p><ul><li><a class="ln" href="lesson-14-into-the-computer.html"><b>14</b><span>Into the computer</span></a></li></ul></nav><p class="mo"><a href="rack.html">The rack</a><a href="the-lagoon.html">The Lagoon</a></p></aside><div class="mb"><a class="logo" href="index.html">Hands on Tone</a><details><summary>Lesson 9 of 14</summary><nav aria-label="Lessons menu"><a class="all" href="lessons.html">All the lessons</a><p class="pt"><i class="blush"></i>Start</p><ul><li><a class="ln" href="lesson-1-follow-a-sound.html"><b>1</b><span>Follow a sound</span></a></li></ul><p class="pt"><i class="pool"></i>Electricity</p><ul><li><a class="ln" href="lesson-2-voltage-current-resistance.html"><b>2</b><span>Voltage, current and resistance</span></a></li><li><a class="ln" href="lesson-3-power-loops-ground.html"><b>3</b><span>Power, loops and ground</span></a></li><li><a class="ln" href="lesson-4-sound-becomes-signal.html"><b>4</b><span>How sound becomes a signal</span></a></li></ul><p class="pt"><i class="pink"></i>Shaping a signal</p><ul><li><a class="ln" href="lesson-5-sharing-voltage.html"><b>5</b><span>Sharing voltage</span></a></li><li><a class="ln" href="lesson-6-levels-decibels.html"><b>6</b><span>Levels and decibels</span></a></li><li><a class="ln" href="lesson-7-filters.html"><b>7</b><span>Capacitors, inductors and filters</span></a></li><li><a class="ln" href="lesson-8-resonance.html"><b>8</b><span>Resonance</span></a></li><li><a class="ln on pink" aria-current="page" href="lesson-9-inside-a-guitar.html"><b>9</b><span>Inside a guitar</span></a><ul class="here"><li><a href="#pickup">The pickup</a></li><li><a href="#tone">The tone knob</a></li><li><a href="#cable">Why the cable matters</a></li></ul></li></ul><p class="pt"><i class="green"></i>Making it bigger</p><ul><li><a class="ln" href="lesson-10-transformers.html"><b>10</b><span>Transformers and balanced cables</span></a></li><li><a class="ln" href="lesson-11-amplifying.html"><b>11</b><span>Tubes, transistors and amplifying</span></a></li><li><a class="ln" href="lesson-12-saturation.html"><b>12</b><span>Saturation and harmonics</span></a></li></ul><p class="pt"><i class="mustard"></i>Controlling the level</p><ul><li><a class="ln" href="lesson-13-compressors.html"><b>13</b><span>Compressors</span></a></li></ul><p class="pt"><i class="pool"></i>Recording</p><ul><li><a class="ln" href="lesson-14-into-the-computer.html"><b>14</b><span>Into the computer</span></a></li></ul><p class="mo"><a href="rack.html">The rack</a><a href="the-lagoon.html">The Lagoon</a></p></nav></details></div><div class="col"><header class="hero pink"><div class="htop in"><div><p class="no">Lesson 9 of 14</p><h1>Inside a guitar</h1></div><p class="big">What the pickup, the knobs and the cable each do to the tone.</p></div><svg class="wave" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 130L2 128L4 122L6 114L8 103L10 91L12 79L14 68L16 60L18 56L20 56L22 61L24 76L26 93L28 111L30 130L32 148L34 165L36 180L38 193L40 203L42 209L44 211L46 211L48 206L50 199L52 188L54 176L56 161L58 146L60 130L62 115L64 100L66 87L68 77L70 68L72 63L74 61L76 61L78 65L80 72L82 80L84 91L86 103L88 117L90 130L92 143L94 155L96 166L98 175L100 182L102 187L104 189L106 188L108 185L110 180L112 172L114 163L116 153L118 141L120 130L122 119L124 108L126 99L128 91L130 85L132 82L134 80L136 80L138 83L140 88L142 94L144 102L146 111L148 120L150 130L152 139L154 148L156 156L158 163L160 168L162 171L164 173L166 172L168 170L170 166L172 160L174 154L176 146L178 138L180 130L182 122L184 114L186 108L188 102L190 98L192 95L194 94L196 94L198 96L200 100L202 104L204 110L206 116L208 123L210 130L212 137L214 143L216 149L218 154L220 157L222 160L224 161L226 160L228 159L230 156L232 152L234 147L236 142L238 136L240 130L242 124L244 119L246 114L248 110L250 107L252 105L254 104L256 104L258 106L260 108L262 111L264 115L266 120L268 125L270 130L272 135L274 140L276 144L278 147L280 150L282 151L284 152L286 152L288 151L290 149L292 146L294 142L296 139L298 134L300 130L302 126L304 122L306 118L308 115L310 113L312 112L314 111L316 111L318 112L320 114L322 116L324 119L326 123L328 126L330 130L332 134L334 137L336 140L338 142L340 144L342 146L344 146L346 146L348 145L350 144L352 141L354 139L356 136L358 133L360 130L362 127L364 124L366 122L368 119L370 118L372 117L374 116L376 117L378 117L380 119L382 120L384 122L386 125L388 127L390 130L392 133L394 135L396 137L398 139L400 140L402 141L404 142L406 141L408 141L410 140L412 138L414 136L416 134L418 132L420 130L422 128L424 126L426 124L428 122L430 121L432 120L434 120L436 120L438 121L440 122L442 123L444 124L446 126L448 128L450 130L452 132L454 134L456 135L458 136L460 137L462 138L464 138L466 138L468 138L470 137L472 136L474 135L476 133L478 132L480 130L482 128L484 122L486 114L488 103L490 91L492 79L494 68L496 60L498 56L500 56L502 61L504 76L506 93L508 111L510 130L512 148L514 165L516 180L518 193L520 203L522 209L524 211L526 211L528 206L530 199L532 188L534 176L536 161L538 146L540 130L542 115L544 100L546 87L548 77L550 68L552 63L554 61L556 61L558 65L560 72L562 80L564 91L566 103L568 117L570 130L572 143L574 155L576 166L578 175L580 182L582 187L584 189L586 188L588 185L590 180L592 172L594 163L596 153L598 141L600 130L602 119L604 108L606 99L608 91L610 85L612 82L614 80L616 80L618 83L620 88L622 94L624 102L626 111L628 120L630 130L632 139L634 148L636 156L638 163L640 168L642 171L644 173L646 172L648 170L650 166L652 160L654 154L656 146L658 138L660 130L662 122L664 114L666 108L668 102L670 98L672 95L674 94L676 94L678 96L680 100L682 104L684 110L686 116L688 123L690 130L692 137L694 143L696 149L698 154L700 157L702 160L704 161L706 160L708 159L710 156L712 152L714 147L716 142L718 136L720 130L722 124L724 119L726 114L728 110L730 107L732 105L734 104L736 104L738 106L740 108L742 111L744 115L746 120L748 125L750 130L752 135L754 140L756 144L758 147L760 150L762 151L764 152L766 152L768 151L770 149L772 146L774 142L776 139L778 134L780 130L782 126L784 122L786 118L788 115L790 113L792 112L794 111L796 111L798 112L800 114L802 116L804 119L806 123L808 126L810 130L812 134L814 137L816 140L818 142L820 144L822 146L824 146L826 146L828 145L830 144L832 141L834 139L836 136L838 133L840 130L842 127L844 124L846 122L848 119L850 118L852 117L854 116L856 117L858 117L860 119L862 120L864 122L866 125L868 127L870 130L872 133L874 135L876 137L878 139L880 140L882 141L884 142L886 141L888 141L890 140L892 138L894 136L896 134L898 132L900 130L902 128L904 126L906 124L908 122L910 121L912 120L914 120L916 120L918 121L920 122L922 123L924 124L926 126L928 128L930 130L932 132L934 134L936 135L938 136L940 137L942 138L944 138L946 138L948 138L950 137L952 136L954 135L956 133L958 132L960 130L962 128L964 122L966 114L968 103L970 91L972 79L974 68L976 60L978 56L980 56L982 61L984 76L986 93L988 111L990 130L992 148L994 165L996 180L998 193L1000 203L1002 209L1004 211L1006 211L1008 206L1010 199L1012 188L1014 176L1016 161L1018 146L1020 130L1022 115L1024 100L1026 87L1028 77L1030 68L1032 63L1034 61L1036 61L1038 65L1040 72L1042 80L1044 91L1046 103L1048 117L1050 130L1052 143L1054 155L1056 166L1058 175L1060 182L1062 187L1064 189L1066 188L1068 185L1070 180L1072 172L1074 163L1076 153L1078 141L1080 130L1082 119L1084 108L1086 99L1088 91L1090 85L1092 82L1094 80L1096 80L1098 83L1100 88L1102 94L1104 102L1106 111L1108 120L1110 130L1112 139L1114 148L1116 156L1118 163L1120 168L1122 171L1124 173L1126 172L1128 170L1130 166L1132 160L1134 154L1136 146L1138 138L1140 130L1142 122L1144 114L1146 108L1148 102L1150 98L1152 95L1154 94L1156 94L1158 96L1160 100L1162 104L1164 110L1166 116L1168 123L1170 130L1172 137L1174 143L1176 149L1178 154L1180 157L1182 160L1184 161L1186 160L1188 159L1190 156L1192 152L1194 147L1196 142L1198 136L1200 130L1202 124L1204 119L1206 114L1208 110L1210 107L1212 105L1214 104L1216 104L1218 106L1220 108L1222 111L1224 115L1226 120L1228 125L1230 130L1232 135L1234 140L1236 144L1238 147L1240 150L1242 151L1244 152L1246 152L1248 151L1250 149L1252 146L1254 142L1256 139L1258 134L1260 130L1262 126L1264 122L1266 118L1268 115L1270 113L1272 112L1274 111L1276 111L1278 112L1280 114L1282 116L1284 119L1286 123L1288 126L1290 130L1292 134L1294 137L1296 140L1298 142L1300 144L1302 146L1304 146L1306 146L1308 145L1310 144L1312 141L1314 139L1316 136L1318 133L1320 130L1322 127L1324 124L1326 122L1328 119L1330 118L1332 117L1334 116L1336 117L1338 117L1340 119L1342 120L1344 122L1346 125L1348 127L1350 130L1352 133L1354 135L1356 137L1358 139L1360 140L1362 141L1364 142L1366 141L1368 141L1370 140L1372 138L1374 136L1376 134L1378 132L1380 130L1382 128L1384 126L1386 124L1388 122L1390 121L1392 120L1394 120L1396 120L1398 121L1400 122L1402 123L1404 124L1406 126L1408 128L1410 130L1412 132L1414 134L1416 135L1418 136L1420 137L1422 138L1424 138L1426 138L1428 138L1430 137L1432 136L1434 135L1436 133L1438 132L1440 130" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></header><main id="lesson"><section class="band intro blush"><div class="in"><p>A passive electric guitar has no battery and no amplifier inside it. It's a magnet, a lot of thin wire, a couple of knobs and a capacitor. This lesson goes through what each part does.</p><p>You'll need the volume knob from <a href="lesson-5-sharing-voltage.html">lesson 5</a>, filters from <a href="lesson-7-filters.html">lesson 7</a> and resonance from <a href="lesson-8-resonance.html">lesson 8</a>.</p></div></section><section id="pickup" class="band mustard"><div class="in"><h2>The pickup</h2><div class="row"><div class="ta txt"><p>A pickup is a magnet with thousands of turns of thin wire wrapped round it. The magnet magnetises the steel string. When the string moves it disturbs the magnetic field, and that makes a voltage in the wire.</p></div><div class="med"><div class="demo" id="pick">
+    <p class="lh">Follow the signal</p>
+    <p>As the string swings one way and then the other, it pushes the electrons in the coil back and forth. The push goes along the signal wire to the amp and back along the ground wire, so the electrons in the two wires always move in opposite directions. Press strum, then turn the volume knob to see and hear the wave shrink.</p>
+    <svg viewBox="0 0 480 232" role="img" aria-label="A string moves over a pickup. The signal goes through a volume knob and along a cable to an amp, and comes back on the ground wire.">
+<path id="pk-field" class="pkf"></path><rect x="57" y="84" width="22" height="66" rx="3" class="comp"></rect><path d="M42 90 q26 9 52 0" class="comp-line"></path><path d="M42 97 q26 9 52 0" class="comp-line"></path><path d="M42 104 q26 9 52 0" class="comp-line"></path><path d="M42 111 q26 9 52 0" class="comp-line"></path><path d="M42 118 q26 9 52 0" class="comp-line"></path><path d="M42 125 q26 9 52 0" class="comp-line"></path><path d="M42 132 q26 9 52 0" class="comp-line"></path><path d="M42 139 q26 9 52 0" class="comp-line"></path><path d="M42 146 q26 9 52 0" class="comp-line"></path>
+<path id="pk-string" class="sig"></path><circle cx="8" cy="62" r="3" class="node"></circle><circle cx="128" cy="62" r="3" class="node"></circle>
+<rect x="226" y="110" width="146" height="86" rx="16" class="comp"></rect>
+<path d="M94 128 H384 M94 142 H108 V178 H384 M192 144 V178" class="wire"></path><circle cx="192" cy="178" r="3" class="node"></circle>
+<circle class="pk-s" cx="242" cy="128" r="3.4"></circle><circle class="pk-s" cx="261" cy="128" r="3.4"></circle><circle class="pk-s" cx="280" cy="128" r="3.4"></circle><circle class="pk-s" cx="299" cy="128" r="3.4"></circle><circle class="pk-s" cx="318" cy="128" r="3.4"></circle><circle class="pk-s" cx="337" cy="128" r="3.4"></circle><circle class="pk-s" cx="356" cy="128" r="3.4"></circle><circle class="pk-g" cx="242" cy="178" r="3.4"></circle><circle class="pk-g" cx="261" cy="178" r="3.4"></circle><circle class="pk-g" cx="280" cy="178" r="3.4"></circle><circle class="pk-g" cx="299" cy="178" r="3.4"></circle><circle class="pk-g" cx="318" cy="178" r="3.4"></circle><circle class="pk-g" cx="337" cy="178" r="3.4"></circle><circle class="pk-g" cx="356" cy="178" r="3.4"></circle>
+<line x1="192" y1="30" x2="192" y2="92" class="divr"></line><path id="pk-wave" class="pkw"></path>
+<circle cx="192" cy="128" r="16" class="pkk"></circle><path id="pk-ptr" d="M192 126 V114" class="pkp"></path>
+<rect x="384" y="30" width="88" height="166" rx="8" class="comp"></rect><circle cx="428" cy="104" r="35" class="pkc"></circle><circle id="pk-cone" cx="428" cy="104" r="14" class="pkk"></circle>
+<text x="68" y="36" text-anchor="middle" class="slbl">string</text><text x="68" y="172" text-anchor="middle" class="slbl">pickup</text><text x="192" y="106" text-anchor="middle" class="slbl">volume</text><text x="262" y="24" text-anchor="middle" class="slbl">the signal</text><text x="299" y="149" text-anchor="middle" class="slbl">signal wire</text><text x="299" y="167" text-anchor="middle" class="slbl">ground wire</text>
+<text x="100" y="222" text-anchor="middle" class="sname">guitar</text><text x="299" y="222" text-anchor="middle" class="sname">cable</text><text x="428" y="222" text-anchor="middle" class="sname">amp</text></svg>
+    <label>Volume knob <input type="range" min="0" max="10" step="0.1" value="8"><output></output></label>
+    <button type="button" class="play" id="pk-strum">Strum</button> <button type="button" class="play alt" id="pk-pause">Pause</button>
+    <p class="small">The picture is slowed right down. In a real cable the push reaches the amp almost instantly, and the electrons themselves barely move.</p>
+  </div></div></div><div class="row"><div class="ta txt"><p>All that wire makes the pickup an inductor. The cable to your amp has two conductors with a gap between them, so it acts like a small capacitor. Together they have a resonance, like the ones in lesson 8. In a guitar it usually lands somewhere between 2,000 and 5,000 Hz, where our ears are very sensitive.</p></div><div class="med"><figure>
+<div class="scroll"><svg viewBox="0 0 620 186" role="img" aria-label="A pickup and its cable make the same pair as lesson 8, an inductor and a capacitor.">
+<text x="150" y="24" text-anchor="middle" class="sname">what's in the guitar</text><rect x="60" y="54" width="36" height="86" rx="4" class="comp"></rect><text x="78" y="102" text-anchor="middle" class="sval">M</text><path d="M54 62 q24 12 48 0" class="comp-line"></path><path d="M54 70 q24 12 48 0" class="comp-line"></path><path d="M54 78 q24 12 48 0" class="comp-line"></path><path d="M54 86 q24 12 48 0" class="comp-line"></path><path d="M54 94 q24 12 48 0" class="comp-line"></path><path d="M54 102 q24 12 48 0" class="comp-line"></path><path d="M54 110 q24 12 48 0" class="comp-line"></path><path d="M54 118 q24 12 48 0" class="comp-line"></path><path d="M54 126 q24 12 48 0" class="comp-line"></path><path d="M130 48 Q150 100 130 152" class="sig"></path><text x="156" y="98" text-anchor="start" class="slbl">string</text><text x="78" y="160" text-anchor="middle" class="slbl">magnet and coil</text><line x1="310" y1="20" x2="310" y2="180" class="divr"></line><text x="465" y="24" text-anchor="middle" class="sname">what it amounts to</text><circle cx="360" cy="110" r="14" class="comp"></circle><path d="M352 110 q4 -9 8 0 t8 0" class="comp-line"></path><line x1="360" y1="96" x2="360" y2="66" class="wire"></line><line x1="360" y1="66" x2="385" y2="66" class="wire"></line><path d="M385 66 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 " class="comp-line"></path><line x1="449" y1="66" x2="570" y2="66" class="wire"></line><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(582,66) rotate(0)"></polygon><circle cx="510" cy="66" r="3.5" class="node"></circle><line x1="510" y1="66" x2="510" y2="98" class="wire"></line><line x1="497" y1="98" x2="523" y2="98" class="comp-line"></line><line x1="497" y1="107" x2="523" y2="107" class="comp-line"></line><line x1="510" y1="107" x2="510" y2="146" class="wire"></line><line x1="510" y1="146" x2="360" y2="146" class="wire"></line><line x1="360" y1="146" x2="360" y2="124" class="wire"></line><text x="417" y="50" text-anchor="middle" class="slbl">the coil</text><text x="530" y="106" text-anchor="start" class="slbl">the cable</text><text x="582" y="54" text-anchor="end" class="slbl">to the amp</text><text x="465" y="174" text-anchor="middle" class="scop">together they have a favourite frequency</text>
+</svg></div>
+<figcaption>A pickup and its cable make the same pair as lesson 8, an inductor and a capacitor.</figcaption>
+</figure></div></div><div class="row"><div class="ta txt"><p>That bump is a big part of how a pickup sounds. More wire usually means more inductance, and that moves the bump down.</p></div><div class="med"><figure>
+<div class="scroll"><svg viewBox="0 0 620 218" role="img" aria-label="Worked out from typical values with the same knobs and cable. Real pickups vary, so go by the order more than the exact numbers.">
+<text x="310" y="22" text-anchor="middle" class="sname">where the bump sits</text><line x1="50" y1="40" x2="50" y2="190" class="pipe"></line><line x1="50" y1="190" x2="590" y2="190" class="pipe"></line><line x1="50.0" y1="190" x2="50.0" y2="195" class="pipe"></line><text x="50.0" y="208" text-anchor="middle" class="slbl">100</text><line x1="221.2" y1="190" x2="221.2" y2="195" class="pipe"></line><text x="221.2" y="208" text-anchor="middle" class="slbl">500</text><line x1="295.0" y1="190" x2="295.0" y2="195" class="pipe"></line><text x="295.0" y="208" text-anchor="middle" class="slbl">1k</text><line x1="368.7" y1="190" x2="368.7" y2="195" class="pipe"></line><text x="368.7" y="208" text-anchor="middle" class="slbl">2k</text><line x1="466.2" y1="190" x2="466.2" y2="195" class="pipe"></line><text x="466.2" y="208" text-anchor="middle" class="slbl">5k</text><line x1="540.0" y1="190" x2="540.0" y2="195" class="pipe"></line><text x="540.0" y="208" text-anchor="middle" class="slbl">10k Hz</text><path d="M50.0 132.6 L56.0 132.6 L62.0 132.6 L68.0 132.6 L74.0 132.6 L80.0 132.6 L86.0 132.6 L92.0 132.6 L98.0 132.6 L104.0 132.6 L110.0 132.6 L116.0 132.6 L122.0 132.6 L128.0 132.6 L134.0 132.6 L140.0 132.5 L146.0 132.5 L152.0 132.5 L158.0 132.5 L164.0 132.5 L170.0 132.5 L176.0 132.4 L182.0 132.4 L188.0 132.4 L194.0 132.4 L200.0 132.3 L206.0 132.3 L212.0 132.2 L218.0 132.2 L224.0 132.1 L230.0 132.1 L236.0 132.0 L242.0 131.9 L248.0 131.9 L254.0 131.8 L260.0 131.6 L266.0 131.5 L272.0 131.4 L278.0 131.2 L284.0 131.1 L290.0 130.9 L296.0 130.7 L302.0 130.4 L308.0 130.1 L314.0 129.8 L320.0 129.5 L326.0 129.1 L332.0 128.7 L338.0 128.2 L344.0 127.6 L350.0 127.0 L356.0 126.3 L362.0 125.5 L368.0 124.5 L374.0 123.5 L380.0 122.3 L386.0 121.0 L392.0 119.5 L398.0 117.7 L404.0 115.8 L410.0 113.5 L416.0 111.0 L422.0 108.2 L428.0 105.2 L434.0 102.1 L440.0 99.3 L446.0 97.5 L452.0 97.4 L458.0 99.8 L464.0 104.8 L470.0 111.5 L476.0 119.2 L482.0 127.2 L488.0 135.1 L494.0 142.8 L500.0 150.2 L506.0 157.3 L512.0 164.2 L518.0 170.8 L524.0 177.3 L530.0 183.5 L536.0 187.0 L542.0 187.0 L548.0 187.0 L554.0 187.0 L560.0 187.0 L566.0 187.0 L572.0 187.0 L578.0 187.0 L584.0 187.0 L590.0 187.0" class="sigt"></path><path d="M50.0 132.6 L56.0 132.6 L62.0 132.6 L68.0 132.6 L74.0 132.6 L80.0 132.6 L86.0 132.6 L92.0 132.6 L98.0 132.6 L104.0 132.5 L110.0 132.5 L116.0 132.5 L122.0 132.5 L128.0 132.5 L134.0 132.5 L140.0 132.5 L146.0 132.4 L152.0 132.4 L158.0 132.4 L164.0 132.4 L170.0 132.3 L176.0 132.3 L182.0 132.2 L188.0 132.2 L194.0 132.1 L200.0 132.1 L206.0 132.0 L212.0 131.9 L218.0 131.9 L224.0 131.8 L230.0 131.7 L236.0 131.5 L242.0 131.4 L248.0 131.3 L254.0 131.1 L260.0 130.9 L266.0 130.7 L272.0 130.5 L278.0 130.2 L284.0 129.9 L290.0 129.6 L296.0 129.2 L302.0 128.8 L308.0 128.3 L314.0 127.8 L320.0 127.2 L326.0 126.5 L332.0 125.7 L338.0 124.9 L344.0 123.9 L350.0 122.8 L356.0 121.6 L362.0 120.2 L368.0 118.6 L374.0 116.9 L380.0 115.0 L386.0 112.9 L392.0 110.6 L398.0 108.4 L404.0 106.3 L410.0 104.8 L416.0 104.3 L422.0 105.3 L428.0 108.1 L434.0 112.7 L440.0 118.6 L446.0 125.3 L452.0 132.4 L458.0 139.5 L464.0 146.6 L470.0 153.5 L476.0 160.3 L482.0 166.8 L488.0 173.2 L494.0 179.4 L500.0 185.5 L506.0 187.0 L512.0 187.0 L518.0 187.0 L524.0 187.0 L530.0 187.0 L536.0 187.0 L542.0 187.0 L548.0 187.0 L554.0 187.0 L560.0 187.0 L566.0 187.0 L572.0 187.0 L578.0 187.0 L584.0 187.0 L590.0 187.0" class="sig"></path><path d="M50.0 132.6 L56.0 132.6 L62.0 132.5 L68.0 132.5 L74.0 132.5 L80.0 132.5 L86.0 132.5 L92.0 132.5 L98.0 132.5 L104.0 132.5 L110.0 132.5 L116.0 132.4 L122.0 132.4 L128.0 132.4 L134.0 132.4 L140.0 132.3 L146.0 132.3 L152.0 132.3 L158.0 132.2 L164.0 132.2 L170.0 132.1 L176.0 132.1 L182.0 132.0 L188.0 131.9 L194.0 131.9 L200.0 131.8 L206.0 131.7 L212.0 131.6 L218.0 131.4 L224.0 131.3 L230.0 131.1 L236.0 130.9 L242.0 130.7 L248.0 130.5 L254.0 130.3 L260.0 130.0 L266.0 129.7 L272.0 129.3 L278.0 128.9 L284.0 128.4 L290.0 127.9 L296.0 127.4 L302.0 126.7 L308.0 126.0 L314.0 125.2 L320.0 124.4 L326.0 123.4 L332.0 122.3 L338.0 121.1 L344.0 119.8 L350.0 118.4 L356.0 116.9 L362.0 115.4 L368.0 113.9 L374.0 112.7 L380.0 111.9 L386.0 111.8 L392.0 112.7 L398.0 114.8 L404.0 118.2 L410.0 122.7 L416.0 128.1 L422.0 134.0 L428.0 140.3 L434.0 146.7 L440.0 153.1 L446.0 159.4 L452.0 165.7 L458.0 171.8 L464.0 177.9 L470.0 183.8 L476.0 187.0 L482.0 187.0 L488.0 187.0 L494.0 187.0 L500.0 187.0 L506.0 187.0 L512.0 187.0 L518.0 187.0 L524.0 187.0 L530.0 187.0 L536.0 187.0 L542.0 187.0 L548.0 187.0 L554.0 187.0 L560.0 187.0 L566.0 187.0 L572.0 187.0 L578.0 187.0 L584.0 187.0 L590.0 187.0" class="sigw"></path><text x="461.0" y="91.1" text-anchor="start" class="steal">single coil</text><text x="415.4" y="98.3" text-anchor="middle" class="scop">humbucker</text><text x="369.6" y="105.8" text-anchor="end" class="swat">P90</text>
+</svg></div>
+<figcaption>Worked out from typical values with the same knobs and cable. Real pickups vary, so go by the order more than the exact numbers.</figcaption>
+</figure></div><div class="tb txt"><p>People often say single coils are bright and humbuckers are dark. The P90 doesn't fit. It's a single coil, but it's wound with a lot of wire, so its bump sits lower than most humbuckers. The inductance tells you more than the number of coils.</p></div></div></div></section><section id="tone" class="band green"><div class="in"><h2>The tone knob</h2><div class="row"><div class="ta txt"><p>The tone knob is a variable resistor and a capacitor in a row, going from the signal to ground. The capacitor lets the highs through, so it's a way out for treble. The knob sets how easy that way out is.</p><ul class="principles">
+    <li><strong>On 10</strong> there's a lot of resistance in the way. Most of the highs go to the amp, and it sounds bright.</li>
+    <li><strong>On 0</strong> there's none. The highs go to ground, and it sounds dark.</li>
+  </ul></div><div class="med"><figure>
+<div class="scroll"><svg viewBox="0 0 620 238" role="img" aria-label="The green line is the treble. The knob decides whether it can get out through the capacitor.">
+<text x="150" y="24" text-anchor="middle" class="sname">tone on 10</text><text x="14" y="58" text-anchor="start" class="slbl">pickup</text><line x1="14" y1="70" x2="268" y2="70" class="wire"></line><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(280,70) rotate(0)"></polygon><text x="280" y="58" text-anchor="end" class="slbl">amp</text><circle cx="150" cy="70" r="3.5" class="node"></circle><line x1="150" y1="70" x2="150" y2="80" class="wire"></line><path d="M150 80 v4 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-8 4 v0" class="comp-line"></path><line x1="150" y1="124" x2="150" y2="160" class="wire"></line><line x1="137" y1="160" x2="163" y2="160" class="comp-line"></line><line x1="137" y1="169" x2="163" y2="169" class="comp-line"></line><line x1="150" y1="169" x2="150" y2="190" class="wire"></line><line x1="137" y1="190" x2="163" y2="190" class="comp-line"></line><line x1="142" y1="195" x2="158" y2="195" class="comp-line"></line><line x1="147" y1="200" x2="153" y2="200" class="comp-line"></line><text x="172" y="169" text-anchor="start" class="slbl">capacitor</text><text x="172" y="199" text-anchor="start" class="slbl">ground</text><text x="168" y="106" text-anchor="start" class="slbl">lots of resistance</text><path d="M20 78 H262" class="hil"></path><text x="150" y="226" text-anchor="middle" class="scop">highs go to the amp</text><line x1="310" y1="20" x2="310" y2="232" class="divr"></line><text x="462" y="24" text-anchor="middle" class="sname">tone on 0</text><text x="326" y="58" text-anchor="start" class="slbl">pickup</text><line x1="326" y1="70" x2="580" y2="70" class="wire"></line><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(592,70) rotate(0)"></polygon><text x="592" y="58" text-anchor="end" class="slbl">amp</text><circle cx="462" cy="70" r="3.5" class="node"></circle><line x1="462" y1="70" x2="462" y2="80" class="wire"></line><path d="M462 80 v4 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-8 4 v0" class="comp-line"></path><line x1="462" y1="124" x2="462" y2="160" class="wire"></line><line x1="449" y1="160" x2="475" y2="160" class="comp-line"></line><line x1="449" y1="169" x2="475" y2="169" class="comp-line"></line><line x1="462" y1="169" x2="462" y2="190" class="wire"></line><line x1="449" y1="190" x2="475" y2="190" class="comp-line"></line><line x1="454" y1="195" x2="470" y2="195" class="comp-line"></line><line x1="459" y1="200" x2="465" y2="200" class="comp-line"></line><text x="484" y="169" text-anchor="start" class="slbl">capacitor</text><text x="484" y="199" text-anchor="start" class="slbl">ground</text><text x="480" y="106" text-anchor="start" class="slbl">no resistance</text><path d="M332 78 H450 V188" class="hil"></path><text x="462" y="226" text-anchor="middle" class="scop">highs go to ground</text>
+</svg></div>
+<figcaption>The green line is the treble. The knob decides whether it can get out through the capacitor.</figcaption>
+</figure><div class="demo" id="tpot">
+    <p class="lh">Inside the knob</p>
+    <p>An arm sweeps along a strip of carbon. To get to ground, the treble has to go through the orange part of the strip first. On 10 that's the whole strip, so the treble carries on to the amp. Turn it down and the way out gets easier.</p>
+    <svg viewBox="0 0 420 290" class="plot" role="img" aria-label="A tone knob with the signal on its left pin and a capacitor from its middle pin to ground. The treble splits between the amp and ground as the knob turns.">
+      <path class="tpw" d="M14 44H394M120 44V226H192V208M215 208V240M199 240H231M199 249H231M215 249V266M201 266H229M206 272H224M211 278H219"></path><path d="M392 37l14 7-14 7z" fill="var(--deep)"></path><circle cx="120" cy="44" r="4.5" fill="var(--deep)"></circle>
+      <g id="tp-can"><circle class="tpb" cx="215" cy="140" r="52"></circle><path class="tpl" d="M187 186h10v24h-10zM210 186h10v24h-10zM233 186h10v24h-10z"></path><path class="tpt" id="tp-track"></path><path class="tpu" id="tp-used"></path><path class="tpw" d="M215 140V188"></path><path class="tpa" id="tp-arm"></path><circle cx="215" cy="140" r="9" fill="var(--deep)"></circle></g>
+      <path class="tpf lo" d="M14 35H388"></path><path class="tpf hi" d="M14 53H120"></path><path class="tpf hi" id="tp-amp" d="M120 53H388"></path><path class="tpf hi" id="tp-gnd"></path>
+      <g class="tpx"><text x="14" y="22">pickup</text><text x="406" y="22" text-anchor="end">amp</text><text x="172" y="203" text-anchor="middle">0</text><text x="260" y="203" text-anchor="middle">10</text><text x="242" y="249">capacitor</text><text x="242" y="276">ground</text><text x="284" y="132">resistance</text><text x="284" y="152" class="big" id="tp-r"></text></g>
+    </svg>
+    <p class="tpk"><span><i class="lo"></i>bass</span><span><i class="hi"></i>treble</span><b id="tp-say" aria-live="polite"></b></p>
+    <label>Tone knob <input type="range" min="0" max="10" step="0.1" value="10"><output></output></label>
+    <button type="button" class="play">Play</button>
+    <p class="small">You can drag the knob in the drawing too. The third pin isn't used. Some guitars have the capacitor on a different pin, but it does the same job.</p>
+  </div><div class="demo" id="gtr">
+    <p class="lh">Turn it</p>
+    <p>This graph is worked out from the parts in the circuit. Press play, then change the pickup, the cable and the knob. You'll hear what the graph is showing.</p>
+    <svg viewBox="0 0 620 210" class="plot" role="img" aria-label="Live graph of a guitar's tone"></svg>
+    <label>Pickup <select data-p="L"><option value="2.5">Single coil</option><option value="4.5" selected="">Humbucker</option><option value="7.5">P90</option></select></label>
+    <label>Tone knob <input type="range" data-p="t" min="0" max="10" step="0.1" value="10"><output></output></label>
+    <label>Cable <input type="range" data-p="c" min="1" max="12" step="0.5" value="4"><output></output></label>
+    <button type="button" class="play">Play</button>
+  </div></div><div class="tb txt"><p>With the tone on 0 there's still a bump, much lower down. That's the thick, vocal lead sound people get with the tone rolled right off.</p></div></div></div></section><section id="cable" class="band deep"><div class="in"><h2>Why the cable matters</h2><div class="row"><div class="ta txt"><p>A longer cable has more capacitance, so the bump moves down and the guitar gets a little darker. After a buffer pedal, or with an active bass, the length hardly matters, because the electronics are strong enough to drive the cable.</p><p>Turning down the volume knob can take off some treble too. It puts resistance between the pickup and the cable, and together with the cable that makes a low-pass filter. Some guitars have a small capacitor on the volume knob to let the highs past it.</p></div><div class="med"><div class="demo tri" id="vol">
+    <p class="lh">Turn the volume down</p>
+    <p>The cable acts like a small capacitor to ground. With the volume on 10 the pickup can keep up with it. Turn it down a bit and watch the treble.</p>
+    <svg viewBox="0 0 420 300" class="plot" role="img" aria-label="Inside a guitar's volume knob, with the cable drawn as a capacitor to ground. As the knob turns down, more treble is lost in the cable."><g class="v-pic"></g><g class="knb v-can" transform="translate(150,84)"><circle class="tpb" r="52"></circle><path class="tpl" d="M-33.5 46h17v24h-17zM-8.5 46h17v24h-17zM16.5 46h17v24h-17z"></path><path class="tpt"></path><path class="tpu"></path><path class="spb" d="M0 0V46"></path><path class="tpa"></path><circle r="9" fill="var(--deep)"></circle></g><g class="v-flow"></g><g class="v-txt tpx"></g></svg>
+    <p class="tpk"><span><i class="lo"></i>bass</span><span><i class="mi"></i>mids</span><span><i class="hi"></i>treble</span></p>
+    <p class="gss v-say" aria-live="polite"></p>
+    <label>Volume knob <input type="range" id="vo-v" min="0" max="10" step="0.1" value="10"><output></output></label>
+    <button type="button" class="play">Play</button> <button type="button" class="play alt" id="vo-b">Add the small capacitor</button>
+    <p class="small">Worked out for a humbucker, a 500 kΩ knob and a 4 metre cable. The small capacitor is 680 pF.</p>
+  </div></div></div><div style="grid-column: 1 / -1;"><details><summary>Go deeper: the numbers behind the graph</summary>
+    <p>I've used typical values: 2.5 henries for a single coil, 4.5 for a humbucker, 7.5 for a P90, 500,000 Ω knobs, a 0.022 µF tone capacitor and about 100 pF of capacitance for each metre of cable, plus the pickup's own. Real pickups vary a lot, and many single coil guitars use 250,000 Ω knobs, which flatten the bump. So go by the shapes more than the exact numbers.</p>
+  </details></div></div></section><section class="band plain pool"><div class="in"><h2>Try it</h2><div class="txt"><p>Plug a passive guitar straight into an amp with the shortest cable you've got, then the longest. Play the same bright part both times. Then turn the volume knob down to about 5 and listen to what happens to the top end.</p></div></div></section><section class="band tk deep"><div class="in"><p class="no">Take this with you</p><p class="dis">A guitar's tone comes from the pickup, the knobs and the cable working together as one circuit.</p></div></section><nav class="band next green"><div class="in"><p class="no">Next, lesson 10</p><a class="dis" href="lesson-10-transformers.html">Transformers and balanced cables</a><p class="more"><a href="lesson-8-resonance.html">Back to lesson 8</a><a href="lessons.html">All fourteen lessons</a></p></div></nav></main><footer class="ft"><div class="in"><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer></div></div>
+<script>
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());(function(){
+var AC=window.AudioContext||window.webkitAudioContext,ctx,stopNow;
+function get(){if(!AC)return null;ctx=ctx||new AC();ctx.resume();return ctx;}
+function halt(){if(stopNow){var s=stopNow;stopNow=null;s();}}
+// an open E chord made from six plucked strings (Karplus-Strong)
+function strum(c,secs){var R=c.sampleRate,len=Math.round(R*secs),b=c.createBuffer(1,len,R),out=b.getChannelData(0),top=0,i,S=.12;
+  [82.41,123.47,164.81,207.65,246.94,329.63].forEach(function(f,s){var P=R/f-S,N=Math.floor(P),fr=P-N,y=new Float32Array(len),x=new Float32Array(N),st=Math.round(R*.03*s),g=Math.pow(.001,1/(f*(6.5-s*.5))),lp=0,mean=0,cb=Math.round(N*.18);
+    for(i=0;i<N;i++){lp+=.5*(Math.random()*2-1-lp);x[i]=lp;mean+=lp/N;}
+    for(i=0;i<N;i++)y[i]=x[i]-mean-.8*(x[(i+N-cb)%N]-mean);
+    for(i=N+2;i<len;i++){var a=(1-S)*y[i-N]+S*y[i-N-1],d=(1-S)*y[i-N-1]+S*y[i-N-2];y[i]=g*((1-fr)*a+fr*d);}
+    for(i=0;i+st<len;i++)out[i+st]+=y[i]*Math.min(1,i/60);});
+  for(i=0;i<len;i++)top=Math.max(top,Math.abs(out[i]));for(i=0;i<len;i++)out[i]*=.4/top*Math.min(1,(len-i)/(R*.4));return b;}
+function lines(c,out){ // a held chord with plenty of harmonics
+  return [110,164.8,220,277.2,329.6].map(function(f,i){var o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;o.detune.value=i*3-6;g.gain.value=.2;o.connect(g).connect(out);o.start();return o;});}
+var hz=function(v){return 40*Math.pow(400,v);},fmt=function(f){return f<1000?Math.round(f)+' Hz':(f/1000).toFixed(1)+' kHz';};
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;p.appendChild(e);return e;}
+function grid(svg,h,lo,hi,zero){
+  [[100,'100'],[1000,'1k'],[10000,'10k Hz']].forEach(function(m){var x=40+560*Math.log(m[0]/lo)/Math.log(hi/lo);el('line',{x1:x,x2:x,y1:12,y2:h-26,'class':'pipe hair'},svg);el('text',{x:x,y:h-10,'text-anchor':'middle','class':'slbl'},svg,m[1]);});
+  el('line',{x1:40,x2:600,y1:zero,y2:zero,'class':'pipe hair','stroke-dasharray':'3 4'},svg);el('text',{x:34,y:zero+4,'text-anchor':'end','class':'slbl'},svg,'0 dB');
+  return el('path',{'class':'sigt',d:''},svg);}
+function curve(path,fn,lo,hi,zero,sc,max,min){var d='';for(var i=0;i<=200;i++){var y=zero-fn(lo*Math.pow(hi/lo,i/200),i)*sc;d+=(i?'L':'M')+(40+2.8*i).toFixed(1)+' '+Math.max(min,Math.min(max,y)).toFixed(1);}path.setAttribute('d',d);}
+document.querySelectorAll('[data-demo]').forEach(function(box){
+  var kind=box.dataset.demo,svg=box.querySelector('.plot'),btn=box.querySelector('.play'),zero=kind==='bell'?72:40,path=grid(svg,170,40,16000,zero),live=null;
+  if(!AC||!window.OfflineAudioContext){btn.disabled=true;return;}
+  var off=new OfflineAudioContext(1,1,48000),freqs=new Float32Array(201);for(var i=0;i<=200;i++)freqs[i]=40*Math.pow(400,i/200);
+  function make(c){return kind==='bell'?[c.createBiquadFilter()]:[c.createBiquadFilter(),c.createBiquadFilter()];}
+  function val(p){return +box.querySelector('[data-p="'+p+'"]').value;}
+  function say(p,t){box.querySelector('[data-p="'+p+'"]').nextElementSibling.textContent=t;}
+  function set(n,now){function s(a,v){if(now)a.value=v;else a.setTargetAtTime(v,ctx.currentTime,.02);}
+    if(kind==='bell'){n[0].type='peaking';s(n[0].frequency,hz(val('f')));s(n[0].gain,val('g'));s(n[0].Q,.4*Math.pow(25,val('q')));}
+    else{n[0].type='lowpass';n[1].type='highpass';s(n[0].frequency,val('lp')>=.999?20000:hz(val('lp')));s(n[1].frequency,val('hp')<=.001?10:hz(val('hp')));s(n[0].Q,-3);s(n[1].Q,-3);}}
+  function draw(){var n=make(off);set(n,true);var tot=new Float32Array(201).fill(1);n.forEach(function(f){var m=new Float32Array(201),p=new Float32Array(201);f.getFrequencyResponse(freqs,m,p);for(var i=0;i<201;i++)tot[i]*=m[i];});
+    curve(path,function(f,i){return 20*Math.log10(tot[i]+1e-6);},40,16000,zero,kind==='bell'?3.4:3,144,14);
+    if(kind==='bell'){say('f',fmt(hz(val('f'))));var g=val('g');say('g',(g>0?'+':g<0?'\u2212':'')+Math.abs(g)+' dB');say('q',val('q')>.6?'narrow':val('q')<.25?'wide':'medium');}
+    else{say('lp',val('lp')>=.999?'off':fmt(hz(val('lp'))));say('hp',val('hp')<=.001?'off':fmt(hz(val('hp'))));}
+    if(live)set(live);}
+  box.querySelectorAll('input').forEach(function(x){x.addEventListener('input',draw);});draw();
+  btn.addEventListener('click',function(){if(live){halt();return;}halt();var c=get(),g=c.createGain(),n=make(c),pre=c.createGain(),lim=c.createDynamicsCompressor();g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.16,c.currentTime+.1);
+    set(n,true);var o=lines(c,pre),last=pre;n.forEach(function(f){last.connect(f);last=f;});last.connect(lim).connect(g).connect(c.destination);live=n;btn.textContent='Stop';
+    stopNow=function(){live=null;btn.textContent='Play';g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(0,c.currentTime,.03);o.forEach(function(x){x.stop(c.currentTime+.3);});};});
+});
+var DB=document.getElementById('dbs');
+if(DB){var dp=DB.querySelector('.play'),did=function(i){return document.getElementById('fd'+i);},dfd=did(''),dled=DB.querySelectorAll('#fd-leds rect'),dst=[[0,'full level'],[1,'can you hear it?'],[3,'a small step'],[6,'half the voltage'],[10,'about half as loud to most people'],[20,'a tenth of the voltage']],
+    dg=null,dv=.16,di=0,dlev=-60,draf=0,dlast=0,don=false,dstill=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // the lights follow the level, with a little fall time like a real meter
+  var dlit=function(n){draf=0;var to=dg?-dst[di][0]:-60,dt=Math.min(.05,(n-dlast)/1000);dlast=n;dlev=dstill||Math.abs(to-dlev)<.05?to:dlev+(to-dlev)*(1-Math.exp(-dt/.07));
+    dled.forEach(function(r){var l=+r.dataset.l;r.setAttribute('class',dlev>=-l-.06?(l<3?'a':'g'):'');});if(dlev!==to)draf=requestAnimationFrame(dlit);};
+  var dshow=function(){var d=dst[di],t=(d[0]?'\u2212':'')+d[0]+' dB';did('-cap').style.transform='translateY('+(52+46*di)+'px)';did('-n').textContent=t;did('-say').textContent=d[1];dfd.setAttribute('aria-valuenow',-d[0]);dfd.setAttribute('aria-valuetext',t+', '+d[1]);dp.textContent=dg?'Stop':'Play';if(!draf){dlast=performance.now();draf=requestAnimationFrame(dlit);}};
+  var damp=function(){return dv*Math.pow(10,-dst[di][0]/20);};
+  var dstart=function(){halt();var c=get();if(!c)return;var o=c.createOscillator(),g=c.createGain();o.frequency.value=440;g.gain.value=0;g.gain.setTargetAtTime(damp(),c.currentTime,.02);o.connect(g).connect(c.destination);o.start();dg=g;
+    stopNow=function(){dg=null;g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(0,c.currentTime,.02);o.stop(c.currentTime+.2);dshow();};};
+  var dto=function(i){i=Math.max(0,Math.min(5,i));if(i===di)return;di=i;if(dg)dg.gain.setTargetAtTime(damp(),ctx.currentTime,.015);dshow();};
+  var dmv=function(e){var p=did('-svg'),q=p.createSVGPoint();q.x=e.clientX;q.y=e.clientY;dto(Math.round((q.matrixTransform(p.getScreenCTM().inverse()).y-52)/46));};
+  dp.addEventListener('click',function(){if(dg)halt();else{dstart();dshow();}});
+  dfd.addEventListener('pointerdown',function(e){don=true;dfd.setPointerCapture(e.pointerId);dmv(e);});dfd.addEventListener('pointermove',function(e){if(don)dmv(e);});
+  ['pointerup','pointercancel'].forEach(function(n){dfd.addEventListener(n,function(){don=false;});});
+  dfd.addEventListener('keydown',function(e){var k={ArrowDown:1,ArrowLeft:1,ArrowUp:-1,ArrowRight:-1,Home:-9,End:9}[e.key];if(k){dto(di+k);e.preventDefault();}});
+  dshow();}
+var S={clean:function(x){return x;},lop:function(x){return x-.35*x*x;},even:function(x){return Math.tanh(2.2*x);},hard:function(x){return Math.max(-1,Math.min(1,4*x));}};
+document.querySelectorAll('#sat button').forEach(function(b){b.addEventListener('click',function(){halt();var c=get();if(!c)return;var fn=S[b.dataset.s],n=2048,m=0,r=0,i,y=[],curveA=new Float32Array(n);
+  for(i=0;i<n;i++)y.push(fn(Math.sin(2*Math.PI*i/n)));m=y.reduce(function(a,q){return a+q;},0)/n;r=Math.sqrt(y.reduce(function(a,q){return a+(q-m)*(q-m);},0)/n);
+  for(i=0;i<n;i++)curveA[i]=(fn(i/(n-1)*2-1)-m)*.7071/r;
+  var o=c.createOscillator(),w=c.createWaveShaper(),g=c.createGain(),t=c.currentTime;w.curve=curveA;w.oversample='4x';o.frequency.value=220;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.04);g.gain.setValueAtTime(.16,t+1.9);g.gain.linearRampToValueAtTime(0,t+2);
+  o.connect(w).connect(g).connect(c.destination);o.start(t);o.stop(t+2.05);b.classList.add('on');stopNow=function(){try{o.stop();}catch(e){}};o.onended=function(){b.classList.remove('on');};});});
+// drag a drawn knob: 0 is at the lower left, 10 at the lower right
+function knob(can,mid,val,set){var on=false,go=function(e){var p=can.ownerSVGElement,q=p.createSVGPoint(),m=mid();q.x=e.clientX;q.y=e.clientY;q=q.matrixTransform(p.getScreenCTM().inverse());var x=q.x-m[0],y=q.y-m[1];if(Math.hypot(x,y)<8)return;
+    var v=Math.max(0,Math.min(10,(Math.atan2(x,-y)*180/Math.PI+140)/28));if(on&&Math.abs(v-val())>6)return;set(v);};
+  can.addEventListener('pointerdown',function(e){on=false;go(e);on=true;can.setPointerCapture(e.pointerId);e.preventDefault();});
+  can.addEventListener('pointermove',function(e){if(on)go(e);});['pointerup','pointercancel'].forEach(function(n){can.addEventListener(n,function(){on=false;});});}
+var GS=document.getElementById('gst');
+if(GS){var nid=function(i){return document.getElementById('gs-'+i);},ng=nid('g'),no=nid('o'),nbt=GS.querySelector('.play'),nmt=nid('pre'),GV=document.getElementById('gsv'),vid=function(i){return document.getElementById('gv-'+i);},nsat=GS.dataset.kind==='sat',nph=0,nlast=0,nraf=0,nseen=true,nlive=null,nbuf,
+    nstill=matchMedia('(prefers-reduced-motion: reduce)').matches,nE=nsat?2.5:7,nled=[-30,-25,-20,-16,-13,-10,-8,-6,-4,-2,-1,0];
+  // gain 0 to 10 is 20 dB under the limit to 10 dB over it. The curve flattens as it nears the limit
+  var ndb=function(){return -20+3*ng.value;},nx=function(){return Math.pow(10,ndb()/20);},nk=function(){return no.value/10;},nf=function(x){return x/Math.pow(1+Math.pow(Math.abs(x),nE),1/nE);};
+  var nwave=function(){var d='',c='',on=false,g=nx(),k=nk(),i;for(i=0;i<=392;i+=2){var x=14+i,s=Math.sin(i/15-nph),v=x<112?.075*s:nf(g*s)*(x>308?k:1),hot=x>=112&&Math.abs(g*s)>1,y=(70-46*v).toFixed(1);d+=(i?'L':'M')+x+' '+y;if(hot){c+=(on?'L':'M')+x+' '+y;}on=hot;}
+    nid('w').setAttribute('d',d);nid('c').setAttribute('d',c);
+    if(GV){d=c='';on=false;for(i=0;i<=468;i+=2){var yy=24+i,z=Math.sin(i/15-nph),u=yy<92?.075*z:nf(g*z)*(yy>318?k:1),h2=yy>=92&&Math.abs(g*z)>1,xx=(75+46*u).toFixed(1);d+=(i?'L':'M')+xx+' '+yy;if(h2)c+=(on?'L':'M')+xx+' '+yy;on=h2;}vid('w').setAttribute('d',d);vid('c').setAttribute('d',c);}};
+  var nset=function(){var L=ndb(),clip=L>0,k=nk(),fmt1=function(v){return (+v).toFixed(1).replace('.0','');};[[ng,'gp',112],[no,'op',308]].forEach(function(p){p[0].nextElementSibling.textContent=fmt1(p[0].value);nid(p[1]).setAttribute('transform',nmt&&p[1]==='op'?'translate(0,'+(288-14*p[0].value)+')':'rotate('+(-140+28*p[0].value)+' '+p[2]+' 176)');});
+    var say;if(nmt){[['pre',Math.min(L,0),clip],['post',k?20*Math.log10(nf(nx())*k):-99,false]].forEach(function(p){[nid(p[0]),vid(p[0])].forEach(function(m){if(m)m.querySelectorAll('rect').forEach(function(r,i){r.setAttribute('class',i===11?(p[2]?'r':''):p[1]>=nled[i]?(i>8?'a':'g'):'');});});});
+        say=!clip?'Pre-fader shows how hard the preamp is working. Post-fader shows what you\'re sending on. Pull the fader down and only the post-fader meter drops.':k<.9?'The preamp is clipping. The pre-fader meter shows red, but the post-fader one looks fine, because it only sees what\'s left after the fader.':'The preamp is clipping, and the pre-fader meter shows red. Try pulling the fader down. It gets quieter, but the tops stay flat.';}
+    else if(nsat)say=clip?'Now you\'re pushing it. The tops of the wave get squashed, and that\'s the extra sound. Output only sets how loud it is.':'Not much drive, so it stays close to what went in. Output sets how loud it is.';
+    else say=clip?'The gain has gone past the limit, so the tops get cut off. Turning the output down makes it quieter, but the tops stay flat.':'Gain makes the signal bigger. Output sets how much of it you send on.';
+    if(nid('say').textContent!==say)nid('say').textContent=say;
+    if(GV){vid('say').textContent=say;[['g',ng],['o',no]].forEach(function(p){var x=vid(p[0]);x.value=p[1].value;x.nextElementSibling.textContent=fmt1(p[1].value);});vid('gp').setAttribute('transform','rotate('+(-140+28*ng.value)+' 240 78)');vid('op').setAttribute('transform','translate(0,'+(388-14*no.value)+')');}nwave();
+    if(nlive){var t=ctx.currentTime;nlive.a.gain.setTargetAtTime(nx()/1.6,t,.02);nlive.b.gain.setTargetAtTime(.3*k,t,.02);}};
+  var ntick=function(n){nraf=0;if(!nseen)return;nph+=Math.min(.05,(n-nlast)/1000)*3;nlast=n;nwave();nraf=requestAnimationFrame(ntick);},ngo=function(){if(!nstill&&nseen&&!nraf){nlast=performance.now();nraf=requestAnimationFrame(ntick);}};
+  [ng,no].forEach(function(x){x.addEventListener('input',nset);});[['gk',ng,112]].concat(nmt?[]:[['ok',no,308]]).forEach(function(p){knob(nid(p[0]),function(){return [p[2],176];},function(){return +p[1].value;},function(v){p[1].value=v;nset();});});
+  // drag a drawn fader: 14 units a step, with 0 at y=base
+  var nfad=function(el,base){var on=false,go=function(e){var p=el.ownerSVGElement,q=p.createSVGPoint();q.x=e.clientX;q.y=e.clientY;no.value=Math.max(0,Math.min(10,(base-q.matrixTransform(p.getScreenCTM().inverse()).y)/14));nset();};
+    el.addEventListener('pointerdown',function(e){on=true;el.setPointerCapture(e.pointerId);go(e);e.preventDefault();});el.addEventListener('pointermove',function(e){if(on)go(e);});['pointerup','pointercancel'].forEach(function(n){el.addEventListener(n,function(){on=false;});});};
+  if(nmt)nfad(nid('ok'),288);
+  var vbt=GV&&GV.querySelector('.play'),nlab=function(t){nbt.textContent=t;if(vbt)vbt.textContent=t;};
+  if(GV){nfad(vid('ok'),388);knob(vid('gk'),function(){return [240,78];},function(){return +ng.value;},function(v){ng.value=v;nset();});
+    [['g',ng],['o',no]].forEach(function(p){vid(p[0]).addEventListener('input',function(){p[1].value=this.value;nset();});});vbt.addEventListener('click',function(){nbt.click();});}
+  // strum peaks at .4 and the curve covers 4 times the limit, so the first gain is level / .4 / 4
+  nbt.addEventListener('click',function(){if(nlive){halt();return;}halt();var c=get();if(!c)return;nbuf=nbuf||strum(c,3);var o=c.createBufferSource(),a=c.createGain(),w=c.createWaveShaper(),b=c.createGain(),z=c.createGain(),cv=new Float32Array(4097),i;for(i=0;i<4097;i++)cv[i]=nf((i/2048-1)*4);w.curve=cv;w.oversample='4x';
+    a.gain.value=nx()/1.6;b.gain.value=.3*nk();o.buffer=nbuf;o.loop=true;o.connect(a).connect(w).connect(b).connect(z).connect(c.destination);o.start();nlive={a:a,b:b};nlab('Stop');
+    stopNow=function(){nlive=null;nlab('Play');z.gain.setTargetAtTime(0,c.currentTime,.02);o.stop(c.currentTime+.2);};});
+  if(window.IntersectionObserver){var nvis={},nio=new IntersectionObserver(function(e){e.forEach(function(x){nvis[x.target.id]=x.isIntersecting;});nseen=!!(nvis.gst||nvis.gsv);ngo();});nio.observe(GS);if(GV)nio.observe(GV);}nset();ngo();}
+var SP=document.getElementById('split');
+if(SP){var sid=function(i){return document.getElementById('sp-'+i);},sin=SP.querySelector('input'),sbt=SP.querySelector('.play'),shp=false,ssrc=null,sout,scur,sbuf,swait=0,
+    SF=[['lo',100,5],['mi',1000,0],['hi',6000,-5]],spt=function(k,r){var a=(-140+28*k)*Math.PI/180;return [r*Math.sin(a),-r*Math.cos(a)];};
+  var smid=function(){return shp?[265,140]:[120,70];},sR=function(){return 500*Math.pow(400,sin.value/10);},sT=function(){return sR()*10e-9;};
+  var sdraw=function(){var k=+sin.value,m=smid(),R=sR(),fc=1/(2*Math.PI*sT()),f1=function(n){return n.toFixed(1);},big=28*k>180?1:0,
+      arc=function(k,r){var a=spt(0,r),b=spt(k,r);return 'M'+f1(a[0])+' '+f1(a[1])+'A'+r+' '+r+' 0 '+(28*k>180?1:0)+' 1 '+f1(b[0])+' '+f1(b[1]);},h='',t='';
+    sin.nextElementSibling.textContent=k.toFixed(1).replace('.0','');sid('can').setAttribute('transform','translate('+m[0]+','+m[1]+')');
+    sid('track').setAttribute('d',arc(10,36));sid('used').setAttribute('d',k?arc(k,36):'');var e=spt(k,42);sid('arm').setAttribute('d','M0 0L'+f1(e[0])+' '+f1(e[1]));
+    var gr=function(x,y){return '<path class="spc" d="M'+(x-15)+' '+y+'h30M'+(x-9)+' '+(y+6)+'h18M'+(x-4)+' '+(y+12)+'h8"/>';},tx=function(x,y,s,a,c){return '<text x="'+x+'" y="'+y+'"'+(a?' text-anchor="'+a+'"':'')+(c?' class="big"':'')+'>'+s+'</text>';},
+      rs=(R<1000?Math.round(R)+' ':(R<1e4?(R/1000).toFixed(1):Math.round(R/1000))+' k')+'\u03a9',fs=fc<1000?Math.round(fc)+' Hz':(fc/1000).toFixed(fc<1e4?1:0)+' kHz';
+    sid('pic').innerHTML=shp?'<path class="spb" d="M14 44H84M96 44H392M170 44V226H240V208M265 208V238"/><path class="spc" d="M84 26V62M96 26V62"/><path d="M392 32l16 12-16 12z" fill="#D8D1BE"/>'+gr(265,239)
+      :'<path class="spb" d="M14 170H95V138M120 138V170H392M250 170V204M250 214V236"/><path class="spc" d="M232 204H268M232 214H268"/><path d="M392 158l16 12-16 12z" fill="#D8D1BE"/>'+gr(250,237);
+    sid('txt').innerHTML=shp?tx(14,24,'in')+tx(406,24,'out','end')+tx(90,82,'capacitor','middle')+tx(327,116,'resistance')+tx(327,134,rs,0,1)+tx(327,160,'cutoff')+tx(327,178,fs,0,1)+tx(290,250,'ground')
+      :tx(14,152,'in')+tx(406,152,'out','end')+tx(276,214,'capacitor')+tx(276,250,'ground')+tx(200,50,'resistance')+tx(200,68,rs,0,1)+tx(310,50,'cutoff')+tx(310,68,fs,0,1);
+    SF.forEach(function(F){var r=F[1]/fc,o=F[2],g=(shp?r:1)/Math.sqrt(1+r*r),p=function(d,a){if(a>=.04)h+='<path class="tpf '+F[0]+'" style="stroke-width:'+(1+3*a).toFixed(2)+';opacity:'+Math.min(1,.35+a).toFixed(2)+'" d="'+d+'"/>';};
+      var a=spt(0,36+o),b=spt(k,36+o),A=function(q){return f1(m[0]+q[0])+' '+f1(m[1]+q[1]);};
+      // high-pass: top is what gets across with the knob right up, and the knob drains the difference
+      if(shp){var x=F[1]*2*Math.PI*2e5*10e-9,top=x/Math.sqrt(1+x*x);p('M14 '+(44-o)+'H82',1);p('M98 '+(44-o)+'H'+(170+o),top);p('M'+(170+o)+' '+(44-o)+'H390',g);
+        p('M'+(170+o)+' '+(44-o)+'V'+(226-o)+'H'+(240-o)+'V186L'+A(a)+(k?'A'+(36+o)+' '+(36+o)+' 0 '+big+' 1 '+A(b):'')+'L265 140L'+(265+o)+' 154V236',top-g);}
+      else{
+        p('M14 '+(170-o)+'H'+(95-o)+'V116L'+A(a)+(k?'A'+(36+o)+' '+(36+o)+' 0 '+big+' 1 '+A(b):'')+'L120 70L'+(120+o)+' 84V'+(170-o)+'H'+(250+o),1);
+        p('M'+(250+o)+' '+(170-o)+'H390',g);p('M'+(250+o)+' '+(170-o)+'V202M'+(250+o)+' 216V236',1-g);}});
+    sid('flow').innerHTML=h;
+    var say=shp?'High-pass. The capacitor makes it hard for the bass to get across, so the bass is the first to drain away through the knob to ground. Turn the knob down and the mids go too, then the treble.':'Low-pass. The treble gets through the capacitor to ground. The bass can\'t, so it carries on. Turn the knob up and more of the mids and treble drain away.';if(sid('say').textContent!==say)sid('say').textContent=say;};
+  // one resistor and one capacitor, as a digital filter
+  var smake=function(c){var q=2*c.sampleRate*sT(),d=1+q;return c.createIIRFilter(shp?[q/d,-q/d]:[1/d,1/d],[1,(1-q)/d]);};SP.smake=smake;
+  var sset=function(){swait=0;if(!ssrc)return;var c=ctx,t=c.currentTime,f=smake(c),v=c.createGain(),old=scur,o=ssrc;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(1,t+.04);o.connect(f);f.connect(v).connect(sout);scur={f:f,v:v};
+    if(old){old.v.gain.cancelScheduledValues(t);old.v.gain.setValueAtTime(old.v.gain.value,t);old.v.gain.linearRampToValueAtTime(0,t+.04);setTimeout(function(){try{o.disconnect(old.f);}catch(e){}old.v.disconnect();},120);}};
+  var sup=function(){sdraw();if(ssrc&&!swait)swait=setTimeout(sset,50);};
+  sbt.addEventListener('click',function(){if(ssrc){halt();return;}halt();var c=get();if(!c)return;sbuf=sbuf||strum(c,3);var o=c.createBufferSource(),g=sout=c.createGain();g.gain.value=.9;g.connect(c.destination);o.buffer=sbuf;o.loop=true;ssrc=o;scur=null;sset();o.start();sbt.textContent='Stop';
+    stopNow=function(){ssrc=null;sbt.textContent='Play';g.gain.setTargetAtTime(0,c.currentTime,.02);o.stop(c.currentTime+.2);};});
+  sid('swap').addEventListener('click',function(){shp=!shp;sup();});sin.addEventListener('input',sup);knob(sid('can'),smid,function(){return +sin.value;},function(v){sin.value=v;sup();});sdraw();}
+var PK=document.getElementById('pick');
+if(PK){var pid=function(i){return document.getElementById('pk-'+i);},pin=PK.querySelector('input'),pbt=pid('pause'),pst=pid('strum'),penv=0,pbuf,pvol,psrc,ps=PK.querySelectorAll('.pk-s'),pg=PK.querySelectorAll('.pk-g'),
+  pt=.18,plast=0,prun=!matchMedia('(prefers-reduced-motion: reduce)').matches,pseen=true,praf=0,PW=2*Math.PI*.55;
+  var pdraw=function(){var k=pin.value/10,E=.68+.45*penv,y=62-12*E*Math.sin(PW*pt),d='',i,x;
+    pid('string').setAttribute('d','M8 62 Q68 '+(2*y-62).toFixed(1)+' 128 62');
+    pid('field').setAttribute('d',[-15,-5,5,15].map(function(o){return 'M'+(68+o*.6)+' 84 Q'+(68+o*1.5)+' '+((84+y)/2).toFixed(1)+' '+(68+o)+' '+(y+3).toFixed(1);}).join(''));
+    // pickup voltage follows how fast the string moves, so it peaks as the string passes the middle
+    for(i=0;i<=120;i++){x=138+i*2;d+=(i?'L':'M')+x+' '+(62-24*E*(1+(k-1)*Math.max(0,Math.min(1,(x-182)/20)))*Math.cos(PW*pt-(x-138)/17)).toFixed(1);}
+    pid('wave').setAttribute('d',d);
+    var m=7.5*k*E*Math.sin(PW*pt);ps.forEach(function(c){c.setAttribute('transform','translate('+m.toFixed(2)+',0)');});pg.forEach(function(c){c.setAttribute('transform','translate('+(-m).toFixed(2)+',0)');});
+    pid('cone').setAttribute('r',(14+5*k*E*Math.cos(PW*pt-240/17)).toFixed(2));
+    pid('ptr').setAttribute('transform','rotate('+(-140+280*k)+' 192 128)');
+    PK.querySelector('output').textContent=(+pin.value).toFixed(1).replace('.0','');};
+  var ptick=function(n){praf=0;if(!prun||!pseen)return;var dt=Math.min(.05,(n-plast)/1000);pt+=dt;penv*=Math.exp(-dt/1.3);plast=n;pdraw();praf=requestAnimationFrame(ptick);};
+  var pgo=function(){pbt.textContent=prun?'Pause':'Play';if(prun&&pseen&&!praf){plast=performance.now();praf=requestAnimationFrame(ptick);}};
+  pbt.addEventListener('click',function(){prun=!prun;pgo();});pin.addEventListener('input',function(){if(pvol)pvol.gain.setTargetAtTime(pin.value/10,ctx.currentTime,.015);pdraw();});
+  pst.addEventListener('click',function(){halt();var c=get();if(!c)return;pbuf=pbuf||strum(c,4.5);if(!pvol){pvol=c.createGain();pvol.gain.value=pin.value/10;var tone=c.createBiquadFilter();tone.type='lowpass';tone.frequency.value=4200;pvol.connect(tone).connect(c.destination);}
+    var o=c.createBufferSource(),g=c.createGain();o.buffer=pbuf;o.connect(g).connect(pvol);o.start();
+    stopNow=function(){g.gain.setTargetAtTime(0,c.currentTime,.012);try{o.stop(c.currentTime+.1);}catch(e){}};
+    penv=1;if(!prun&&!matchMedia('(prefers-reduced-motion: reduce)').matches){prun=true;}pgo();pdraw();});
+  if(window.IntersectionObserver)new IntersectionObserver(function(e){pseen=e[e.length-1].isIntersecting;pgo();}).observe(PK);
+  pdraw();pgo();}
+var G=document.getElementById('gtr');
+if(G){var gs=G.querySelector('.plot'),gp=grid(gs,210,50,16000,110);
+  var gq=function(p){return +G.querySelector('[data-p="'+p+'"]').value;};
+  var gd=function(){var L=gq('L'),t=gq('t'),m=gq('c'),Rt=5e5*Math.pow(t/10,2.5),C=(m*100+120)*1e-12,Ct=22e-9,Rs=8000,Gp=1/5e5+1/1e6;
+    G.querySelector('[data-p="t"]').nextElementSibling.textContent=t.toFixed(1).replace('.0','');G.querySelector('[data-p="c"]').nextElementSibling.textContent=m+' m';
+    curve(gp,function(f){var w=2*Math.PI*f,xc=1/(w*Ct),q=Rt*Rt+xc*xc,yr=Gp+Rt/q,yi=w*C+xc/q,re=1+Rs*yr-w*L*yi,im=Rs*yi+w*L*yr;return 20*Math.log10((1+Rs*Gp)/Math.sqrt(re*re+im*im));},50,16000,110,5,184,14);};
+  var gbt=G.querySelector('.play'),gsrc=null,gout,gcur,gbuf,gwait=0;
+  // the same circuit as the graph, turned into a digital filter
+  var gmake=function(c){var L=gq('L'),t=gq('t'),m=gq('c'),Rt=Math.max(200,5e5*Math.pow(t/10,2.5)),C=(m*100+120)*1e-12,Ct=22e-9,Rs=8000,Gp=1/5e5+1/1e6,T=Ct*Rt,K=2*c.sampleRate,q=1+Rs*Gp,
+      p1=Rs*C+L*Gp,p2=L*C,n=[q,q*T,0,0],d=[q,p1+T*q+Rs*Ct,p2+T*p1+L*Ct,T*p2],
+      Z=[[1,3,3,1],[1,1,-1,-1],[1,-1,-1,1],[1,-3,3,-1]],z=function(a){return [0,1,2,3].map(function(i){return a.reduce(function(h,v,k){return h+v*Math.pow(K,k)*Z[k][i];},0);});};
+    var N=z(n),D=z(d);return c.createIIRFilter(N.map(function(v){return v/D[0];}),D.map(function(v){return v/D[0];}));};
+  var TP=document.getElementById('tpot'),tin=TP.querySelector('input'),tbt=TP.querySelector('.play'),tcan=document.getElementById('tp-can'),gtone=G.querySelector('[data-p="t"]');
+  var glab=function(x){gbt.textContent=x;tbt.textContent=x;};
+  // the drawn knob: treble share is worked out at 3 kHz, compared with the tone on 10
+  var tdraw=function(){var t=gq('t'),L=gq('L'),C=(gq('c')*100+120)*1e-12,w=2*Math.PI*3000,xc=1/(w*22e-9),id=function(i){return document.getElementById('tp-'+i);},
+      lev=function(t){var R=5e5*Math.pow(t/10,2.5),q=R*R+xc*xc,yr=3e-6+R/q,yi=w*C+xc/q;return 1/Math.hypot(1+8000*yr-w*L*yi,8000*yi+w*L*yr);},
+      s=t===10?1:Math.min(1,lev(t)/lev(10)),at=function(t,r){var a=(-140+28*t)*Math.PI/180;return (215+r*Math.sin(a)).toFixed(1)+' '+(140-r*Math.cos(a)).toFixed(1);},
+      arc=function(t){return 'M'+at(0,36)+'A36 36 0 '+(28*t>180?1:0)+' 1 '+at(t,36);},R=5e5*Math.pow(t/10,2.5);
+    tin.value=t;tin.nextElementSibling.textContent=t.toFixed(1).replace('.0','');
+    id('track').setAttribute('d',arc(10));id('used').setAttribute('d',t?arc(t):'');id('arm').setAttribute('d','M215 140L'+at(t,36));
+    id('gnd').setAttribute('d','M120 53V226H192V186L'+at(0,36)+(t?arc(t).replace(/^M[^A]*/,''):'')+'L215 140V240M215 249V266');
+    [['amp',s],['gnd',1-s]].forEach(function(p){id(p[0]).style.strokeWidth=(1.5+3.5*p[1]).toFixed(2);id(p[0]).style.opacity=p[1]<.03?0:Math.min(1,.35+p[1]);});
+    id('r').textContent=R<1?'none':R<1000?Math.round(R)+' \u03a9':(R<1e4?(R/1000).toFixed(1):Math.round(R/1000))+' k\u03a9';
+    var say=s>.85?'The treble goes to the amp.':s>.25?'Some treble goes to the amp, some to ground.':'Most of the treble goes to ground.';if(id('say').textContent!==say)id('say').textContent=say;};
+  var tset=function(v){gtone.value=v;gtone.dispatchEvent(new Event('input'));};
+  tin.addEventListener('input',function(){tset(tin.value);});tbt.addEventListener('click',function(){gbt.click();});
+  knob(tcan,function(){return [215,140];},function(){return +gtone.value;},tset);
+  var gset=function(){gwait=0;if(!gsrc)return;var c=ctx,t=c.currentTime,f=gmake(c),v=c.createGain(),old=gcur;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(1,t+.04);gsrc.connect(f);f.connect(v).connect(gout);gcur={f:f,v:v};
+    if(old){old.v.gain.cancelScheduledValues(t);old.v.gain.setValueAtTime(old.v.gain.value,t);old.v.gain.linearRampToValueAtTime(0,t+.04);var o=gsrc;setTimeout(function(){try{o.disconnect(old.f);}catch(e){}old.v.disconnect();},120);}};
+  G.gmake=gmake;
+  gbt.addEventListener('click',function(){if(gsrc){halt();return;}halt();var c=get();if(!c)return;gbuf=gbuf||strum(c,3);var lim=c.createDynamicsCompressor(),o=c.createBufferSource();gout=c.createGain();gout.gain.value=.7;gout.connect(lim).connect(c.destination);
+    o.buffer=gbuf;o.loop=true;gsrc=o;gcur=null;gset();o.start();glab('Stop');var g=gout;
+    stopNow=function(){gsrc=null;glab('Play');g.gain.setTargetAtTime(0,c.currentTime,.02);o.stop(c.currentTime+.2);};});
+  G.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',function(){gd();tdraw();if(gsrc&&!gwait)gwait=setTimeout(gset,50);});});gd();tdraw();}
+// ---- helpers for the drawings below
+function gid(i){return document.getElementById(i);}
+function onoff(v){return (+v).toFixed(1).replace('.0','');}
+function plucks(c,secs,list){var R=c.sampleRate,len=Math.round(R*secs),b=c.createBuffer(1,len,R),out=b.getChannelData(0),top=0,i,S=.12;
+  list.forEach(function(n){var f=n[0],P=R/f-S,N=Math.floor(P),fr=P-N,st=Math.round(R*n[1]),L=len-st,y=new Float32Array(L),x=new Float32Array(N),g=Math.pow(.001,1/(f*n[3])),lp=0,mean=0,cb=Math.round(N*.18);
+    for(i=0;i<N;i++){lp+=.5*(Math.random()*2-1-lp);x[i]=lp;mean+=lp/N;}
+    for(i=0;i<N;i++)y[i]=x[i]-mean-.8*(x[(i+N-cb)%N]-mean);
+    for(i=N+2;i<L;i++){var a=(1-S)*y[i-N]+S*y[i-N-1],d=(1-S)*y[i-N-1]+S*y[i-N-2];y[i]=g*((1-fr)*a+fr*d);}
+    for(i=0;i<L;i++)out[i+st]+=n[2]*y[i]*Math.min(1,i/60);});
+  for(i=0;i<len;i++)top=Math.max(top,Math.abs(out[i]));for(i=0;i<len;i++)out[i]*=.4/top*Math.min(1,(len-i)/(R*.1));return b;}
+// polynomials in s, lowest power first, and the bilinear transform to a digital filter
+function pmul(a,b){var o=[],i,j;for(i=0;i<a.length;i++)for(j=0;j<b.length;j++)o[i+j]=(o[i+j]||0)+a[i]*b[j];return o;}
+function padd(){var o=[];[].forEach.call(arguments,function(a){a.forEach(function(v,i){o[i]=(o[i]||0)+v;});});return o;}
+function psc(a,k){return a.map(function(v){return v*k;});}
+function pabs(p,w){var r=0,m=0;p.forEach(function(v,i){var t=v*Math.pow(w,i);if(i%4===0)r+=t;else if(i%4===1)m+=t;else if(i%4===2)r-=t;else m-=t;});return Math.hypot(r,m);}
+function pmag(h,f){var w=2*Math.PI*f;return pabs(h[0],w)/pabs(h[1],w);}
+function piir(c,h){var n=Math.max(h[0].length,h[1].length)-1,K=2*c.sampleRate,z=function(p){var o=[0];for(var i=0;i<=n;i++){var t=[(p[i]||0)*Math.pow(K,i)],j;for(j=0;j<i;j++)t=pmul(t,[1,-1]);for(j=i;j<n;j++)t=pmul(t,[1,1]);o=padd(o,t);}return o;},N=z(h[0]),D=z(h[1]);return c.createIIRFilter(psc(N,1/D[0]),psc(D,1/D[0]));}
+// loops a sound through a filter, and crossfades to a new one when a control moves
+function looper(btn,buf,make,vol){var src=null,out,cur,wait=0,b,swap=function(){wait=0;if(!src)return;var c=ctx,t=c.currentTime,ch=make(c),v=c.createGain(),old=cur,o=src;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(1,t+.04);o.connect(ch[0]);ch[ch.length-1].connect(v).connect(out);cur={f:ch[0],v:v};
+    if(old){old.v.gain.cancelScheduledValues(t);old.v.gain.setValueAtTime(old.v.gain.value,t);old.v.gain.linearRampToValueAtTime(0,t+.04);setTimeout(function(){try{o.disconnect(old.f);}catch(e){}old.v.disconnect();},120);}};
+  btn.addEventListener('click',function(){if(src){halt();return;}halt();var c=get();if(!c)return;b=b||buf(c);var o=c.createBufferSource(),g=out=c.createGain(),lim=c.createDynamicsCompressor();lim.threshold.value=-10;lim.ratio.value=12;lim.attack.value=.002;g.gain.value=vol;g.connect(lim).connect(c.destination);o.buffer=b;o.loop=true;src=o;cur=null;swap();o.start();btn.textContent='Stop';
+    stopNow=function(){src=null;btn.textContent='Play';g.gain.setTargetAtTime(0,c.currentTime,.02);o.stop(c.currentTime+.2);};});
+  return function(){if(src&&!wait)wait=setTimeout(swap,50);};}
+function kp(k,r){var a=(-140+28*k)*Math.PI/180;return [r*Math.sin(a),-r*Math.cos(a)];}
+function fx(p,x,y){return ((x||0)+p[0]).toFixed(1)+' '+((y||0)+p[1]).toFixed(1);}
+function karc(a,b,r,x,y){if(a===b)return '';var up=b>a;return 'A'+r+' '+r+' 0 '+(28*Math.abs(b-a)>180?1:0)+' '+(up?1:0)+' '+fx(kp(b,r),x,y);}
+function flow(cls,w,d){return w<.04?'':'<path class="tpf '+cls+'" style="stroke-width:'+(1+3*w).toFixed(2)+';opacity:'+Math.min(1,.35+w).toFixed(2)+'" d="'+d+'"/>';}
+function txt(x,y,s,a,c){return '<text x="'+x+'" y="'+y+'"'+(a?' text-anchor="'+a+'"':'')+(c?' class="'+c+'"':'')+'>'+s+'</text>';}
+function gnd2(x,y){return '<path class="spc" d="M'+(x-15)+' '+y+'h30M'+(x-9)+' '+(y+6)+'h18M'+(x-4)+' '+(y+12)+'h8"/>';}
+function say2(e,t){if(e.textContent!==t)e.textContent=t;}
+function kohm(r){return r<1000?Math.round(r)+' \u03a9':(r<1e4?(r/1000).toFixed(1).replace('.0',''):Math.round(r/1000))+' k\u03a9';}
+// ---- lesson 8: a coil and a capacitor picking out one band
+var BD=gid('band');
+if(BD){(function(){var F=[100,250,700,2000,5000],N=['100 Hz','250 Hz','700 Hz','2 kHz','5 kHz'],fi=gid('bd-f'),qi=gid('bd-q'),mb=gid('bd-m'),mix=false,O=[12,6,0,-6,-12],
+    Q=function(){return 6*Math.pow(.08,qi.value/10);},g=function(f){var f0=F[fi.value];return 1/Math.sqrt(1+Math.pow(Q()*(f/f0-f0/f),2));};
+  var upd=looper(BD.querySelector('.play'),function(c){return strum(c,3);},function(c){var i=c.createGain(),b=c.createBiquadFilter(),k=c.createGain(),o=c.createGain(),f0=F[fi.value];b.type='bandpass';b.frequency.value=f0;b.Q.value=Q();k.gain.value=mix?1.6:[5,3,2,1.2,1.3][fi.value];i.connect(b).connect(k).connect(o);if(mix)i.connect(o);return [i,o];},.7);
+  var draw=function(){var n=+fi.value,f0=F[n],C=1/(4*Math.PI*Math.PI*f0*f0*.5),h=0,s='',pl=[34,29,24,19,15][n],y=150;
+    fi.nextElementSibling.textContent=N[n];qi.nextElementSibling.textContent=qi.value<3.4?'narrow':qi.value>6.6?'wide':'medium';
+    gid('bd-k').querySelector('.ptr').setAttribute('transform','rotate('+(-140+70*n)+' 221 244)');
+    gid('bd-pic').innerHTML='<g class="wide"><path class="spb" d="M14 150H214M228 150H392M330 150V186"/>'+(mix?'<path class="spb" d="M42 150V54H372V150"/>':'<path class="spb" style="opacity:.45" d="M42 150V54H180M234 54H372V150"/>')+'</g><path d="M392 133l18 17-18 17z" fill="#D8D1BE"/>';
+    F.forEach(function(f,i){var o=O[i],a=g(f),hi=f>f0;s+=flow('f'+i,1,'M14 '+(y-o)+'H118');s+=flow('f'+i,hi?a:1,'M118 '+(y-o)+'H212');s+=flow('f'+i,a,'M230 '+(y-o)+'H'+(mix?372+o:390));
+      if(mix){s+=flow('f'+i,1,'M'+(42-o)+' '+(y-o)+'V'+(54-o)+'H'+(372+o)+'V'+(y-o));s+='<path class="tpf f'+i+'" style="stroke-width:'+(2+3.4*a).toFixed(2)+'" d="M'+(372+o)+' '+(y-o)+'H392"/>';}});
+    gid('bd-flow').innerHTML=s;
+    gid('bd-top').innerHTML='<path class="spc" fill="none" d="M84 131 a9 11 0 0 1 18 0 a9 11 0 0 1 18 0 a9 11 0 0 1 18 0 a9 11 0 0 1 18 0"/><path class="spc" style="stroke-width:4" d="M214 '+(y-pl)+'V'+(y+pl)+'M228 '+(y-pl)+'V'+(y+pl)+'"/><path class="spc" fill="none" style="stroke-width:2.2" d="M330 186v5l8 4-16 8 16 8-16 8 16 8-8 4v7"/>'+gnd2(330,238)+'<path d="M221 190V204" stroke="#5b524b" stroke-width="1.5" stroke-dasharray="2 3"/>'+
+      '<g class="tpx">'+txt(14,186,'in')+txt(406,186,'out','end')+txt(120,184,'coil','middle')+txt(221,104,'capacitor','middle')+txt(350,210,'resistor')+txt(354,248,'ground')+txt(150,244,C>=1e-6?(C*1e6).toFixed(1)+' \u00b5F':(C*1e9<10?(C*1e9).toFixed(1):Math.round(C*1e9))+' nF','middle','big')+txt(207,32,mix?'the original':'the original, switched off','middle')+'</g>';
+    say2(gid('bd-say'),mix?'The band gets added to the original, so '+N[n]+' ends up louder than the rest. That\'s a boost.':N[n]+' gets through. '+(n>0?'The capacitor holds back what\'s below it':'Nothing here is below it')+(n<4?', and the coil holds back what\'s above it.':', and nothing here is above it.'));
+    mb.textContent=mix?'Just the band':'Add it to the original';};
+  var go=function(){draw();upd();};fi.addEventListener('input',go);qi.addEventListener('input',go);mb.addEventListener('click',function(){mix=!mix;go();});
+  knob(gid('bd-k'),function(){return [221,244];},function(){return fi.value*2.5;},function(v){var n=Math.round(v/2.5);if(n!==+fi.value){fi.value=n;go();}});draw();})();}
+// ---- volume knob from the inside, on its own (lesson 5) or with a cable after it (lesson 9)
+function volknob(box,sl,cable){var bleed=false,q=function(s){return box.querySelector(s);},cx=150,cy=84,LN=cable?[['lo',100,5],['mi',1000,0],['hi',4000,-5]]:[['mi',1000,0]],
+    frac=function(){var k=sl.value/10;return cable?Math.pow(k,2.5):k;};
+  // pickup, knob, cable and amp: the voltage at the amp for the voltage in the pickup
+  var H=function(v){var a=Math.pow(v/10,2.5),Ru=Math.max(2000,5e5*(1-a)),Rl=Math.max(20,5e5*a),zs=[8000,4.5],y1=[2e-6,120e-12],yb=[1/Ru,bleed?680e-12:0],y2=[1/Rl+1e-6,400e-12],s=padd(yb,y2);return [yb,padd(s,pmul(zs,padd(pmul(y1,s),pmul(yb,y2))))];};box.H=H;
+  var upd=looper(q('.play'),function(c){return strum(c,3);},function(c){if(cable)return [piir(c,H(+sl.value))];var g=c.createGain();g.gain.value=frac();return [g];},.7);
+  var draw=function(){var k=+sl.value,a=frac(),s='',t='',oy=214;sl.nextElementSibling.textContent=onoff(k);
+    q('.tpt').setAttribute('d','M'+fx(kp(0,36))+karc(0,10,36));q('.tpu').setAttribute('d',k<10?'M'+fx(kp(10,36))+karc(10,k,36):'');q('.tpa').setAttribute('d','M0 0L'+fx(kp(k,42)));
+    q('.v-pic').innerHTML='<path class="spb" d="M14 16H228V178H175V152M150 152V214H392M125 152V176"/><path d="M392 202l16 12-16 12z" fill="#D8D1BE"/>'+gnd2(125,177)+
+      (cable?'<rect x="258" y="194" width="112" height="40" rx="16" fill="none" stroke="var(--deep)" stroke-width="2"/><path class="spb" d="M314 214V246M314 256V276"/><path class="spc" d="M296 246H332M296 256H332"/>'+gnd2(314,277):'')+(bleed?'<path class="spb" d="M228 178V190M228 200V214"/><path class="spc" d="M212 190H244M212 200H244"/>':'');
+    LN.forEach(function(F){var o=F[2],c=F[0],g=cable?pmag(H(k),F[1])/(bleed?1:1)/ref[F[1]]:a,w=function(x){return Math.sqrt(Math.max(0,x));},r=36-o,A=function(m){return fx(kp(m,r),cx,cy);};
+      s+=flow(c,1,'M14 '+(16-o)+'H'+(228+o)+'V'+(178+o)+'H'+(175-o)+'V130L'+A(10)+karc(10,k,r,cx,cy));
+      s+=flow(c,w(a),'M'+A(k)+'L'+cx+' '+cy+'L'+(cx+o)+' 98V'+(oy-o)+'H'+(cable?(bleed?228:314)+o:390));
+      s+=flow(c,w(1-a),'M'+A(k)+karc(k,0,r,cx,cy)+'L'+(125+o)+' 130V174');
+      if(cable){var ex=bleed?Math.max(0,g-a):0,ls=Math.max(0,a+ex-g);if(bleed){s+=flow(c,w(ex)*(ex>.02?1:0),'M'+(228+o)+' 178V'+(oy-o));s+=flow(c,w(a+ex),'M'+(228+o)+' '+(oy-o)+'H'+(314+o));}
+        s+=flow(c,ls>.004?w(ls):0,'M'+(314+o)+' '+(oy-o)+'V244M'+(314+o)+' 258V275');s+=flow(c,w(g),'M'+(314+o)+' '+(oy-o)+'H390');}});
+    q('.v-flow').innerHTML=s;
+    var df=0;if(cable&&k>0){df=20*Math.log10(pmag(H(k),4000)/ref[4000])-20*Math.log10(pmag(H(k),100)/ref[100]);}
+    t=txt(14,40,cable?'pickup':'signal in')+txt(406,196,cable?'amp':'out','end')+txt(106,152,'0','middle')+txt(196,152,'10','middle')+txt(100,184,'ground','end');
+    if(cable)t+=txt(340,254,'the cable')+txt(340,284,'ground')+(bleed?txt(252,176,'small capacitor'):'')+txt(252,48,'treble, compared')+txt(252,64,'with the bass')+txt(252,86,k===0?'silent':(df>.05?'+':df<-.05?'\u2212':'')+Math.abs(df).toFixed(1)+' dB',0,'big');
+    else{var y=function(z){return 84-34*a*Math.sin(z/11);},d='';for(var z=0;z<=138;z+=2)d+=(z?'L':'M')+(262+z)+' '+y(z).toFixed(1);t+='<path class="pkw" d="'+d+'"/>'+txt(331,36,'what comes out','middle')+txt(331,142,a.toFixed(2).replace(/0$/,'')+' volts','middle','big')+txt(331,160,'for every 1 volt in','middle');}
+    q('.v-txt').innerHTML=t;
+    say2(q('.v-say'),!cable?(k===10?'The arm is right at the signal end, so you get all of it.':k===0?'The arm is touching the ground end, so you get nothing.':'The arm picks off some of the signal. The rest goes along the strip to ground.'):k===0?'The arm is touching the ground end, so nothing gets out.':
+      bleed?(df>1?'The treble goes round the knob through the small capacitor. The rest gets turned down but the treble doesn\'t as much, so it sounds thinner.':'The small capacitor gives the treble a way round the knob, so it stays bright.'):df<-1.5?'The strip in the knob is now between the pickup and the cable. The cable drains the treble to ground, so it sounds darker as well as quieter.':k<5?'This far down it\'s mostly just quiet. The arm is close to ground, and the cable makes less difference again.':'There\'s almost nothing in the way, so the treble gets through.');};
+  var ref={};if(cable)[100,1000,4000].forEach(function(f){ref[f]=pmag(H(10),f);});
+  var go=function(){draw();upd();};sl.addEventListener('input',go);knob(q('.v-can'),function(){return [cx,cy];},function(){return +sl.value;},function(v){sl.value=v;go();});
+  var bb=gid('vo-b');if(cable&&bb)bb.addEventListener('click',function(){bleed=!bleed;bb.textContent=bleed?'Take it out':'Add the small capacitor';go();});draw();}
+if(gid('pot5'))volknob(gid('pot5'),gid('po-v'),false);
+if(gid('vol'))volknob(gid('vol'),gid('vo-v'),true);
+// ---- EQP501: the low boost and the low cut are two separate filters
+var PU=gid('pul');
+if(PU){(function(){var CB={15:2.2e-6,20:1.5e-6,30:1e-6,45:680e-9,60:470e-9,100:330e-9},CA={15:100e-9,20:68e-9,30:47e-9,45:33e-9,60:22e-9,100:15e-9},fs=gid('pu-f'),bv=gid('pu-bv'),av=gid('pu-av');
+  var H=function(b,a){var f=fs.value,Rb=Math.max(20,1e4*b/10),Ra=Math.max(200,1e5*a/10),Da=[1,Ra*CA[f]],Db=[1,Rb*CB[f]],S=padd(psc(Da,11000),[Ra]),N=padd(psc(S,Rb),psc(pmul(Da,Db),1e7)),D=padd(psc(pmul(S,Db),1e4),psc(pmul(padd(psc(Da,1e4),[Ra]),Db),1000),psc(S,Rb));return [psc(N,12),D];},db=function(b,a,f){return 20*Math.log10(pmag(H(b,a),f));};PU.H=H;PU.db=db;
+  var X=function(f){return 40+366*Math.log(f/15)/Math.log(2000/15);},path=function(b,a){var d='';for(var i=0;i<=120;i++){var f=15*Math.pow(2000/15,i/120);d+=(i?'L':'M')+X(f).toFixed(1)+' '+Math.max(8,Math.min(172,88-4.4*db(b,a,f))).toFixed(1);}return d;};
+  gid('pu-g').innerHTML='<g class="tpx">'+[[30,'30'],[100,'100'],[300,'300'],[1000,'1k Hz']].map(function(m){return '<path class="pipe hair" d="M'+X(m[0]).toFixed(1)+' 8V172"/>'+txt(X(m[0]).toFixed(1),190,m[1],'middle');}).join('')+'<path class="pipe hair" stroke-dasharray="3 4" d="M40 88H406"/>'+txt(34,92,'0 dB','end')+txt(34,48,'+10','end')+txt(34,136,'\u221210','end')+'</g>';
+  var upd=looper(PU.querySelector('.play'),function(c){return plucks(c,4,[[41.2,0,1,3],[41.2,.75,.8,2],[49,1.5,.9,2],[55,2,1,2.5],[41.2,3,.9,2],[61.7,3.5,.7,1.5]]);},function(c){return [piir(c,H(+bv.value,+av.value))];},.5);
+  var draw=function(){var b=+bv.value,a=+av.value;[[bv,'pu-kb',130],[av,'pu-ka',290]].forEach(function(p){p[0].nextElementSibling.textContent=onoff(p[0].value);gid(p[1]).querySelector('.ptr').setAttribute('transform','rotate('+(-140+28*p[0].value)+' '+p[2]+' 244)');});
+    gid('pu-b').setAttribute('d',path(b,0));gid('pu-a').setAttribute('d',path(0,a));gid('pu-c').setAttribute('d',path(b,a));
+    var lo=99,lf=0,f;for(f=15;f<2000;f*=1.03){var v=db(b,a,f);if(v<lo){lo=v;lf=f;}}var hi=db(b,a,20);
+    say2(gid('pu-say'),b<.3&&a<.3?'Both are off, so it\'s flat.':a<.3?'Boost on its own lifts everything down low, and some of the low mids come up with it.':b<.3?'Cut on its own turns all the lows down.':lo<-1&&hi>lo+2?'The boost works lower down than the cut. So you keep the weight at the bottom and get a dip around '+(Math.round(lf/50)*50)+' Hz, which makes some room above it.':'The boost is winning here. Turn ATTEN up to bring out the dip.');};
+  var go=function(){draw();upd();};[fs,bv,av].forEach(function(x){x.addEventListener('input',go);});[['pu-kb',130,bv],['pu-ka',290,av]].forEach(function(p){knob(gid(p[0]),function(){return [p[1],244];},function(){return +p[2].value;},function(v){p[2].value=v;go();});});draw();})();}
+// ---- lesson 11: electrons in a tube, held back or let through by the grid
+var TU=gid('tube');
+if(TU){(function(){var sl=gid('tu-s'),bt=gid('tu-b'),box=gid('tu-e'),E=[],M=170,t=0,last=0,raf=0,seen=true,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,acc=0,q=0,i,K=2*Math.PI/62,W=2*Math.PI/4.2;
+  for(i=0;i<M;i++){var c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',3.7);c.setAttribute('fill','#17443B');c.setAttribute('visibility','hidden');box.appendChild(c);E.push({c:c,on:false,x:0,y:0});}
+  // the tube can only go from shut to wide open, so a big enough swing flattens off at both ends
+  var bend=function(v){return v/Math.pow(1+Math.pow(Math.abs(v),6),1/6);},dr=function(){return .16*sl.value;},g=function(){return bend(dr()*Math.sin(W*t));};
+  var step=function(dt){t+=dt;var v=g(),I=1+v;q+=dt*(4+30*I);acc+=dt*(1+14*Math.pow(I,2.2));while(acc>=1){acc--;for(var j=0;j<M;j++)if(!E[j].on){E[j].on=true;E[j].x=190+16*Math.floor(Math.random()*5)+(Math.random()-.5)*6;E[j].y=346+Math.random()*7;break;}}
+    E.forEach(function(p){if(!p.on)return;var s=p.y>272?8+55*Math.pow(I,1.4):85+55*I;if(p.y>270&&p.y<300&&v<0)s*=1+.6*v;p.y-=s*dt;if(p.y<189)p.on=false;});};
+  var col=function(v){var a=[42,108,168],m=[150,140,132],b=[200,69,31],k=Math.min(1,Math.abs(v)*1.25),z=v<0?a:b;return 'rgb('+m.map(function(x,j){return Math.round(x+(z[j]-x)*k);}).join(',')+')';};
+  var draw=function(){var v=g(),n='',p='',o='',x,pn=0,pp=0;E.forEach(function(e){e.c.setAttribute('visibility',e.on?'visible':'hidden');if(e.on){e.c.setAttribute('cx',e.x.toFixed(1));e.c.setAttribute('cy',e.y.toFixed(1));}});
+    for(x=18;x<=80;x+=2){var z=Math.sin(W*t-K*(x-80)),y=(272-9*z).toFixed(1);if(z<=.05){n+=(pn?'L':'M')+x+' '+y;pn=1;}else pn=0;if(z>=-.05){p+=(pp?'L':'M')+x+' '+y;pp=1;}else pp=0;}
+    for(x=232;x<=410;x+=2)o+=(x>232?'L':'M')+x+' '+(66+42*bend(dr()*Math.sin(W*t-K*.8*(x-232)))).toFixed(1);
+    gid('tu-n').setAttribute('d',n);gid('tu-p').setAttribute('d',p);gid('tu-o').setAttribute('d',o);gid('tu-f1').setAttribute('stroke-dashoffset',(-q).toFixed(1));gid('tu-f2').setAttribute('stroke-dashoffset',(-q).toFixed(1));
+    gid('tu-g').setAttribute('stroke',col(v));gid('tu-h').setAttribute('fill',col(v));gid('tu-h').setAttribute('fill-opacity',(.34*Math.abs(v)).toFixed(2));
+    var w=gid('tu-t'),u=gid('tu-u');w.textContent=v>.1?'positive':v<-.1?'negative':'in between';u.textContent=v>.1?'faster, more':v<-.1?'slower, fewer':'';w.style.fill=u.style.fill=v>.1?'#C8451F':v<-.1?'#2A6CA8':'';};
+  var set=function(){var k=+sl.value;sl.nextElementSibling.textContent=onoff(k);gid('tu-k').querySelector('.ptr').setAttribute('transform','rotate('+(-140+28*k)+' 106 272)');
+    say2(gid('tu-say'),k<.3?'No signal is getting to the grid, so the electrons flow steadily and nothing comes out.':k<3?'Only a little signal gets to the grid. The electrons speed up and slow down a bit, and a small wave comes out.':dr()<1.05?'More signal gets to the grid, so the electrons go across in bigger waves and a bigger signal comes out.':'Now it\'s swinging all the way from shut to wide open. It can\'t go any further, so the tops and bottoms go flat. That\'s clipping.');draw();};
+  var tick=function(n){raf=0;if(!run||!seen)return;step(Math.min(.05,(n-last)/1000));last=n;draw();raf=requestAnimationFrame(tick);},go=function(){bt.textContent=run?'Pause the drawing':'Start the drawing';if(run&&seen&&!raf){last=performance.now();raf=requestAnimationFrame(tick);}};
+  var upd=looper(TU.querySelector('.play:not(.alt)'),function(c){return strum(c,3);},function(c){var a=c.createGain(),w=c.createWaveShaper(),cv=new Float32Array(2049);for(var j=0;j<2049;j++)cv[j]=-bend((j/1024-1)*2);w.curve=cv;w.oversample='4x';a.gain.value=dr()/.4/2;a.connect(w);return [a,w];},.3);
+  var ch=function(){set();upd();};bt.addEventListener('click',function(){run=!run;go();});sl.addEventListener('input',ch);knob(gid('tu-k'),function(){return [106,272];},function(){return +sl.value;},function(v){sl.value=v;ch();});
+  if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;go();}).observe(TU);
+  TU.set=function(x){run=false;while(t<x)step(.02);draw();go();var on=E.filter(function(p){return p.on;});return [+g().toFixed(2),on.length,on.filter(function(p){return p.y<272;}).length];};
+  for(var n0=0;n0<280;n0++)step(.02);set();go();})();}
+// ---- lesson 11: two tubes in push-pull, taking turns
+var PP=gid('pp');
+if(PP){(function(){var sl=gid('pp-s'),bt=gid('pp-b'),b1=gid('pp-1'),one=false,t=0,last=0,raf=0,seen=true,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,W=2*Math.PI/4.4,NS='http://www.w3.org/2000/svg',B=.34;
+  var bend=function(v){return v/Math.pow(1+Math.pow(Math.abs(v),6),1/6);},dr=function(){return .15*sl.value;};
+  // each tube's current. Added back to back they give the whole wave, and both trickle a little at rest
+  var cur=function(v){return .5*(v+Math.sqrt(v*v+B*B));},out=function(v){return one?cur(bend(v))-B/2:bend(v);};
+  var T=[[130,'#17443B',1],[290,'#4D4396',-1]].map(function(d){var E=[],j;for(j=0;j<70;j++){var c=document.createElementNS(NS,'circle');c.setAttribute('r',3.4);c.setAttribute('fill',d[1]);c.setAttribute('visibility','hidden');gid('pp-e').appendChild(c);E.push({c:c,on:false,x:0,y:0});}return {x:d[0],s:d[2],E:E,acc:0,q:0};});
+  var step=function(dt){t+=dt;var v=bend(dr()*Math.sin(W*t));T.forEach(function(u,n){var I=n&&one?0:cur(u.s*v),j;u.q+=dt*60*I;u.acc+=dt*44*I;while(u.acc>=1){u.acc--;for(j=0;j<70;j++)if(!u.E[j].on){u.E[j].on=true;u.E[j].x=u.x-28+14*Math.floor(Math.random()*5)+(Math.random()-.5)*5;u.E[j].y=373+Math.random()*6;break;}}
+    u.E.forEach(function(p){if(!p.on)return;p.y-=dt*(p.y>300?10+105*I:95+60*I);if(p.y<213)p.on=false;});});};
+  var col=function(v){var a=[42,108,168],m=[150,140,132],b=[200,69,31],k=Math.min(1,Math.abs(v)*1.3),z=v<0?a:b;return 'rgb('+m.map(function(x,j){return Math.round(x+(z[j]-x)*k);}).join(',')+')';};
+  var line=function(id,x0,x1,y,A,k,anchor){var d='',x;for(x=x0;x<=x1;x+=2)d+=(x>x0?'L':'M')+x+' '+(y-A*Math.sin(W*t-k*(x-anchor))).toFixed(1);gid(id).setAttribute('d',d);};
+  var draw=function(){var v=bend(dr()*Math.sin(W*t)),a='',b='',pa=0,pb=0,x;T.forEach(function(u){u.E.forEach(function(e){e.c.setAttribute('visibility',e.on?'visible':'hidden');if(e.on){e.c.setAttribute('cx',e.x.toFixed(1));e.c.setAttribute('cy',e.y.toFixed(1));}});});
+    var A=1.1*sl.value;line('pp-i',12,154,474,A*.8,.11,154);line('pp-wa',12,66,274,A,.13,66);gid('pp-wb').setAttribute('d',gid('pp-wa').getAttribute('d'));
+    var d='';for(x=354;x<=410;x+=2)d+=(x>354?'L':'M')+x+' '+(274+A*Math.sin(W*t+.13*(x-354))).toFixed(1);gid('pp-wb').setAttribute('d',d);
+    for(x=224;x<=410;x+=2){var w=dr()*Math.sin(W*t-.09*(x-224)),y=(44-33*out(w)).toFixed(1);if(w>=-.1*dr()||one){a+=(pa?'L':'M')+x+' '+y;pa=1;}else pa=0;if(w<=.1*dr()&&!one){b+=(pb?'L':'M')+x+' '+y;pb=1;}else pb=0;}
+    gid('pp-oa').setAttribute('d',a);gid('pp-ob').setAttribute('d',b);
+    [['a',1],['b',-1]].forEach(function(p,n){var g=n&&one?0:p[1]*v,c=col(g),h=gid('pp-h'+p[0]);gid('pp-g'+p[0]).setAttribute('stroke',c);h.setAttribute('fill',c);h.setAttribute('fill-opacity',(.34*Math.abs(g)).toFixed(2));['1','2'].forEach(function(k){gid('pp-'+p[0]+k).setAttribute('stroke-dashoffset',(-T[n].q).toFixed(1));});});};
+  var set=function(){var k=+sl.value;sl.nextElementSibling.textContent=onoff(k);gid('pp-x').innerHTML=one?'<rect x="232" y="162" width="116" height="262" rx="52" fill="var(--panel)" fill-opacity=".72"/>':'';b1.textContent=one?'Show both tubes':'Show one tube only';
+    say2(gid('pp-say'),k<.3?'No signal, so a small steady trickle goes through '+(one?'the tube':'each tube')+' and nothing comes out.':one?'With only one tube you mostly get one half of the wave. The other half needs the second tube.':dr()<=.36?'It\'s quiet, so both tubes are working all the time. One speeds up a bit as the other slows down.':dr()<1.05?'Now they\'re taking turns. The green one makes the top half of the wave and the purple one makes the bottom half.':'Both tubes have run out of room. The top and the bottom go flat by the same amount.');draw();};
+  var tick=function(n){raf=0;if(!run||!seen)return;step(Math.min(.05,(n-last)/1000));last=n;draw();raf=requestAnimationFrame(tick);},go=function(){bt.textContent=run?'Pause the drawing':'Start the drawing';if(run&&seen&&!raf){last=performance.now();raf=requestAnimationFrame(tick);}};
+  var upd=looper(PP.querySelector('.play:not(.alt)'),function(c){return strum(c,3);},function(c){var a=c.createGain(),w=c.createWaveShaper(),h=c.createBiquadFilter(),cv=new Float32Array(4097);for(var j=0;j<4097;j++)cv[j]=out((j/2048-1)*2);w.curve=cv;w.oversample='4x';h.type='highpass';h.frequency.value=30;a.gain.value=dr()/.4/2;a.connect(w).connect(h);return [a,h];},.32);
+  bt.addEventListener('click',function(){run=!run;go();});b1.addEventListener('click',function(){one=!one;set();upd();});sl.addEventListener('input',function(){set();upd();});
+  if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;go();}).observe(PP);
+  PP.set=function(x){run=false;while(t<x)step(.02);draw();go();return T.map(function(u){return u.E.filter(function(p){return p.on;}).length;});};
+  for(var n0=0;n0<280;n0++)step(.02);set();go();})();}
+// ---- lesson 13: compressors. The picture and the sound come from the same numbers
+if(gid('sq')&&AC&&window.OfflineAudioContext){(function(){var R=24000,seed=7,rnd=function(){seed=(seed*16807)%2147483647;return seed/1073741823.5-1;},still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var norm=function(x,p){var m=0,i;for(i=0;i<x.length;i++)m=Math.max(m,Math.abs(x[i]));for(i=0;i<x.length;i++)x[i]*=p/m;return x;},make=function(s,f){var x=new Float32Array(Math.round(s*R)),i;for(i=0;i<x.length;i++)x[i]=f?f(i/R):0;return x;},
+      mix=function(x,y,at,g){for(var i=0,o=Math.round(at*R);i<y.length&&i+o<x.length;i++)x[i+o]+=y[i]*g;return x;},pl=function(s,l){return plucks(new OfflineAudioContext(1,1,R),s,l).getChannelData(0);};
+  var kick=function(){var p=0;return make(.45,function(t){p+=2*Math.PI*(48+75*Math.exp(-t/.028))/R;return Math.sin(p)*Math.exp(-t/.1)*Math.min(1,t*900);});},
+      snare=function(){var p=0,l=0;return norm(make(.5,function(t){p+=2*Math.PI*(175+60*Math.exp(-t/.01))/R;l+=.75*(rnd()-l);return (Math.sin(p)*Math.exp(-t/.075)*.75+l*Math.exp(-t/.06)*.8)*Math.min(1,t*1500);}),1);};
+  // T threshold dB, k = 1 - 1/ratio, a and r in ms, r2 a second slower release, kn knee, h filter for the listening part
+  var squash=function(x,o){var n=x.length,y=new Float32Array(n),gr=new Float32Array(n),ca=Math.exp(-1/(R*o.a/1000)),cr=Math.exp(-1/(R*o.r/1000)),c2=o.r2?Math.exp(-1/(R*o.r2/1000)):0,g=0,pk=0,m=Math.pow(10,(o.m||0)/20),mx=0,l1=0,l2=0,c=o.h?1-Math.exp(-2*Math.PI*o.h/R):0,kn=o.kn||0,hold=0,pass,i;
+    for(pass=0;pass<2;pass++)for(i=0;i<n;i++){var d=x[i];if(o.h){l1+=c*(d-l1);d-=l1;l2+=c*(d-l2);d-=l2;}hold=Math.max(Math.abs(d),hold*.9965);var L=hold>1e-5?20*Math.log10(hold):-100,e=L-o.T,w=(e<=-kn/2?0:e>=kn/2||!kn?Math.max(0,e):(e+kn/2)*(e+kn/2)/(2*kn))*o.k;
+      if(w>g){g=w+(g-w)*ca;pk=Math.max(pk*.99999,g);}else{g=w+(g-w)*(c2&&g<pk*.5?c2:cr);}if(!c2||g<.05)pk=g;
+      if(pass){gr[i]=g;y[i]=x[i]*Math.pow(10,-g/20)*m;if(g>mx)mx=g;}}return {y:y,gr:gr,mx:mx};};
+  var env=function(a,c,h,cl,i0,i1,x0,w){var n=w,st=(i1-i0)/n,up='',dn='';for(var i=0;i<n;i++){var hi=0,lo=0,s=Math.floor(i0+i*st),q=Math.max(s+1,Math.floor(i0+(i+1)*st));for(var j=s;j<q;j++){var v=a[j]||0;if(v>hi)hi=v;if(v<lo)lo=v;}up+=(i?'L':'M')+(x0+i)+' '+(c-Math.min(1.14,hi)*h).toFixed(1);dn='L'+(x0+i)+' '+(c+Math.min(1.14,-lo)*h).toFixed(1)+dn;}return '<path class="'+cl+'" d="'+up+dn+'Z"/>';};
+  // loops one buffer, swapping in a new one at the same spot when something changes
+  var player=function(btn,vol,on,off){var out,cur,t0=0,live=false,buf,raf=0,put=function(at){var c=ctx,b=c.createBuffer(1,buf.length,R),o=c.createBufferSource(),v=c.createGain(),t=c.currentTime,old=cur;b.copyToChannel(buf,0);o.buffer=b;o.loop=true;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(1,t+.03);o.connect(v).connect(out);o.start(t,at);cur={o:o,v:v};if(old){old.v.gain.cancelScheduledValues(t);old.v.gain.setValueAtTime(old.v.gain.value,t);old.v.gain.linearRampToValueAtTime(0,t+.03);old.o.stop(t+.06);}},
+      pos=function(){return ((ctx.currentTime-t0)*R%buf.length)/buf.length;},tick=function(){raf=0;if(!live)return;on(pos());raf=requestAnimationFrame(tick);};
+    btn.addEventListener('click',function(){if(live){halt();return;}halt();var c=get();if(!c)return;var g=out=c.createGain(),lim=c.createDynamicsCompressor();lim.threshold.value=-4;lim.ratio.value=20;lim.attack.value=.001;g.gain.value=vol;g.connect(lim).connect(c.destination);cur=null;t0=c.currentTime;live=true;put(0);btn.textContent='Stop';if(!raf)raf=requestAnimationFrame(tick);
+      stopNow=function(){live=false;var k=cur;btn.textContent='Play';g.gain.setTargetAtTime(0,c.currentTime,.02);k.o.stop(c.currentTime+.2);off();};});
+    return {set:function(b){var same=buf&&buf.length===b.length,p=live&&buf?pos():0;buf=b;if(live){if(!same){t0=ctx.currentTime;p=0;}put(p*b.length/R);}},live:function(){return live;}};};
+  var leds=function(y){var s='<rect x="144" y="'+(y-12)+'" width="210" height="24" rx="5" fill="#34150F"/><g class="gsl cml">';for(var i=0;i<12;i++)s+='<rect x="'+(150+17*i)+'" y="'+(y-6)+'" width="13" height="12" rx="2"/>';return s+'</g><text class="gst gn" x="410" y="'+(y+5)+'" text-anchor="end" style="font-size:12px"></text>';},
+      lit=function(b,g){var n=b.querySelector('.gn');if(n)n.textContent=g<.05?'0 dB':'\u2212'+g.toFixed(1)+' dB';b.querySelectorAll('.gsl rect').forEach(function(r,i){r.setAttribute('class',g>=.6+i*1.5?'a':'');});},
+      thr=function(y,h,T){var t=h*Math.pow(10,T/20);return '<path d="M14 '+(y-t).toFixed(1)+'H406M14 '+(y+t).toFixed(1)+'H406" stroke="var(--copper)" stroke-width="1.6" stroke-dasharray="5 4"/>';},ms=function(v){return v<10?v.toFixed(1)+' ms':v<1000?Math.round(v)+' ms':(v/1000).toFixed(1)+' s';},AT=function(v){return .1*Math.pow(600,v);},RL=function(v){return 20*Math.pow(75,v);},db=function(v){return (v<0?'\u2212':'')+Math.abs(v)+' dB';};
+  var ctl=function(b){var o={};b.querySelectorAll('[data-k]').forEach(function(e){o[e.dataset.k]=e;});return o;},lab=function(e,s){var o=e.nextElementSibling;if(o)o.textContent=s;},P=function(b){return b.querySelector('.play:not(.alt)');},head=function(b,f,y0,y1){b.querySelector('.ph').setAttribute('d',f<0?'':'M'+(14+392*f).toFixed(1)+' '+y0+'V'+y1);};
+  // in on top, lights, out underneath
+  var full=function(b,x,s,T,bp,ghostOnTop){var bpY=bp?x:s.y;b.querySelector('.gg').innerHTML=env(x,72,48,'cmi',0,x.length,14,392)+thr(72,48,T)+env(x,240,48,'cmg',0,x.length,14,392)+env(bpY,240,48,'cmo',0,x.length,14,392)+'<g class="tpx">'+txt(14,14,'in')+txt(14,182,'out')+txt(406,14,'threshold','end')+txt(14,152,'turned down by')+'</g>'+leds(147);};
+  var soon=function(f){var w=0;return function(){if(!w)w=setTimeout(function(){w=0;f();},35);};};
+
+  // 1. threshold and makeup
+  (function(){var b=gid('sq'),c=ctl(b),bp=false,ch=function(t,a){return [82.41,123.47,164.81,207.65].map(function(f,i){return [f,t+i*.006,a,.9];});},x=norm(pl(4,[].concat(ch(0,1),[[329.6,.6,.34,.7],[246.9,.85,.3,.7],[207.7,1.1,.36,.7]],ch(1.6,.95),[[246.9,2.2,.3,.7],[329.6,2.45,.38,.7],[246.9,2.7,.3,.7]],ch(3.1,.6))),1),s,q=0,i,bb=gid('sq-b'),sh=gid('sq-show'),an=0;for(i=Math.round(.62*R);i<1.55*R;i++)q=Math.max(q,Math.abs(x[i]));q=20*Math.log10(q);
+    var p=player(P(b),.3,function(f){head(b,f,20,292);lit(b,bp?0:s.gr[Math.min(x.length-1,Math.floor(f*x.length))]);},function(){head(b,-1);lit(b,bp?0:s.mx);});
+    var draw=function(){var T=+c.t.value,m=+c.m.value;s=squash(x,{T:T,k:.75,a:2,r:130,m:m});lab(c.t,db(T));lab(c.m,m?'+'+onoff(m)+' dB':'0 dB');full(b,x,s,T,bp);if(!p.live())lit(b,bp?0:s.mx);bb.textContent=bp?'Switch it in':'Bypass';
+      say2(b.querySelector('.sy'),bp?'Bypassed, so what comes out is the same as what went in.':s.mx<.5?'Nothing\'s loud enough to reach the threshold, so nothing changes. Pull it down.':m<1?(T<q-1?'Now even the quiet bits are over the threshold, so everything gets turned down.':'The loud bits are getting squashed and the quiet ones are hardly touched. Now turn the makeup up.'):'Makeup has turned everything up by '+onoff(m)+' dB. The quiet bits come up with it, so they\'re a lot closer to the loud ones.');p.set(bp?x:s.y);};
+    var go=soon(draw);c.t.addEventListener('input',function(){an=0;go();});c.m.addEventListener('input',function(){an=0;go();});bb.addEventListener('click',function(){bp=!bp;draw();});
+    sh.addEventListener('click',function(){var t0=performance.now(),me=an=t0;bp=false;var st=function(n){if(an!==me)return;var t=(n-t0)/1000,e=function(z){z=Math.max(0,Math.min(1,z));return z*z*(3-2*z);};c.t.value=-15*e((t-.7)/2.6);c.m.value=9*e((t-4.3)/2.4);go();if(t<6.9)requestAnimationFrame(st);else an=0;};if(still){c.t.value=-15;c.m.value=9;draw();}else requestAnimationFrame(st);});
+    draw();b.S=function(){return {mx:s.mx,x:x,s:s};};})();
+
+  // 2. ratio
+  (function(){var i=gid('ra-i'),r=gid('ra-r'),t=gid('ra-t'),X=function(d){return 60+(d+40)*8;},Y=function(d){return 250-(d+40)*5.6;},f=function(d,T,k){return d<=T?d:T+(d-T)/k;};
+    var draw=function(){var I=+i.value,k=+r.value,T=+t.value,o=f(I,T,k);lab(i,db(I));lab(r,onoff(k)+' to 1');lab(t,db(T));var g='';[-40,-30,-20,-10,0].forEach(function(d){g+='<path class="pipe hair" d="M'+X(d)+' 26V250M60 '+Y(d)+'H380"/>'+txt(X(d),268,db(d).replace(' dB',''),'middle')+txt(52,Y(d)+4,db(d).replace(' dB',''),'end');});
+      gid('ra-g').innerHTML='<g class="tpx">'+g+txt(380,288,'level in, dB','end')+txt(60,16,'level out, dB')+'</g><path d="M'+X(-40)+' '+Y(-40)+'L'+X(0)+' '+Y(0)+'" stroke="#BDB6A2" stroke-width="2" stroke-dasharray="5 5"/><path d="M'+X(T)+' 26V250" stroke="var(--copper)" stroke-width="1.6" stroke-dasharray="5 4"/><path class="pkw" d="M'+X(-40)+' '+Y(-40)+'L'+X(T)+' '+Y(T)+'L'+X(0)+' '+Y(f(0,T,k)).toFixed(1)+'"/>'+(I>o+.05?'<path d="M'+X(I)+' '+Y(I).toFixed(1)+'V'+(Y(o)-9).toFixed(1)+'" stroke="#E2572B" stroke-width="5"/>':'')+'<circle cx="'+X(I)+'" cy="'+Y(o).toFixed(1)+'" r="8" fill="#E2572B" stroke="#fff" stroke-width="2"/>';
+      var z=function(v){return onoff(Math.abs(v));};say2(gid('ra-say'),I<=T?'It\'s under the threshold, so it comes out at the level it went in.':k<1.05?'1 to 1 means it isn\'t squashing at all.':'It\'s going in '+z(I-T)+' dB over the threshold and coming out '+z(o-T)+' dB over. So it\'s been turned down by '+z(I-o)+' dB, which is the orange line.');};
+    [i,r,t].forEach(function(e){e.addEventListener('input',draw);});draw();})();
+
+  // 3. attack, on one hit
+  (function(){var b=gid('atk'),c=ctl(b),x=make(.9),s,p,W=Math.round(.12*R);mix(x,snare(),.008,1);x=norm(x,1);
+    p=player(P(b),.42,function(f){var z=f*x.length/W;head(b,z<=1?z:-1,20,256);},function(){head(b,-1);});
+    var draw=function(){var a=AT(+c.a.value),T=-22,j,cut=0,mxg=0;s=squash(x,{T:T,k:.9,a:a,r:220,m:3});lab(c.a,ms(a));for(j=0;j<W;j++)mxg=Math.max(mxg,s.gr[j]);for(j=0;j<W;j++)if(s.gr[j]>=.63*mxg){cut=j;break;}var fr=new Float32Array(W);for(j=0;j<cut;j++)fr[j]=s.y[j];b.cut=cut/R*1000-8;
+      b.querySelector('.gg').innerHTML=env(x,72,46,'cmi',0,W,14,392)+env(x,200,46,'cmg',0,W,14,392)+env(s.y,200,46,'cmo',0,W,14,392)+env(fr,200,46,'cmf',0,W,14,392)+'<g class="tpx">'+txt(406,14,'in','end')+txt(406,142,'out','end')+txt(14,266,'0')+txt(210,266,'about a tenth of a second','middle')+'</g>';
+      say2(b.querySelector('.sy'),a<1?'It grabs almost straight away, so even the front of the hit gets squashed.':a<8?'A bit of the front gets through before it grabs.':a<30?'The front of the hit stays big, then the rest gets squashed.':'It\'s so slow that most of the hit is over before it does much.');p.set(s.y);};
+    c.a.addEventListener('input',soon(draw));draw();b.S=function(){return s;};})();
+
+  // 4. release, on three sounds
+  (function(){var b=gid('rel'),c=ctl(b),bp=false,bb=gid('rel-b'),s,x,src=[null,null,null],mk=[function(){var y=make(2,function(t){var v=0,h;for(h=1;h<9;h++)v+=Math.sin(2*Math.PI*55*h*t+h)/h*(h>1?1:.7);return v*.13;}),k=kick();[0,.5,1,1.5].forEach(function(t){mix(y,k,t,.95);});return norm(y,1);},
+      function(){return norm(pl(3.2,[[146.8,.05,1,2.6],[293.7,.05,.5,2.6]]),1);},
+      function(){var y=make(2),sn=snare(),k=kick(),l=0,m=0;mix(y,sn,.5,1);mix(y,sn,1.5,.95);mix(y,k,0,.8);mix(y,k,1,.8);for(var i=0;i<y.length;i++){var t=i/R,e=0;[0,.5,1,1.5].forEach(function(h){var d=(t-h+2)%2;e+=(h%1?.085:.05)*Math.exp(-d/.42)*Math.min(1,d*60);});l+=.35*(rnd()-l);m+=.02*(l-m);y[i]+=(l-m)*(e+.006)*2.2;}return norm(y,1);}];
+    var p=player(P(b),.32,function(f){head(b,f,20,292);lit(b,bp?0:s.gr[Math.min(x.length-1,Math.floor(f*x.length))]);},function(){head(b,-1);lit(b,bp?0:s.mx);});
+    var draw=function(){var n=+c.s.value,T=+c.t.value,r=RL(+c.l.value),mk2,i,pk=0;x=src[n]=src[n]||mk[n]();s=squash(x,{T:T,k:.85,a:n?.3:3,r:r,m:0});for(i=0;i<x.length;i++)pk=Math.max(pk,Math.abs(s.y[i]));mk2=Math.min(8,.98/pk);for(i=0;i<x.length;i++)s.y[i]*=mk2;b.mk=20*Math.log10(mk2);lab(c.l,ms(r));lab(c.t,db(T));full(b,x,s,T,bp);if(!p.live())lit(b,bp?0:s.mx);bb.textContent=bp?'Switch it in':'Bypass';
+      say2(b.querySelector('.sy'),bp?'Bypassed. Switch it back in to compare.':s.mx<1?'It isn\'t doing much. Bring the threshold down.':n===0?(r<70?'It lets go so quickly that the bass jumps back up, and it starts to sound rough.':r<520?'The bass gets pushed down by each kick, then swells back up before the next one. That\'s pumping.':'It doesn\'t have time to let go before the next kick, so the bass just stays down.'):n===1?(r<700?'As the note dies away the compressor lets go, so the note stays up and rings for longer.':'It\'s still holding on while the note dies away, so you don\'t get much extra sustain.'):(r<250?'Between the hits it lets go and everything quiet comes up. That\'s the room.':r<700?'The room comes up a bit, but it\'s slower to get there.':'It holds on between the hits, so the room stays down.'));p.set(bp?x:s.y);};
+    var go=soon(draw);['s','l','t'].forEach(function(k){c[k].addEventListener('input',go);});bb.addEventListener('click',function(){bp=!bp;draw();});draw();b.S=function(){return {mx:s.mx,x:x,s:s,mk:b.mk};};})();
+
+  // a slow loop for the last two drawings, which follows the sound while it's playing
+  var loop=function(b,secs,at){var raf=0,seen=!window.IntersectionObserver,f=0,last=0,busy=function(){return false;},tick=function(n){raf=0;if(!seen||still||busy())return;f=(f+(n-last)/1000/secs)%1;last=n;at(f);raf=requestAnimationFrame(tick);},go=function(){if(!raf&&seen&&!still&&!busy()){last=performance.now();raf=requestAnimationFrame(tick);}};if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;go();}).observe(b);return {go:go,busy:function(q){busy=q;},f:function(){return f;}};};
+
+  // 5. a filter on the part that listens
+  (function(){var b=gid('hpf'),c=ctl(b),x=make(2,function(t){var v=0;[220,277.2,329.6].forEach(function(f){for(var h=1;h<7;h++)v+=Math.sin(2*Math.PI*f*h*t+h*f)/h/(h>2?1.5:1);});return v*.045;}),k=kick(),s,Q=[0,100,200],Z=[1,0,0],xc=228;[0,.5,1,1.5].forEach(function(t){mix(x,k,t,.9);});x=norm(x,1);
+    var at=function(f){var g=s.gr[Math.min(x.length-1,Math.floor(f*x.length))],q=Math.pow(10,-g/20),h=+c.h.value,w='',gp=4+16*q,on=h>0;b.g=g;head(b,f,262,412);
+      [['lo',5],['mi',0],['hi',-5]].forEach(function(L){var o=L[1],lo=L[0]==='lo';w+=flow(L[0],1,'M14 '+(56-o)+'H'+(xc-4));w+=flow(L[0],Math.max(.05,Math.pow(q,.8)),'M'+(xc+6)+' '+(56-o*(.35+.65*q)).toFixed(1)+'H388');w+=flow(L[0],1,'M'+(48-o)+' '+(56-o)+'V'+(150-o)+'H'+(on?92:206));if(on&&!lo)w+=flow(L[0],1,'M104 '+(150-o)+'H206');});
+      b.querySelector('.fl').innerHTML=w;b.querySelector('.tp').innerHTML='<path d="M'+(xc-11)+' 30H'+(xc+11)+'V'+(56-gp/2).toFixed(1)+'H'+(xc-11)+'ZM'+(xc-11)+' 82H'+(xc+11)+'V'+(56+gp/2).toFixed(1)+'H'+(xc-11)+'Z" fill="var(--deep)"/>'+(on?'<path class="spc" style="stroke-width:4" d="M92 128V172M104 128V172"/>':'')+'<path d="M'+xc+' 132V84" stroke="#E2572B" stroke-width="'+(1.5+Math.min(12,g)*.55).toFixed(1)+'"/>';};
+    var p=player(P(b),.34,at,function(){lp.go();}),lp=loop(b,4.2,at);lp.busy(p.live);
+    var draw=function(){var h=+c.h.value;s=squash(x,{T:-15,k:.85,a:3,r:170,m:3,h:Q[h]});lab(c.h,h?Q[h]+' Hz':'off');gid('hp-k').querySelector('.ptr').setAttribute('transform','rotate('+(-60+60*h)+' 96 214)');
+      b.querySelector('.gg').innerHTML='<path class="spb" d="M14 56H392M48 56V150H'+(h?'90M106 150H':'')+'210"/><path d="M392 44l16 12-16 12z" fill="#D8D1BE"/><rect x="206" y="132" width="92" height="36" rx="6" fill="var(--deep)"/><text x="252" y="155" text-anchor="middle" class="fdt" style="font-size:13px">listens</text><g class="tpx">'+txt(14,34,'in')+txt(406,34,'out','end')+txt(xc,20,'turns it down','middle')+txt(98,122,h?'filter':'no filter','middle')+txt(138,218,h?Q[h]+' Hz':'off')+txt(14,284,'out')+'</g>'+env(s.y,340,56,'cmo',0,x.length,14,392);
+      say2(b.querySelector('.sy'),!h?'The kick gets through to the part that listens, so it turns everything down on every hit. Look at the chord dipping after each kick.':h===1?'Most of the kick stops at the filter, so the chord dips a lot less. Try 200 Hz.':'The bass stops at the filter, so the part that listens hardly hears the kick. The chord stays level, and the kick is still in the sound.');p.set(s.y);at(lp.f());};
+    c.h.addEventListener('input',draw);knob(gid('hp-k'),function(){return [96,214];},function(){return (80+60*c.h.value)/28;},function(v){var n=Math.max(0,Math.min(2,Math.round((v*28-80)/60)));if(n!==+c.h.value){c.h.value=n;draw();}});draw();lp.go();b.S=function(){return s;};})();
+
+  // 6. five ways to turn it down
+  (function(){var b=gid('five'),c=ctl(b),x=make(1),s,E=b.querySelector('.el'),K=[{T:-22,k:.8,a:6,r:70,r2:900,kn:10,m:3},{T:-22,k:.92,a:.2,r:90,m:4},{T:-24,k:.62,a:12,r:420,kn:14,m:3},{T:-22,k:.8,a:3,r:190,m:4,c:1},{T:-22,k:.8,a:7,r:110,m:4}],
+      S=['A louder signal makes the light brighter. The sensor reacts by letting some of the signal go to ground. It lets go quickly at first and then slowly, so it\'s hard to hear it working.','The transistor acts like a resistor that opens up when it gets loud, and some of the signal goes to ground. It\'s very fast, so it can catch the front of a hit.','There\'s no path to ground here. The grid goes more negative when it gets loud, so fewer electrons get across and the tube makes the signal less big. It\'s slow and gentle.','Four diodes let more of the signal go to ground when it gets loud. They bend the wave a little as they do it, so you get some colour.','The chip turns the level down by itself, by exactly as much as it\'s told to. It adds very little of its own sound.'];
+    var sn=snare();mix(x,sn,.03,1);mix(x,sn,.55,.6);x=norm(x,1);
+    var EL=[];for(var i=0;i<26;i++)EL.push([rnd()*13,i/26]);var last=0;
+    var pic=function(n,g,t){var q=1-.8*g,sh=n===0||n===1||n===3,o='',y=54,X=190,w=function(a){return (3+15*a).toFixed(1);};
+      o+='<path d="M14 '+y+'H'+X+'" stroke="#2FB58A" stroke-width="18"/><path d="M'+X+' '+y+'H384" stroke="#2FB58A" stroke-width="'+w(q)+'"/><path d="M384 '+(y-11)+'l18 11-18 11z" fill="#2FB58A"/>';
+      if(sh)o+='<path d="M'+X+' '+y+'V152" stroke="#2FB58A" stroke-width="'+(1+13*g).toFixed(1)+'"/>'+gnd2(X,154)+'<g class="tpx">'+txt(X-24,168,'ground','end')+'</g>';
+      o+='<rect x="322" y="96" width="84" height="34" rx="6" fill="var(--deep)"/><text x="364" y="118" text-anchor="middle" class="fdt" style="font-size:12.5px">listens</text>';
+      if(n===0)o+='<path d="M322 113H292" stroke="var(--deep)" stroke-width="2.4"/><circle cx="276" cy="113" r="'+(17+15*g).toFixed(1)+'" fill="#FFD34D" opacity="'+(.75*g).toFixed(2)+'"/><circle cx="276" cy="113" r="15" fill="#FFE9A6" fill-opacity="'+(.25+.75*g).toFixed(2)+'" stroke="var(--deep)" stroke-width="2.4"/><path d="M252 104l-22 -4M252 113h-24M252 122l-22 4" stroke="#F0A51E" stroke-width="3" opacity="'+Math.min(1,g*1.3).toFixed(2)+'"/><rect x="'+(X-12)+'" y="90" width="24" height="44" rx="4" fill="#fff" stroke="var(--deep)" stroke-width="2.4"/><path d="M'+X+' 95l5 4-10 6 10 6-10 6 10 6-5 4" fill="none" stroke="var(--deep)" stroke-width="2"/><g class="tpx">'+txt(276,150,'light','middle')+txt(X-20,116,'sensor','end')+'</g>';
+      if(n===1){var a=(1.5+11*g).toFixed(1);o+='<path d="M322 113H226" stroke="var(--deep)" stroke-width="2.4"/><path d="M'+(X-26)+' 92H'+(X-a)+'V134H'+(X-26)+'ZM'+(X+36)+' 92H'+(+X + +a)+'V134H'+(X+36)+'Z" fill="var(--deep)"/><g class="tpx">'+txt(X-34,116,'transistor','end')+'</g>';}
+      if(n===2){o+='<rect x="'+(X-34)+'" y="12" width="68" height="84" rx="30" fill="#FCFAF5" stroke="var(--deep)" stroke-width="2.4"/><path d="M'+(X+16)+' 32V76" stroke="var(--deep)" stroke-width="5"/><path d="M'+(X-17)+' 34V74" stroke="#F0A51E" stroke-width="5"/><path d="M'+X+' 28V80" stroke="#2A6CA8" stroke-opacity="'+(.3+.7*g).toFixed(2)+'" stroke-width="'+(3+3*g).toFixed(1)+'" stroke-dasharray="6 5"/><path d="M322 113H'+X+'V84" fill="none" stroke="var(--deep)" stroke-width="2.4"/>';EL.forEach(function(e,i){if(i/26>q)return;var z=(e[1]+t*(2+5*q))%1;o+='<circle cx="'+(X-14+27*z).toFixed(1)+'" cy="'+(54+e[0]*1.3).toFixed(1)+'" r="2.4" fill="#17443B"/>';});o+='<g class="tpx">'+txt(X,132,'grid: '+(g>.12?'more negative':'normal'),'middle')+'</g>';}
+      if(n===3){o+='<path d="M322 113H'+(X+30)+'" stroke="var(--deep)" stroke-width="2.4"/><path d="M'+X+' 82L'+(X+30)+' 112L'+X+' 142L'+(X-30)+' 112Z" fill="#fff" stroke="var(--deep)" stroke-width="2.4"/>';[[X+15,97,45],[X+15,127,135],[X-15,97,135],[X-15,127,45]].forEach(function(d){o+='<g transform="translate('+d[0]+','+d[1]+') rotate('+d[2]+')"><path d="M-7 -7L6 0L-7 7Z" fill="#D8502C" fill-opacity="'+(.15+.85*g).toFixed(2)+'" stroke="var(--deep)" stroke-width="1.8"/><path d="M6 -7V7" stroke="var(--deep)" stroke-width="2.2"/></g>';});o+='<g class="tpx">'+txt(X-38,116,'four diodes','end')+'</g>';}
+      if(n===4){o+='<path d="M322 113H'+X+'V80" fill="none" stroke="var(--deep)" stroke-width="2.4"/>';[-24,-8,8,24].forEach(function(d){o+='<path d="M'+(X+d)+' 20V88" stroke="#8A8375" stroke-width="5"/>';});o+='<rect x="'+(X-38)+'" y="28" width="76" height="52" rx="5" fill="#2B2B2B"/><rect x="'+(X-28)+'" y="60" width="56" height="8" rx="3" fill="#555"/><rect x="'+(X-28)+'" y="60" width="'+(56*q).toFixed(1)+'" height="8" rx="3" fill="#2FB58A"/><text x="'+X+'" y="51" text-anchor="middle" class="fdt" style="font-size:14px">VCA</text><g class="tpx">'+txt(X,132,'level: '+(g>.04?'\u2212'+(g*13).toFixed(0)+' dB':'0 dB'),'middle')+'</g>';}
+      return o+'<g class="tpx">'+txt(14,34,'in')+txt(406,34,'out','end')+'</g>';};
+    var at=function(f){var g=s.gr[Math.min(x.length-1,Math.floor(f*x.length))];E.innerHTML=pic(+c.s.value,Math.min(1,g/18),f*(still?0:5));head(b,f,196,350);};
+    var p=player(P(b),.4,at,function(){lp.go();}),lp=loop(b,7,at);lp.busy(p.live);
+    var draw=function(){var n=+c.s.value,o=K[n],i;s=squash(x,o);if(o.c)for(i=0;i<x.length;i++){var d=s.gr[i]/14;s.y[i]=s.y[i]*(1-.12*d)+.18*d*s.y[i]*s.y[i];}b.querySelector('.gg').innerHTML=env(x,272,64,'cmg',0,x.length,14,392)+env(s.y,272,64,'cmo',0,x.length,14,392)+'<g class="tpx">'+txt(406,204,'pale: in, green: out','end')+'</g>';say2(b.querySelector('.sy'),S[n]);p.set(s.y);at(still?.07:lp.f());};
+    c.s.addEventListener('input',draw);draw();lp.go();b.S=function(){return s;};b.at=at;})();
+})();}
+})();
+
+(function(){var d=document.querySelector('.jump details');if(!d)return;document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus();}});})();
+</script>
+<script>(function(){var s=document.querySelector('.sd'),c=s&&s.querySelector('.on'),d=document.querySelector('.mb details');
+if(c&&c.offsetTop+260>s.clientHeight)s.scrollTop=c.offsetTop-90;
+if(d){d.addEventListener('click',function(e){if(e.target.closest('nav a'))d.open=false;});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus();}});}
+var m=[].slice.call(document.querySelectorAll('main section[id]')),w=0;function f(){w=0;var n='';m.forEach(function(x){if(x.getBoundingClientRect().top<innerHeight*.4)n=x.id;});document.querySelectorAll('.here a').forEach(function(a){a.classList.toggle('now',!!n&&a.getAttribute('href')==='#'+n);});}
+if(m.length){addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f);},{passive:true});f();}})();
+</script>
+</body>
+</html>

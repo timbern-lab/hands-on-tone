@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Lagoon, a recording studio in Auckland</title>
+<meta name="description" content="A recording studio in Auckland. Bands, overdubs and mixing, with Tim Bern.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--green:#17443B;--clay:#B9532F;--pool:#7FBDBB;--blush:#F6DDD1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pink);color:var(--deep);font:400 18px/1.6 Poppins,"Century Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.3rem,5.4vw,4.4rem)}
+h3{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.12}
+p{margin:0 0 1.1em;max-width:58ch}
+p:last-child{margin-bottom:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.in{width:min(1240px,100% - 48px);margin-inline:auto}
+.nav{display:flex;flex-wrap:wrap;gap:6px 30px;align-items:baseline;padding:24px 0;font-weight:500;font-size:16px}
+.nav .home{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-size:21px;font-weight:400;margin-right:auto;text-decoration:none}
+.nav a:not(.home){text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.nav a:not(.home):hover,.nav [aria-current]{border-color:currentColor!important}
+.btn{display:inline-block;background:var(--deep);color:var(--blush);font:500 17px/1.2 Poppins,sans-serif;text-decoration:none;padding:17px 28px;border:0;border-radius:40px;cursor:pointer}
+.btn:hover{background:var(--clay);color:#fff}
+.big{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.5}
+.band{padding:clamp(72px,10vw,140px) 0}
+.green{background:var(--green);color:var(--blush)}
+.mustard{background:var(--mustard)}
+.deep{background:var(--deep);color:var(--blush)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+figure{margin:0}
+figcaption{font-size:15px;line-height:1.45;padding:12px 0 0}
+footer{background:var(--deep);color:var(--blush);padding:44px 0;font-size:16px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 36px}
+footer .in>:first-child{margin-right:auto}
+@media(max-width:820px){.two{grid-template-columns:1fr}body{font-size:17px}}
+@media(max-width:480px){.nav{gap:2px 13px;font-size:14px}.nav .home{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.hero{overflow:hidden;padding-bottom:clamp(40px,6vw,90px)}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:center;gap:0 24px}
+.say{position:relative;z-index:1}
+h1{font-size:clamp(4.2rem,10.4vw,9.4rem);line-height:.88;margin:0 0 .3em}
+.say p{max-width:26ch}.say p+p{margin-top:28px}
+.pool{width:110%;height:auto;display:block;overflow:visible}
+.lead{margin-top:28px;max-width:44ch}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:40px clamp(28px,5vw,72px);margin-top:clamp(48px,7vw,88px)}
+.jobs h3{color:var(--mustard);margin-bottom:12px}
+.who h2,.mustard h2,.book h2{margin-bottom:.5em}
+.who{grid-template-columns:7fr 5fr;align-items:start}
+.who figure{max-width:500px}
+.wide img{height:min(78vh,56vw);object-position:50% 60%}
+.room{background:var(--deep);color:var(--blush);padding-bottom:clamp(72px,10vw,140px)}
+.roomtext{display:grid;grid-template-columns:5fr 7fr;gap:24px clamp(32px,6vw,96px);padding:clamp(48px,7vw,96px) 0;align-items:baseline}
+.pics{display:grid;grid-template-columns:3fr 4fr 4fr;gap:24px;align-items:start}
+.pics figure:nth-child(1) img{aspect-ratio:3/4}.pics figure img{aspect-ratio:1/1}
+.kit{margin-top:clamp(40px,5vw,72px);border-top:2px solid}
+.kit details{border-bottom:2px solid}
+.kit summary{display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;list-style:none;padding:18px 0;font:400 clamp(1.4rem,2.2vw,1.9rem)/1.2 Caprasimo,"Cooper Black",Poppins,serif}
+.kit summary::-webkit-details-marker{display:none}
+.kit summary::after{content:"";flex:none;width:18px;height:18px;margin-right:4px;background:linear-gradient(currentColor,currentColor) center/100% 3px no-repeat,linear-gradient(currentColor,currentColor) center/3px 100% no-repeat}
+.kit details[open] summary::after{background-size:100% 3px,0 0}
+.kit summary:focus-visible{outline:3px solid;outline-offset:4px}
+.kitin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 40px;padding:4px 0 30px}
+.kitin>div:only-child ul{columns:2;column-gap:40px}
+.kit h4{font-weight:500;font-size:1em;margin:0 0 6px}
+.kit ul{list-style:none;margin:0;padding:0}.kit li{padding:4px 0;line-height:1.45;break-inside:avoid}
+.kitin>p{grid-column:1/-1}
+.acts{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;margin-top:34px}
+.book .big{max-width:46ch}
+@media(max-width:820px){
+ .top,.who,.roomtext,.jobs{grid-template-columns:1fr}
+ h1{font-size:clamp(4rem,21vw,8rem)}
+ .pool{width:112%;margin:34px 0 0 -4%}
+ .pics{grid-template-columns:1fr}.pics figure:nth-child(1) img,.pics figure img{aspect-ratio:4/3}
+ .wide img{height:62vw}
+ .kitin>div:only-child ul{columns:1}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+<nav class="nav in" aria-label="Main"><a class="home" href="the-lagoon.html">The Lagoon</a><a href="#room">The room</a><a href="#gear">The gear</a><a href="index.html">Hands on Tone</a><a href="#book">Book a session</a></nav>
+<div class="in top">
+  <div class="say">
+    <h1>The Lagoon</h1>
+    <p class="big">A recording studio in Auckland. Bands, overdubs and mixing, with Tim Bern.</p>
+    <p><a class="btn" href="mailto:Tim@familiarstrangers.org?subject=A%20session%20at%20The%20Lagoon">Email me</a></p>
+  </div>
+  <svg class="pool" viewBox="0 0 1000 700" role="img" aria-label="The control room: a pink couch, a kidney-shaped clay table, a patterned rug, an upright piano and the desk">
+    <defs><clipPath id="k"><path d="M70 350C40 150 190 40 380 62C520 78 590 128 700 92C850 42 965 120 960 300C954 500 830 640 680 622C560 607 520 520 400 545C250 578 96 540 70 350Z"/></clipPath></defs>
+    <path d="M70 350C40 150 190 40 380 62C520 78 590 128 700 92C850 42 965 120 960 300C954 500 830 640 680 622C560 607 520 520 400 545C250 578 96 540 70 350Z" fill="#7FBDBB" transform="translate(-34 40)"/>
+    <image href="../images/lagoon-control-room.jpg" x="20" y="-92" width="980" height="735" preserveAspectRatio="xMidYMid slice" clip-path="url(#k)"/>
+  </svg>
+</div>
+</header>
+<main>
+<section class="band green"><div class="in">
+  <h2>Recording and mixing</h2>
+  <p class="big lead">A mid-sized studio with a live room and a separate control room. About 80% of it stays miked up, so setup is quick.</p>
+  <p>I mostly work in Logic. I'm no DAW whizz, so I'd rather focus on the performance than edit loops.</p>
+  <div class="jobs">
+    <div><h3>Bands</h3><p>There's room for a full band to play live, with drums, amps and mics already set up.</p></div>
+    <div><h3>Overdubs</h3><p>Vocals, guitars, bass, piano, drums and synths. Bring your session and we'll carry on from there.</p></div>
+    <div><h3>Mixing</h3><p>In the computer, and printing tracks through analogue gear for additional iron, tube and tape saturation.</p></div>
+  </div>
+</div></section>
+<section class="band"><div class="in two who">
+  <div>
+    <h2>About me</h2>
+    <p class="big">I've fallen into music production after a career in the music industry. I've managed and tour-managed bands, and worked internationally with A&amp;Rs, sync and publishing.</p>
+    <p>Musically, I have a background in jazz, and I play sax, bass and keys.</p>
+    <p>I'm a creative problem solver and a tinkerer, more than an engineer or technician. I built all the gear to learn about analogue electronics, but it's all still magic to me. So we'll experiment, and if something isn't right for the music we'll pivot and try another direction.</p>
+  </div>
+  <figure><img src="../images/tim-at-the-rack.jpg" width="500" height="367" alt="Tim kneeling beside the rack of gear with a screwdriver, laughing"></figure>
+</div></section>
+<section id="room" class="room">
+  <figure class="wide"><img src="../images/lagoon-live-room.jpg" alt="The live room with a blue drum kit, amps, mustard wall panels and a tapestry of tropical plants" loading="lazy"></figure>
+  <div class="in roomtext">
+    <h2>The room</h2>
+    <p class="big">The live room has the drums, amps and mics. The control room has the desk, the rack, an upright piano, a range of synthy keyboard toys and a big couch.</p>
+  </div>
+  <div class="in pics">
+    <figure><img src="../images/lagoon-drums.jpg" alt="View from the drum stool, with two large microphones overhead and the control room window beyond" loading="lazy"><figcaption>The live room, from the drums.</figcaption></figure>
+    <figure><img src="../images/lagoon-couch.jpg" alt="The control room with a long pink couch, wooden walls, guitars and an upright piano" loading="lazy"><figcaption>The control room.</figcaption></figure>
+    <figure><img src="../images/lagoon-guitars.jpg" alt="Six guitars and basses lined up in front of Orange, Fender and Blackstar amps" loading="lazy"><figcaption>Guitars, basses and amps.</figcaption></figure>
+  </div>
+</section>
+<section id="gear" class="band mustard"><div class="in two">
+  <div>
+    <h2>The gear</h2>
+    <p class="big">Four racks of preamps, EQs, compressors, tape and tube saturation. I built them from kits based on classic studio circuits.</p>
+    <p>We can record through them, or use them on the mix.</p>
+    <p><a href="rack.html">What's in the rack</a></p>
+  </div>
+  <figure><img src="../images/rack-in-the-studio.jpg" alt="Four racks of modules in a curved wooden desk, with a drum machine and keyboards on top" loading="lazy"></figure>
+</div>
+<div class="in kit">
+  <details><summary>Microphones</summary><div class="kitin"><div><h4>Ribbon</h4><ul><li>Stager Stereo SR-2N</li><li>Stager SR-5</li><li>Beyerdynamic M160</li><li>Beyerdynamic M130</li><li>Nude Microphones stereo Blumlein ribbon</li></ul></div><div><h4>Tube</h4><ul><li>Sound Skulptor SK49, M49 style (&#215;2)</li><li>Warm Audio WA-251</li></ul></div><div><h4>Condenser</h4><ul><li>Austrian Audio OC18 (&#215;2)</li><li>Beesneez LULU FET small-diaphragm (&#215;2)</li><li>Warm Audio WA-47 JR Special Edition</li><li>Townsend Labs Sphere L22 modelling mic</li></ul></div><div><h4>Dynamic</h4><ul><li>Sennheiser MD 421 Kompakt (&#215;2)</li><li>Shure SM7B</li><li>Shure SM57 (&#215;2)</li><li>Shure Beta 52A</li><li>Warm Audio WA-19</li></ul></div></div></details>
+  <details><summary>Guitars and basses</summary><div class="kitin gb"><div><h4>Guitars</h4><ul><li>Fender Stratocaster, modified and hand-built from different parts</li><li>Fender Telecaster</li><li>Gibson Les Paul Special, early 2000s</li><li>Gretsch G6118T Anniversary Players Edition</li><li>Yamaha SA1000, 335 style, late 70s</li><li>Huia, handmade, with P90s</li><li>Taylor 422R Grand Concert acoustic, 1996</li></ul></div><div><h4>Basses</h4><ul><li>Fender Player II Modified P-Bass, 2026</li><li>Fender Mustang with EMG pickups and flatwounds</li><li>Warwick Dolphin, 1991, with Delano pickups</li></ul></div></div></details>
+  <details><summary>Amps</summary><div class="kitin"><div><ul><li>Vox AC15H1TV, 15 W</li><li>Blackstar Artisan 30, with NOS tubes</li><li>Fender Champ, with NOS tubes</li><li>Orange AD200B bass head</li><li>Orange 1&#215;12 bass cab, 400 W</li></ul></div></div></details>
+  <details><summary>Keys and synths</summary><div class="kitin"><div><ul><li>Yamaha U1 upright piano, 1976</li><li>Yamaha Reface CP</li><li>Korg microKORG S</li><li>Roland JV-1080</li><li>Telepathic Instruments Orchid</li><li>Roland CR-8000 drum machine, 1981</li><li>Arturia KeyLab Essential 61 controller</li></ul></div></div></details>
+  <details><summary>Drums</summary><div class="kitin"><div><ul><li>Star 3-ply mahogany kit, 1972 (12&#215;8, 16&#215;16, 20&#215;14)</li><li>Tama Starphonic 14&#215;6 chrome-over-brass snare</li><li>Istanbul Agop 30th Anniversary 15&#8243; hi-hats</li><li>Istanbul Agop Traditional 20&#8243; medium crash</li><li>Istanbul Agop OM 22&#8243; ride</li><li>Percussion</li></ul></div></div></details>
+  <details><summary>The rack</summary><div class="kitin"><div><h4>Preamps</h4><ul><li>MP573, Neve 1073 style (&#215;4)</li><li>MP599, clean (&#215;4)</li><li>MP512, API style (&#215;2)</li><li>AB528, EMI TG style (&#215;2)</li><li>DI503J, DI and re-amp</li></ul></div><div><h4>EQs</h4><ul><li>EQ573, Neve style (&#215;2)</li><li>EQP501, Pultec style (&#215;2)</li><li>EQ250, Sontec style, stereo</li></ul></div><div><h4>Compressors</h4><ul><li>CP5176, 1176 style (&#215;2)</li><li>LA502, LA-2A style (&#215;2)</li><li>MU524, vari-mu tube (&#215;2)</li><li>CP554, Neve diode bridge style</li><li>CP4500, SSL bus style, stereo</li></ul></div><div><h4>Tape and tube</h4><ul><li>TS500 tape simulator (&#215;2)</li><li>True Grit tube saturator (&#215;2)</li></ul></div><p><a href="rack.html">What each module does</a></p></div></details>
+  <details><summary>Monitoring</summary><div class="kitin"><div><ul><li>Dynaudio LYD 48 three-way monitors</li><li>Dynaudio 18S subwoofer</li><li>Beyerdynamic DT 770 headphones</li><li>Redco Little Red Cue Box headphone mixers (&#215;3)</li></ul></div></div></details>
+  <details><summary>Computer and software</summary><div class="kitin"><div><ul><li>MacBook Pro, M5 Pro, 24 GB</li><li>Mac mini, M4</li><li>Logic Pro, Pro Tools Studio and Ableton Live 10</li><li>iZotope Music Production Suite 10</li><li>Plugins from Waves, Universal Audio and Native Instruments</li></ul></div></div></details>
+  <details><summary>Interface and racks</summary><div class="kitin"><div><h4>Interface</h4><ul><li>Cranborne Audio 500R8, with eight module slots</li></ul></div><div><h4>Racks</h4><ul><li>Cranborne Audio 500ADAT, eight slots (&#215;2)</li><li>Black Lion Audio PBR-8, eight slots with a built-in patchbay</li></ul></div></div></details>
+</div>
+</section>
+<section id="book" class="band book"><div class="in">
+  <h2>Book a session</h2>
+  <p class="big">Email me with what you're working on and some rough dates. I'll reply with availability and a cost.</p>
+  <p>The Lagoon is in Studio B at Parachute Studios, in Kingsland, Auckland. I'm there a couple of days a week, and you book everything through me.</p>
+  <p class="acts"><a class="btn" href="mailto:Tim@familiarstrangers.org?subject=A%20session%20at%20The%20Lagoon">Email me</a> <a href="sms:+64221634469">or text 022 163 4469</a></p>
+</div></section>
+</main>
+<footer><div class="in"><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer>
+
+</body>
+</html>

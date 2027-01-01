@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Power, loops and ground | Hands on Tone</title>
+<meta name="description" content="Where the energy comes from, where it goes, and what ground means.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Poppins:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
+    --copper:#A9662F;--teal:#0F6E6A;--water:#2C7DA0;--rule:#CFCABB;--grid:#D7D2C4;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;font-size:18px;line-height:1.62;padding:0 20px}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 0 96px}
+
+  header{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:14px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--water);margin:0 0 14px}
+  h1{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(30px,6vw,52px);
+    line-height:1.02;letter-spacing:-.02em;margin:0 0 12px}
+  .lede{font-size:19px;color:var(--ink-soft);max-width:62ch;margin:0}
+  .sig-line{width:100%;height:26px;margin:22px 0 0}
+
+  section{margin:48px 0}
+  .sechead{display:flex;align-items:baseline;gap:14px;margin:0 0 6px;
+    border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .desig{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:13px;
+    color:var(--panel);background:var(--ink);padding:3px 9px;border-radius:2px;
+    letter-spacing:.04em;flex:none;transform:translateY(-2px)}
+  h2{font-family:"Archivo",sans-serif;font-weight:700;font-size:23px;letter-spacing:-.01em;margin:0}
+  h3{font-family:"Archivo",sans-serif;font-weight:600;font-size:16px;margin:26px 0 0}
+  p{margin:14px 0}
+  strong{font-weight:700}
+  em.term{font-style:normal;border-bottom:1.5px dotted var(--water);color:var(--ink)}
+  .k{font-family:"IBM Plex Mono",monospace;color:var(--copper);font-size:.94em}
+
+  figure{margin:22px 0;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 16px 10px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-soft);margin-top:8px;line-height:1.5}
+
+  .formula{font-family:"IBM Plex Mono",monospace;background:var(--ink);color:var(--panel);
+    padding:14px 18px;border-radius:5px;font-size:16px;margin:18px 0;overflow-x:auto;white-space:nowrap}
+  .formula .hl{color:#E7B778}
+
+  .twin{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+  @media(max-width:640px){.twin{grid-template-columns:1fr}}
+  .twin figure{margin:0}
+
+  .principles{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--water);
+    border-radius:6px;padding:8px 24px}
+  .principles li{margin:14px 0;padding-left:4px}
+  .principles li::marker{color:var(--water);font-family:"IBM Plex Mono",monospace;font-size:.8em}
+
+  .leak{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--copper);
+    border-radius:6px;padding:2px 22px;margin:22px 0}
+  .leak .lh{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--copper);margin:14px 0 0}
+
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:16px}
+  th{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;text-align:left;
+    border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+  td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+  td:first-child{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--copper);white-space:nowrap}
+
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+  .next{display:inline-block;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+    color:var(--copper)}
+
+  /* schematic + water primitives */
+  .wire{stroke:var(--ink);stroke-width:1.7;fill:none;stroke-linecap:round}
+  .comp{stroke:var(--ink);stroke-width:1.7;fill:var(--panel)}
+  .comp-line{stroke:var(--ink);stroke-width:1.7;fill:none;stroke-linecap:round}
+  .node{fill:var(--ink)}
+  .pipe{stroke:#8B98A0;stroke-width:2;fill:none}
+  .pipefill{fill:#DCE6EA}
+  .water{stroke:var(--water);stroke-width:5;fill:none;stroke-linecap:round}
+  .wflow{stroke:var(--water);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:3 8;animation:flow 1s linear infinite}
+  .wflow.slow{animation-duration:2.4s}
+  .wflow.fast{animation-duration:.5s}
+  .wflow.thin{stroke-width:2.5}
+  .wfill{fill:var(--water);opacity:.7}
+  .memb{stroke:#7A4B3A;stroke-width:3.5;fill:none;stroke-linecap:round}
+  .arrw{fill:var(--water)}
+  .arrk{fill:var(--ink)}
+  .arrc{fill:var(--copper)}
+  .slbl{font-family:"IBM Plex Mono",monospace;font-size:11px;fill:var(--ink-soft)}
+  .sval{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--ink);font-weight:500}
+  .sname{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;fill:var(--ink)}
+  .scop{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--copper);font-weight:500}
+  .divr{stroke:var(--rule);stroke-width:1.4;stroke-dasharray:3 4}
+  .spin{transform-box:fill-box;transform-origin:center;animation:spin 5s linear infinite}
+  .spin.slow{animation-duration:11s}
+  .pulse{animation:pulse 2.4s ease-in-out infinite}
+  .sig{stroke:var(--copper);stroke-width:2.6;fill:none;stroke-linecap:round}
+  .sigt{stroke:var(--teal);stroke-width:2.6;fill:none;stroke-linecap:round}
+  @keyframes flow{to{stroke-dashoffset:-11}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+  @media(prefers-reduced-motion:reduce){.wflow,.spin,.pulse{animation:none}}
+
+  .wflow.fast{animation-duration:.5s}
+  .pipe.wide{stroke-width:12;stroke:#C6D3D8}
+  .stand{fill:var(--rule)}
+  .wheel{stroke:var(--ink);stroke-width:1.7;fill:var(--panel);fill-opacity:.75}
+  .cur{stroke:var(--copper);stroke-width:3.4;fill:none;stroke-linecap:round;stroke-dasharray:3 8;animation:flow .3s linear infinite}
+  .wflow.pale{stroke:#DCE6EA;stroke-width:3}
+  .onc{font-family:"IBM Plex Mono",monospace;font-size:14px;fill:#F4F2EB;font-weight:500}
+  .sthin{stroke-width:1.6}
+  .divr.dk{stroke:var(--ink-soft)}
+  .neg{fill:#2C7DA0} .pos{fill:#A9662F} .elec{fill:var(--teal)} .arrt{fill:var(--teal)}
+  .steal{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--teal);font-weight:500}
+  .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px 28px;margin:26px 0 0}
+  .toc a{display:flex;gap:12px;align-items:baseline;padding:6px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.35}
+  .toc a:hover,.toc a:focus-visible{color:var(--copper)}
+  .toc span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--copper);min-width:30px}
+  section{scroll-margin-top:16px}
+  @media(max-width:640px){.scroll{overflow-x:auto}.scroll svg{min-width:560px}}
+  @media(prefers-reduced-motion:reduce){.cur{animation:none}}
+
+  a{color:var(--teal)}
+  section>h2{margin:0 0 6px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .sechead h2{border:0;padding:0;margin:0}
+  .take,.hear,.try{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:4px 22px 8px;margin:32px 0}
+  .try{border-left:4px solid var(--teal)} .try h2{border:0;padding:12px 0 0;font-size:19px;margin:0}
+  .take{border-left:4px solid var(--ink)} .take p:last-child{font-size:21px;line-height:1.4;margin:8px 0 16px}
+  .hear{border-left:4px solid var(--teal)}
+  .lh{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin:14px 0 0}
+  .small{font-size:16px;color:var(--ink-soft)}
+  .tones{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .tones button{font:inherit;font-size:15px;line-height:1.35;text-align:left;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:10px 12px;cursor:pointer}
+  .tones strong{display:block;font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:500;color:var(--teal)}
+  .tones button:hover,.tones button.on{border-color:var(--teal)} .tones button.on{background:#DDE8E2}
+  .tones button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  details{border:1px solid var(--rule);border-radius:6px;padding:0 22px;margin:22px 0}
+  summary{cursor:pointer;font-family:"Archivo",sans-serif;font-weight:600;font-size:16px;padding:14px 0}
+  .demo{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--teal);border-radius:6px;padding:4px 22px 18px;margin:28px 0}
+  .demo svg{display:block;width:100%;height:auto;margin:8px 0}
+  .demo label{display:grid;grid-template-columns:120px 1fr 84px;gap:12px;align-items:center;font-size:16px;margin:8px 0}
+  .demo output{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--copper);text-align:right}
+  .demo input[type=range]{width:100%;accent-color:var(--teal)} .demo select{font:inherit;font-size:16px;padding:4px 8px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
+  .play{font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;color:var(--panel);background:var(--teal);border:0;border-radius:5px;padding:9px 22px;margin:4px 0 8px;cursor:pointer}
+  .play:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .hair{stroke-width:1;opacity:.7} .faint{opacity:.35} .hil{stroke:var(--teal);stroke-width:3;fill:none;stroke-dasharray:3 7;stroke-linecap:round;animation:flow2 1s linear infinite}
+  @keyframes flow2{to{stroke-dashoffset:-10}}
+  .sigw{stroke:var(--water);stroke-width:2.6;fill:none} .swat{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--water);font-weight:500}
+  .steps{padding-left:24px} .steps li{margin:12px 0} .steps li::marker{font-family:"IBM Plex Mono",monospace;font-size:.8em;color:var(--copper)}
+  .part{font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;margin:22px 0 2px}
+  @media(max-width:560px){.demo label{grid-template-columns:92px 1fr 70px;gap:8px}}
+  @media(prefers-reduced-motion:reduce){.hil{animation:none}}
+  .eyebrow a{color:inherit;text-underline-offset:4px}
+  .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+:root{--copper:#A3431F;--teal:#17443B;--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--blush:#F6DDD1}
+body{padding:0;color:#2B1A16;--ink:#2B1A16;--ink-soft:#665650}
+.wrap{max-width:900px;padding:0 20px 72px}
+h1,section>h2,.try h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;text-wrap:balance}
+.top{background:var(--pink);color:var(--deep);padding:0 20px;overflow:hidden}
+.top nav{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:22px 0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.top nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav [aria-current]{border-color:currentColor}
+.top nav .home{font:400 21px/1.3 Caprasimo,"Cooper Black",Poppins,serif;margin-right:auto;border:0}
+.top .t{max-width:860px;margin:auto;padding:clamp(28px,5vw,60px) 0 0}
+.top .n{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;margin:0 0 10px}
+.top h1{font-size:clamp(44px,8.6vw,88px);line-height:.98;margin:0 0 18px}
+.top .lede{color:var(--deep);font-size:22px;line-height:1.4}
+.top .sig-line{display:block;height:26px;margin:34px 0 26px;overflow:visible}
+.top .pipe{stroke:var(--deep);opacity:.35}.top .wflow{stroke:var(--deep)}
+section>h2{font-size:clamp(28px,4vw,36px);line-height:1.1;border:0;padding:0;margin:0 0 12px}
+section{margin:60px 0}
+.lh{font:500 15px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+.try{background:var(--teal);color:var(--blush);border:0;border-radius:6px;padding:14px 28px 16px}
+.try h2{font-size:28px;padding:10px 0 0;margin:0}
+.take{background:var(--mustard);color:var(--deep);border:0;padding:14px 28px 10px}
+.take p:last-child{font-size:24px}
+.x{border:0;margin-top:48px;padding:0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.pn>span:empty{display:none}
+.foot{background:var(--deep);color:var(--blush);padding:34px 20px;font:400 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 32px}.foot span{margin-right:auto}.foot a{color:inherit;text-underline-offset:.2em}
+@media(max-width:480px){.top nav{gap:6px 20px;font-size:15px}.top nav .home{font-size:18px;flex-basis:100%}}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.try a,.take a{color:inherit}
+.sechead{border:0;padding:0;margin:0 0 12px}.sechead h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;font-size:clamp(28px,4vw,36px);line-height:1.1}
+.desig{background:var(--deep)}
+.play{background:var(--deep);color:var(--blush);border-radius:30px;font:500 16px/1.2 Poppins,"Century Gothic",sans-serif;padding:12px 26px}
+.hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
+summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
+.wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.play.alt{background:none;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}.tpw{stroke:var(--deep);stroke-width:2.2;fill:none}.tpb{fill:#E6E1D3;stroke:var(--deep);stroke-width:2.2}.tpl{fill:#CFC8B4;stroke:var(--deep);stroke-width:1.4}.tpt,.tpu{fill:none;stroke:#BDB6A2;stroke-width:9}.tpu{stroke:#E08A4F}.tpa{stroke:var(--deep);stroke-width:5;stroke-linecap:round}#tp-can,.knb{cursor:grab;touch-action:none}.spb{stroke:#D8D1BE;stroke-width:17;fill:none;stroke-linejoin:round}.spc{stroke:var(--deep);stroke-width:3}#split .tpt,#split .tpu{stroke-width:15}#split .tpu{stroke:#F3CDB2}#split .lo{stroke:#C98A00}#split i.lo{background:#C98A00}#sp-flow{pointer-events:none}.tpf{fill:none;stroke-width:4;stroke-dasharray:6 6;animation:tpgo .9s linear infinite}.tpf.hi{stroke:#2FB58A}.tpf.lo{stroke:#E0A02C}.tpf.mi{stroke:#C2557E}@keyframes tpgo{to{stroke-dashoffset:-24}}@media (prefers-reduced-motion:reduce){.tpf{animation:none}}#tpot svg,#split svg,.tri svg{max-width:560px;display:block;margin:0 auto}.tpx text{font:12px "IBM Plex Mono",monospace;fill:#5b524b}.tpx .big{font-size:15px;fill:var(--copper)}.tpk{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.95em}.tpk i{display:inline-block;width:20px;height:4px;margin-right:7px;vertical-align:middle;background:#2FB58A}.tpk i.lo{background:#E0A02C}.tpk i.mi{background:#C2557E}.tri .tpt,.tri .tpu{stroke-width:15}.tri .tpu{stroke:#F3CDB2}.tri .lo{stroke:#C98A00}.tri i.lo{background:#C98A00}#band .wide .spb{stroke-width:32}.tpf.f0{stroke:#C98A00}.tpf.f1{stroke:#D8602C}.tpf.f2{stroke:#C2557E}.tpf.f3{stroke:#6D62B5}.tpf.f4{stroke:#2FB58A}.tpk i.f0{background:#C98A00}.tpk i.f1{background:#D8602C}.tpk i.f2{background:#C2557E}.tpk i.f3{background:#6D62B5}.tpk i.f4{background:#2FB58A}.tui{fill:none;stroke-width:4;stroke-linecap:round}.ppb{stroke:#8F85DB!important}.tuf{fill:none;stroke:#2FB58A;stroke-width:5;stroke-dasharray:6 8}.v-flow,#bd-flow,#bd-top{pointer-events:none}.pul1,.pul2{fill:none;stroke:#C98A00;stroke-width:1.6;stroke-dasharray:5 4}.pul2{stroke:#6D62B5}.cmi{fill:#17443B}.cmg{fill:#D8D1BE}.cmo{fill:#2FB58A}.cmf{fill:#E2572B}.el,.fl,.tp{pointer-events:none}.cml rect{fill:#54332B!important}.cml .a{fill:#FFB62E!important}.gst{font:600 14px Poppins,sans-serif;fill:var(--deep)}.gsc{fill:none;stroke:#E2572B;stroke-width:4.5;stroke-linecap:round}.gsm{fill:none;stroke:var(--copper);stroke-width:2}#gst svg{max-width:560px;display:block;margin:0 auto}.gss{min-height:3.2em}.gsl rect{fill:#D8D1BE}#gsv .gsl rect{fill:#54332B}#gsv .gsl .g{fill:#45D08A}#gsv .gsl .a{fill:#FFB62E}#gsv .gsl .r{fill:#FF4A32}.gsl .g{fill:#2FB58A}.gsl .a{fill:#F0A51E}.gsl .r{fill:#D8321C}.pkw{stroke:var(--teal);stroke-width:3;fill:none;stroke-linejoin:round}.pkf{stroke:var(--copper);stroke-width:1.2;stroke-dasharray:2 3;fill:none;opacity:.75}
+.pk-s,.pk-g{fill:var(--water)}.pkk{fill:var(--deep)}.pkp{stroke:var(--mustard);stroke-width:3;stroke-linecap:round}.pkc{fill:var(--paper);stroke:var(--ink);stroke-width:1.7}
+#pick svg .slbl{font-size:9.5px}#pick svg .sname{font-size:12px}
+@media(max-width:600px){#pick svg .slbl,#pick svg .sname{font-size:16px}}
+.fdw{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;margin:10px 0}.fdw svg{width:250px;max-width:100%;flex:none}.fdw>div{flex:1 1 170px}.fdn{font:600 2.3em/1.1 Poppins,sans-serif;color:var(--deep);margin:0}#fd-say{margin:4px 0 16px;min-height:3.2em}.fdt{font:600 14px Poppins,sans-serif;fill:#F6DDD1}.fds{font:11px Poppins,sans-serif;fill:#C9A79A}.fdp{font:14px Poppins,sans-serif;fill:#34150F}#fd{cursor:grab;touch-action:none;outline:none}#fd:focus-visible #fd-cap rect{stroke:#E3AE43;stroke-width:4}#fd-cap{transition:transform .11s cubic-bezier(.3,1.7,.6,1)}#fd-leds rect{fill:#54332B}#fd-leds .g{fill:#45D08A}#fd-leds .a{fill:#FFB62E}@media (prefers-reduced-motion:reduce){#fd-cap{transition:none}}
+.foot,.top{margin:0;border:0}.top{padding-bottom:0}
+@media(max-width:480px){.top h1{font-size:40px}}
+
+.side{display:none}.lay{position:relative}
+.side a,.jump nav a{display:flex;gap:10px;padding:6px 10px;border-radius:5px;color:var(--ink);text-decoration:none;font:400 14px/1.35 Poppins,"Century Gothic",sans-serif}
+.side a span,.jump nav a span{flex:0 0 18px;text-align:right;color:var(--copper);font-variant-numeric:tabular-nums}
+.side nav>div+div,.jump nav>div+div{margin-top:8px;padding-top:8px;border-top:1px solid var(--rule)}
+.side a:hover,.jump nav a:hover{background:var(--blush)}
+.side a[aria-current],.jump nav a[aria-current]{background:var(--deep);color:var(--blush);font-weight:500}
+.side a[aria-current] span,.jump nav a[aria-current] span{color:var(--mustard)}
+.jump{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--deep);color:var(--blush);padding:0 20px;font:500 15px/1.4 Poppins,"Century Gothic",sans-serif}
+.jump>a{color:inherit;text-decoration:none;padding:12px 0}.jump>a:last-child{text-align:right}.jump>a:hover{text-decoration:underline}
+.jump details{margin:0;padding:0;border:0;background:none}.jump summary{cursor:pointer;padding:12px 14px;color:inherit;font:inherit;text-align:center;list-style:none}.jump summary::-webkit-details-marker{display:none}
+.jump summary::after{content:"";display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 0 3px 9px}.jump details[open] summary::after{transform:rotate(225deg);margin-bottom:-1px}
+.jump nav{position:absolute;left:50%;transform:translateX(-50%);top:100%;width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 70px);overflow:auto;background:var(--panel);border:1px solid var(--rule);border-radius:0 0 8px 8px;padding:10px;box-shadow:0 10px 24px rgba(52,21,15,.25)}
+.jump nav a{padding:9px 10px;font-size:15px}.top .n .tn{display:none}html{scroll-padding-top:60px}
+.jump a:focus-visible,.jump summary:focus-visible,.side a:focus-visible{outline:3px solid var(--mustard);outline-offset:-3px}
+@media (min-width:1150px){.jump{display:none}html{scroll-padding-top:16px}
+.side{display:block;position:absolute;top:0;bottom:0;left:max(20px,calc(50% - 620px));width:215px;margin:0;border:0;background:none;padding:0 0 72px}.side nav{margin:0;padding:0;border:0;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.lay .wrap{margin-left:max(240px,calc(50% - 410px));margin-right:0}.top .t{margin-left:max(240px,calc(50% - 390px))}
+.top .n .tn{display:inline}.top .n .tn a{color:inherit;margin-left:22px;text-decoration:none;border-bottom:2px solid transparent}.top .n .tn a:hover{border-color:currentColor}}
+@media (max-width:370px){.wrap table{display:block;overflow-x:auto}.hl{white-space:normal}}
+@media print{.jump,.side{display:none}}
+:root{--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--green:#17443B;--clay:#B9532F;--pool:#7FBDBB;--blush:#F6DDD1;--panel:#FBF4EC;--paper:#F1E4D8}
+html{padding:0}body{margin:0;padding:0;background:var(--pink);color:var(--deep);font:400 18px/1.6 Poppins,"Century Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+.nw *{box-sizing:border-box}
+.nw h1,.nw h2,.nw h3,.nw .dis{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;line-height:1.04;margin:0;border:0;padding:0;text-wrap:balance;color:inherit}
+.nw p{margin:0 0 1.1em;max-width:58ch}.nw p:last-child{margin-bottom:0}
+.nw a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+.nw .in{width:min(1240px,100% - 48px);margin-inline:auto;max-width:none}
+.nw .nav{display:flex;flex-wrap:wrap;gap:6px 30px;align-items:baseline;padding:24px 0;font-weight:500;font-size:16px;border:0;margin-top:0;margin-bottom:0}
+.nw .nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}.nw .nav .cur{border-color:currentColor}
+.nw .nav .home{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-size:21px;font-weight:400;margin-right:auto}
+.nw .hero{overflow:hidden}
+.nw .htop{display:grid;grid-template-columns:7fr 5fr;gap:24px clamp(32px,6vw,96px);align-items:end;padding:clamp(12px,3vw,40px) 0 0}
+.nw .hero h1{font-size:clamp(3.4rem,8.6vw,7.8rem);line-height:.92;margin:0}
+.nw .hero .no{font-weight:500;margin:0 0 18px}
+.nw .hero .big{max-width:30ch;margin:0 0 .5em}
+.nw .big,.nw .intro p:first-child{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.5}
+.nw .wave{display:block;width:100%;height:clamp(130px,19vw,250px);margin:18px 0 0}
+.nw .band{padding:clamp(64px,8.4vw,116px) 0;margin:0}
+.nw .pink{background:var(--pink)}.nw .mustard{background:var(--mustard)}.nw .blush{background:var(--blush)}.nw .pool{background:var(--pool)}
+.nw .green{background:var(--green)}.nw .deep{background:var(--deep)}
+.nw .pink,.nw .mustard,.nw .blush,.nw .pool{color:var(--deep)}.nw .green,.nw .deep{color:var(--blush)}
+.nw .band h2{font-size:clamp(2.3rem,5vw,4.1rem);max-width:17ch;margin-bottom:clamp(28px,3.6vw,52px)}
+.nw .band h3{font-size:1.6rem;margin:1.4em 0 .5em}.nw .txt>h3:first-child{margin-top:0}
+.nw .intro .in,.nw .plain .in{display:grid;grid-template-columns:5fr 6fr;gap:24px clamp(32px,6vw,96px);align-items:start}
+.nw .intro .in{grid-template-columns:1fr 1fr}.nw .intro .in.one{grid-template-columns:1fr}.nw .plain h2{margin:0}
+.nw .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-areas:"a m" "b m";grid-template-rows:auto 1fr;gap:0 clamp(32px,5vw,72px)}
+.nw .row+.row{margin-top:clamp(48px,6vw,84px)}
+.nw .ta{grid-area:a}.nw .tb{grid-area:b;padding-top:1.1em}.nw .med{grid-area:m;display:grid;gap:24px;align-content:start}
+.nw .row.only{grid-template-columns:1fr;grid-template-areas:"m"}
+.nw .med>*{margin:0;border:0;border-radius:30px;background:var(--panel);color:var(--deep);padding:28px 32px;max-width:none}
+.nw figcaption{font:400 15px/1.45 Poppins,sans-serif;color:#5f463e;padding:12px 0 0;margin:0}
+.nw .lh,.nw .demo>p.lh,.nw .hear>p.lh,.nw .leak .lh{font:400 1.45rem/1.15 Caprasimo,"Cooper Black",Poppins,serif;letter-spacing:0;text-transform:none;color:var(--clay);margin:0 0 .5em}
+.nw .demo p,.nw .leak p,.nw .hear p{font-size:16.5px;line-height:1.5}
+.nw .demo label{font-size:16px;margin:12px 0}.nw .demo input[type=range]{accent-color:var(--deep);height:26px}
+.nw .demo output{font:500 15px Poppins,sans-serif;color:var(--clay)}
+.nw .demo select{font:400 16px Poppins,sans-serif;border:2px solid var(--deep);border-radius:24px;padding:8px 14px;background:none;color:var(--deep)}
+.nw .play{font:500 16px/1.2 Poppins,sans-serif;background:var(--deep);color:var(--blush);border:0;border-radius:40px;padding:14px 26px;margin:10px 6px 10px 0;min-height:44px}
+.nw .play.alt{background:none;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
+.nw .small{font-size:15px;color:#5f463e}
+.nw .tones button{border:2px solid var(--deep);border-radius:20px;background:none;font-family:Poppins,sans-serif}.nw .tones strong{font-family:Poppins,sans-serif;color:var(--clay)}
+.nw em.term{color:inherit;font-weight:500;border-bottom:3px dotted currentColor}
+.nw .principles{list-style:none;background:none;border:0;border-radius:0;margin:1.1em 0;padding:0;border-bottom:2px solid}
+.nw .principles li{margin:0;padding:14px 0;border-top:2px solid;line-height:1.5}
+.nw .principles strong{font-weight:500}
+.nw .plain .principles{margin-top:0}
+.nw .steps{padding-left:1.4em}.nw .steps li{margin:10px 0}.nw .steps li::marker{font:400 1em Caprasimo,"Cooper Black",serif;color:inherit}
+.nw .formula{font:400 clamp(1.2rem,2vw,1.6rem)/1.35 Caprasimo,"Cooper Black",Poppins,serif;background:none;color:inherit;padding:0;margin:0 0 1em;border:0}.nw .formula .hl{color:inherit;border-bottom:3px solid}
+.nw .med>table{display:table;width:100%;border-collapse:separate;border-spacing:0;overflow:hidden}.nw .med>.tabw{padding:16px 32px}
+.nw table{margin:0;font-size:17px;color:inherit}.nw th{font:500 16px Poppins,sans-serif;color:inherit;text-transform:none;letter-spacing:0}
+.nw details{background:none;border:0;border-top:2px solid;border-bottom:2px solid;border-radius:0;padding:0;margin:clamp(40px,5vw,64px) 0 0}
+.nw summary{display:flex;justify-content:space-between;align-items:center;list-style:none;padding:18px 0;font:400 clamp(1.4rem,2.2vw,1.9rem)/1.2 Caprasimo,"Cooper Black",Poppins,serif}
+.nw summary::-webkit-details-marker{display:none}
+.nw summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center/100% 3px no-repeat,linear-gradient(currentColor,currentColor) center/3px 100% no-repeat}
+.nw .toc{gap:0 40px;margin:0 0 26px!important}.nw .toc a{color:inherit;font-size:17px;border-bottom:2px solid;padding:10px 0}.nw .toc span{font:400 1.1rem Caprasimo,"Cooper Black",serif;color:inherit}
+.nw .part{font:400 1.5rem/1.2 Caprasimo,"Cooper Black",Poppins,serif;margin:0 0 4px}
+.nw .tk p.dis{font-size:clamp(1.7rem,3.3vw,2.7rem);line-height:1.22;max-width:30ch}.nw .tk .no{font-weight:500}
+.nw .next .dis{display:block;font-size:clamp(2.6rem,6.6vw,5.6rem);line-height:1;text-decoration-thickness:5px;margin:0 0 .5em}.nw .next .more{display:flex;flex-wrap:wrap;gap:10px 34px}
+.nw .ft{background:var(--deep);color:var(--blush);padding:44px 0;font-size:16px;margin:0;border:0}.nw .ft .in{display:flex;flex-wrap:wrap;gap:10px 36px}.nw .ft .in>:first-child{margin-right:auto}
+.nw .deep+.ft{border-top:1px solid #8a5a4c}
+.nw .li{display:grid;grid-template-columns:90px minmax(0,6fr) minmax(0,5fr);gap:12px 32px;align-items:center;border-top:2px solid;padding:26px 0;text-decoration:none}
+.nw .li:last-child{border-bottom:2px solid}.nw .li .n{font:400 3.4rem/1 Caprasimo,"Cooper Black",serif}.nw .li h3{font-size:clamp(1.5rem,2.6vw,2.2rem);margin:0 0 .3em}.nw .li svg{display:block;width:100%;height:84px}.nw .li p{font-size:17px}
+@media(max-width:820px){.nw .htop,.nw .intro .in,.nw .plain .in{grid-template-columns:1fr}.nw .row{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "m" "b";grid-template-rows:auto;gap:28px}.nw .tb{padding:0}.nw .med>*{padding:20px 18px;border-radius:22px}.nw .li{grid-template-columns:56px 1fr}.nw .li svg{grid-column:1/-1;height:60px}}
+.nw header,.nw main,.nw section,.nw nav,.nw footer{border:0;margin:0;max-width:none;box-shadow:none}
+.nw .in{margin-inline:auto}.nw .hero{padding:0}.nw .hero .nav{margin-inline:auto}
+.nw .next{display:block;font:400 18px/1.6 Poppins,"Century Gothic",sans-serif;width:auto}.nw .next .no{font-weight:500}.nw .ft{font-family:Poppins,"Century Gothic",sans-serif;font-size:16px}
+.nw .band{padding:clamp(56px,7vw,92px) 0}
+.nw .med{grid-template-columns:minmax(0,1fr)}.nw .med>*{min-width:0;overflow-x:auto}.nw svg.plot{max-width:460px;margin-inline:auto}
+.nw .li .n{font-family:Caprasimo,"Cooper Black",Poppins,serif}
+.nw table td:first-child,.nw table tbody th{font:500 16px/1.4 Poppins,sans-serif;color:inherit}
+@media(max-width:820px){.nw .demo label{grid-template-columns:86px minmax(0,1fr) 66px;gap:8px}.nw .demo select{min-width:0;max-width:100%}.nw .next .dis{overflow-wrap:anywhere;font-size:2.5rem}}
+@media(max-width:820px){.nw .wave path{stroke-width:8px}.nw .hero h1{font-size:clamp(2.7rem,12.4vw,6rem)}.nw .li svg path{stroke-width:5px}}
+.nw .row.solo{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b"}
+@media(min-width:821px){.nw .row.solo .ta{columns:2;column-gap:clamp(32px,5vw,72px)}.nw .row.solo .ta>*{break-inside:avoid}}
+.nw.sb{display:grid;grid-template-columns:292px minmax(0,1fr)}.nw.sb .col{min-width:0}
+.nw .sd,.nw .mb{background:#FBF4EC;color:var(--deep)}.nw .mb{display:none}
+.nw .sd{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:30px 20px 36px 28px;font-size:15.5px;line-height:1.35}
+.nw.sb{background:#FBF4EC}
+.nw .logo{display:block;font:400 23px/1.2 Caprasimo,"Cooper Black",Poppins,serif;text-decoration:none;margin-bottom:22px}
+.nw.sb nav.next{display:block}.nw .sd nav,.nw .mb nav{display:block;padding:0;border:0}
+.nw .all{display:inline-block;font-weight:500;margin-bottom:6px}
+.nw .pt{display:flex;align-items:center;gap:9px;font:400 1.08rem/1.2 Caprasimo,"Cooper Black",Poppins,serif;margin:18px 0 5px!important}
+.nw .pt i{width:13px;height:13px;border-radius:50%;flex:none}.nw .pt i.blush{background:var(--clay)}
+.nw .sd ul,.nw .mb ul{list-style:none;margin:0;padding:0}
+.nw .ln{display:grid;grid-template-columns:22px 1fr;gap:4px;text-decoration:none;padding:6px 12px 6px 10px;margin-left:-10px;border-radius:18px}.nw .ln b{font-weight:500}
+.nw .ln:hover span{text-decoration:underline}.nw .ln.on{font-weight:500}.nw .ln.on.blush{background:var(--mustard)}
+.nw ul.here{margin:5px 0 8px 15px!important;border-left:2px solid var(--deep)}.nw .here a{display:block;text-decoration:none;padding:5px 0 5px 13px;font-size:14.5px}.nw .here a:hover{text-decoration:underline}
+.nw .mo{display:flex;gap:20px;margin:24px 0 0!important;padding-top:18px;border-top:2px solid var(--deep);font-weight:500}
+.nw.sb .in{width:min(1120px,100% - 96px)}.nw.sb .htop{padding-top:52px;grid-template-columns:8fr 5fr}
+.nw.sb .hero h1{font-size:clamp(3.2rem,6.4vw,5.9rem)}.nw.sb .band h2{font-size:clamp(2.2rem,4vw,3.6rem)}
+.nw.sb .next .dis{font-size:clamp(2.5rem,5vw,4.6rem)}
+@media(max-width:1000px){.nw.sb{display:block}.nw .sd{display:none}.nw .mb{display:block;padding:14px 24px;position:relative}.nw .mb .logo{position:absolute;left:24px;top:22px;margin:0;font-size:20px}
+.nw .mb details{border:0;margin:0}.nw .mb summary{justify-content:flex-end;gap:12px;font:500 15.5px/1.2 Poppins,sans-serif;padding:12px 0;min-height:44px;cursor:pointer}.nw .mb nav{padding:8px 0 12px;font-size:17px;line-height:1.35}.nw .mb .ln{padding-block:9px}.nw .mb .here a{font-size:16px;padding-block:7px}
+.nw.sb .in{width:calc(100% - 48px)}.nw.sb .htop{padding-top:28px}.nw.sb .hero h1{font-size:clamp(2.7rem,12vw,6rem)}}
+@media(max-width:820px){.nw.sb .htop{grid-template-columns:1fr}}
+.nw .sd{max-height:none;overflow:visible}
+.nw .mb details[open]>summary::after{background:linear-gradient(currentColor,currentColor) center/100% 3px no-repeat}
+.nw .formula{white-space:normal;overflow:visible}
+.nw.sb .plain h2{font-size:clamp(2.1rem,3.4vw,3.05rem)}
+.nw .sd{position:sticky;top:0;max-height:100vh;max-height:100dvh;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.nw .here a.now{font-weight:500;box-shadow:inset 4px 0 0 var(--deep)}
+.nw a:focus-visible,.nw button:focus-visible,.nw summary:focus-visible,.nw input:focus-visible,.nw select:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;z-index:20;background:var(--deep);color:var(--blush);padding:12px 20px;font:500 16px Poppins,sans-serif}.skip:focus{left:0}
+.nw .play{cursor:pointer}.nw .play:hover{background:var(--clay);color:#fff;box-shadow:none}
+@media(max-width:1000px){html{scroll-padding-top:74px}.nw .mb{position:sticky;top:0;z-index:10;max-height:100vh;max-height:100dvh;overflow-y:auto}.nw .mb .logo{z-index:1}}
+.lz{font-family:Poppins,"Century Gothic",sans-serif}
+.nw section[id]{scroll-margin-top:0}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#lesson">Skip to the lesson</a>
+<div class="nw sb"><aside class="sd"><a class="logo" href="index.html">Hands on Tone</a><nav aria-label="Lessons"><a class="all" href="lessons.html">All the lessons</a><p class="pt"><i class="blush"></i>Start</p><ul><li><a class="ln" href="lesson-1-follow-a-sound.html"><b>1</b><span>Follow a sound</span></a></li></ul><p class="pt"><i class="pool"></i>Electricity</p><ul><li><a class="ln" href="lesson-2-voltage-current-resistance.html"><b>2</b><span>Voltage, current and resistance</span></a></li><li><a class="ln on pool" aria-current="page" href="lesson-3-power-loops-ground.html"><b>3</b><span>Power, loops and ground</span></a><ul class="here"><li><a href="#energy">Where the energy comes from</a></li><li><a href="#loop">It has to be a loop</a></li><li><a href="#power">Power is energy per second</a></li><li><a href="#ground">Ground is the zero mark</a></li></ul></li><li><a class="ln" href="lesson-4-sound-becomes-signal.html"><b>4</b><span>How sound becomes a signal</span></a></li></ul><p class="pt"><i class="pink"></i>Shaping a signal</p><ul><li><a class="ln" href="lesson-5-sharing-voltage.html"><b>5</b><span>Sharing voltage</span></a></li><li><a class="ln" href="lesson-6-levels-decibels.html"><b>6</b><span>Levels and decibels</span></a></li><li><a class="ln" href="lesson-7-filters.html"><b>7</b><span>Capacitors, inductors and filters</span></a></li><li><a class="ln" href="lesson-8-resonance.html"><b>8</b><span>Resonance</span></a></li><li><a class="ln" href="lesson-9-inside-a-guitar.html"><b>9</b><span>Inside a guitar</span></a></li></ul><p class="pt"><i class="green"></i>Making it bigger</p><ul><li><a class="ln" href="lesson-10-transformers.html"><b>10</b><span>Transformers and balanced cables</span></a></li><li><a class="ln" href="lesson-11-amplifying.html"><b>11</b><span>Tubes, transistors and amplifying</span></a></li><li><a class="ln" href="lesson-12-saturation.html"><b>12</b><span>Saturation and harmonics</span></a></li></ul><p class="pt"><i class="mustard"></i>Controlling the level</p><ul><li><a class="ln" href="lesson-13-compressors.html"><b>13</b><span>Compressors</span></a></li></ul><p class="pt"><i class="pool"></i>Recording</p><ul><li><a class="ln" href="lesson-14-into-the-computer.html"><b>14</b><span>Into the computer</span></a></li></ul></nav><p class="mo"><a href="rack.html">The rack</a><a href="the-lagoon.html">The Lagoon</a></p></aside><div class="mb"><a class="logo" href="index.html">Hands on Tone</a><details><summary>Lesson 3 of 14</summary><nav aria-label="Lessons menu"><a class="all" href="lessons.html">All the lessons</a><p class="pt"><i class="blush"></i>Start</p><ul><li><a class="ln" href="lesson-1-follow-a-sound.html"><b>1</b><span>Follow a sound</span></a></li></ul><p class="pt"><i class="pool"></i>Electricity</p><ul><li><a class="ln" href="lesson-2-voltage-current-resistance.html"><b>2</b><span>Voltage, current and resistance</span></a></li><li><a class="ln on pool" aria-current="page" href="lesson-3-power-loops-ground.html"><b>3</b><span>Power, loops and ground</span></a><ul class="here"><li><a href="#energy">Where the energy comes from</a></li><li><a href="#loop">It has to be a loop</a></li><li><a href="#power">Power is energy per second</a></li><li><a href="#ground">Ground is the zero mark</a></li></ul></li><li><a class="ln" href="lesson-4-sound-becomes-signal.html"><b>4</b><span>How sound becomes a signal</span></a></li></ul><p class="pt"><i class="pink"></i>Shaping a signal</p><ul><li><a class="ln" href="lesson-5-sharing-voltage.html"><b>5</b><span>Sharing voltage</span></a></li><li><a class="ln" href="lesson-6-levels-decibels.html"><b>6</b><span>Levels and decibels</span></a></li><li><a class="ln" href="lesson-7-filters.html"><b>7</b><span>Capacitors, inductors and filters</span></a></li><li><a class="ln" href="lesson-8-resonance.html"><b>8</b><span>Resonance</span></a></li><li><a class="ln" href="lesson-9-inside-a-guitar.html"><b>9</b><span>Inside a guitar</span></a></li></ul><p class="pt"><i class="green"></i>Making it bigger</p><ul><li><a class="ln" href="lesson-10-transformers.html"><b>10</b><span>Transformers and balanced cables</span></a></li><li><a class="ln" href="lesson-11-amplifying.html"><b>11</b><span>Tubes, transistors and amplifying</span></a></li><li><a class="ln" href="lesson-12-saturation.html"><b>12</b><span>Saturation and harmonics</span></a></li></ul><p class="pt"><i class="mustard"></i>Controlling the level</p><ul><li><a class="ln" href="lesson-13-compressors.html"><b>13</b><span>Compressors</span></a></li></ul><p class="pt"><i class="pool"></i>Recording</p><ul><li><a class="ln" href="lesson-14-into-the-computer.html"><b>14</b><span>Into the computer</span></a></li></ul><p class="mo"><a href="rack.html">The rack</a><a href="the-lagoon.html">The Lagoon</a></p></nav></details></div><div class="col"><header class="hero pool"><div class="htop in"><div><p class="no">Lesson 3 of 14</p><h1>Power, loops and ground</h1></div><p class="big">Where the energy comes from, where it goes, and what ground means.</p></div><svg class="wave" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 38L-28 38L-15 39L-3 40L9 41L22 43L33 44L45 47L57 49L68 52L79 56L89 59L99 63L109 67L118 71L127 76L135 81L143 86L150 91L157 96L163 102L169 107L174 113L179 118L183 124L186 130L189 136L191 142L192 147L193 153L194 158L194 164L193 169L192 174L190 179L188 184L185 189L182 193L178 197L174 201L170 204L165 208L160 211L155 213L149 216L143 217L137 219L131 220L125 221L118 222L112 222L106 222L99 221L93 220L87 219L81 217L75 216L69 213L64 211L59 208L54 204L50 201L46 197L42 193L39 189L36 184L34 179L32 174L31 169L30 164L30 158L31 153L32 147L33 142L35 136L38 130L41 124L45 118L50 113L55 107L61 102L67 96L74 91L81 86L89 81L97 76L106 71L115 67L125 63L135 59L145 56L156 52L167 49L179 47L191 44L202 43L215 41L227 40L239 39L252 38L264 38L276 38L289 39L301 40L313 41L326 43L337 44L349 47L361 49L372 52L383 56L393 59L403 63L413 67L422 71L431 76L439 81L447 86L454 91L461 96L467 102L473 107L478 113L483 118L487 124L490 130L493 136L495 142L496 147L497 153L498 158L498 164L497 169L496 174L494 179L492 184L489 189L486 193L482 197L478 201L474 204L469 208L464 211L459 213L453 216L447 217L441 219L435 220L429 221L422 222L416 222L410 222L403 221L397 220L391 219L385 217L379 216L373 213L368 211L363 208L358 204L354 201L350 197L346 193L343 189L340 184L338 179L336 174L335 169L334 164L334 158L335 153L336 147L337 142L339 136L342 130L345 124L349 118L354 113L359 107L365 102L371 96L378 91L385 86L393 81L401 76L410 71L419 67L429 63L439 59L449 56L460 52L471 49L483 47L495 44L506 43L519 41L531 40L543 39L556 38L568 38L580 38L593 39L605 40L617 41L630 43L641 44L653 47L665 49L676 52L687 56L697 59L707 63L717 67L726 71L735 76L743 81L751 86L758 91L765 96L771 102L777 107L782 113L787 118L791 124L794 130L797 136L799 142L800 147L801 153L802 158L802 164L801 169L800 174L798 179L796 184L793 189L790 193L786 197L782 201L778 204L773 208L768 211L763 213L757 216L751 217L745 219L739 220L733 221L726 222L720 222L714 222L707 221L701 220L695 219L689 217L683 216L677 213L672 211L667 208L662 204L658 201L654 197L650 193L647 189L644 184L642 179L640 174L639 169L638 164L638 158L639 153L640 147L641 142L643 136L646 130L649 124L653 118L658 113L663 107L669 102L675 96L682 91L689 86L697 81L705 76L714 71L723 67L733 63L743 59L753 56L764 52L775 49L787 47L799 44L810 43L823 41L835 40L847 39L860 38L872 38L884 38L897 39L909 40L921 41L934 43L945 44L957 47L969 49L980 52L991 56L1001 59L1011 63L1021 67L1030 71L1039 76L1047 81L1055 86L1062 91L1069 96L1075 102L1081 107L1086 113L1091 118L1095 124L1098 130L1101 136L1103 142L1104 147L1105 153L1106 158L1106 164L1105 169L1104 174L1102 179L1100 184L1097 189L1094 193L1090 197L1086 201L1082 204L1077 208L1072 211L1067 213L1061 216L1055 217L1049 219L1043 220L1037 221L1030 222L1024 222L1018 222L1011 221L1005 220L999 219L993 217L987 216L981 213L976 211L971 208L966 204L962 201L958 197L954 193L951 189L948 184L946 179L944 174L943 169L942 164L942 158L943 153L944 147L945 142L947 136L950 130L953 124L957 118L962 113L967 107L973 102L979 96L986 91L993 86L1001 81L1009 76L1018 71L1027 67L1037 63L1047 59L1057 56L1068 52L1079 49L1091 47L1103 44L1114 43L1127 41L1139 40L1151 39L1164 38L1176 38L1188 38L1201 39L1213 40L1225 41L1238 43L1249 44L1261 47L1273 49L1284 52L1295 56L1305 59L1315 63L1325 67L1334 71L1343 76L1351 81L1359 86L1366 91L1373 96L1379 102L1385 107L1390 113L1395 118L1399 124L1402 130L1405 136L1407 142L1408 147L1409 153L1410 158L1410 164L1409 169L1408 174L1406 179L1404 184L1401 189L1398 193L1394 197L1390 201L1386 204L1381 208L1376 211L1371 213L1365 216L1359 217L1353 219L1347 220L1341 221L1334 222L1328 222L1322 222L1315 221L1309 220L1303 219L1297 217L1291 216L1285 213L1280 211L1275 208L1270 204L1266 201L1262 197L1258 193L1255 189L1252 184L1250 179L1248 174L1247 169L1246 164L1246 158L1247 153L1248 147L1249 142L1251 136L1254 130L1257 124L1261 118L1266 113L1271 107L1277 102L1283 96L1290 91L1297 86L1305 81L1313 76L1322 71L1331 67L1341 63L1351 59L1361 56L1372 52L1383 49L1395 47L1407 44L1418 43L1431 41L1443 40L1455 39L1468 38L1480 38" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></header><main id="lesson"><section class="band intro blush"><div class="in"><p>An amp that's been on for an hour is warm. That warmth is energy that came out of the wall. This lesson follows where the energy goes, and explains a word you'll see on every circuit diagram: ground.</p><p>You'll need voltage, current and resistance from <a href="lesson-2-voltage-current-resistance.html">lesson 2</a>.</p></div></section><section id="energy" class="band mustard"><div class="in"><h2>Where the energy comes from</h2><div class="row"><div class="ta txt"><p>It takes effort to lift a bucket of water onto a shelf. On the way back down, the water can do something useful, like turn a wheel. You get out what you put in.</p><p>Charge is similar. Something has to pull the positive and negative apart, and then they want to get back together. That something could be:</p><ul class="principles">
+    <li><strong>A battery</strong>, which uses a chemical reaction. When the chemicals run out, it's flat.</li>
+    <li><strong>A generator</strong>, which spins a coil of wire near a magnet, using wind, steam or falling water.</li>
+    <li><strong>A dynamic microphone</strong>, which works like a tiny generator. Your voice moves a coil near a magnet and makes a voltage.</li>
+  </ul></div><div class="med"><figure>
+<div class="scroll"><svg viewBox="0 0 620 214" role="img" aria-label="A lifted bucket, a battery and a microphone all take energy from somewhere else and store or pass it on.">
+<text x="310" y="22" text-anchor="middle" class="sname">energy comes from somewhere else</text><rect x="14" y="40" width="192" height="164" rx="6" fill="#F4F2EB" stroke="#CFCABB"></rect><rect x="214" y="40" width="192" height="164" rx="6" fill="#F4F2EB" stroke="#CFCABB"></rect><rect x="414" y="40" width="192" height="164" rx="6" fill="#F4F2EB" stroke="#CFCABB"></rect><text x="110" y="62" text-anchor="middle" class="sval">a lifted bucket</text><line x1="40" y1="150" x2="180" y2="150" class="pipe"></line><path d="M60 106 L66 136 H94 L100 106 Z" class="comp"></path><path d="M62 114 H98 L94 135 H66 Z" class="wfill"></path><line x1="80" y1="104" x2="80" y2="92" class="wire"></line><polygon points="0,0 -11,-5 -11,5" class="arrc" transform="translate(80,80) rotate(270)"></polygon><text x="94" y="88" text-anchor="start" class="slbl">you lift it</text><line x1="132" y1="106" x2="132" y2="132" class="wire"></line><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(132,142) rotate(90)"></polygon><text x="140" y="126" text-anchor="start" class="slbl">gravity</text><text x="110" y="174" text-anchor="middle" class="scop">food → muscle</text><text x="110" y="190" text-anchor="middle" class="scop">→ height</text><text x="310" y="62" text-anchor="middle" class="sval">a battery</text><rect x="262" y="82" width="96" height="52" rx="4" class="comp"></rect><g class="neg"><circle cx="276" cy="96" r="5"></circle><circle cx="292" cy="108" r="5"></circle><circle cx="274" cy="120" r="5"></circle><circle cx="294" cy="122" r="5"></circle><circle cx="308" cy="96" r="5"></circle><circle cx="344" cy="110" r="5"></circle></g><text x="280" y="150" text-anchor="middle" class="sval">−</text><text x="340" y="150" text-anchor="middle" class="sval">+</text><text x="310" y="174" text-anchor="middle" class="scop">chemistry</text><text x="310" y="190" text-anchor="middle" class="scop">→ separated charge</text><text x="510" y="62" text-anchor="middle" class="sval">a dynamic microphone</text><g><animateTransform attributeName="transform" type="translate" values="0 0;12 0" dur="1.1s" repeatCount="indefinite"></animateTransform><path d="M432 92 q8 16 0 32 M446 88 q10 20 0 40 M460 84 q12 24 0 48" class="water" style="stroke-width:2.6"></path></g><g><animateTransform attributeName="transform" type="translate" values="0 0;3 0;0 0;-3 0;0 0" dur="1.1s" repeatCount="indefinite"></animateTransform><rect x="490" y="84" width="7" height="48" rx="2" class="comp"></rect><path d="M497 98 h10 M497 118 h10 M507 92 v32 M512 92 v32 M517 92 v32" class="comp-line"></path></g><rect x="528" y="86" width="16" height="44" rx="2" class="comp"></rect><text x="536" y="112" text-anchor="middle" class="sval">M</text><path d="M560 108 q6 -12 12 0 t12 0" class="sig"></path><text x="440" y="150" text-anchor="middle" class="slbl">voice</text><text x="500" y="150" text-anchor="middle" class="slbl">coil</text><text x="572" y="150" text-anchor="middle" class="slbl">signal</text><text x="510" y="174" text-anchor="middle" class="scop">food → muscle</text><text x="510" y="190" text-anchor="middle" class="scop">→ sound → voltage</text>
+</svg></div>
+<figcaption>A lifted bucket, a battery and a microphone all take energy from somewhere else and store or pass it on.</figcaption>
+</figure></div><div class="tb txt"><p>There isn't much energy in a voice, and only a little of it reaches the mic. So the voltage from a mic is tiny, and it needs a preamp.</p></div></div></div></section><section id="loop" class="band green"><div class="in"><h2>It has to be a loop</h2><div class="row"><div class="ta txt"><p>A battery works like a pump. It lifts charge up, the charge flows round doing work, and it comes back to be lifted again. Cut the loop anywhere and everything stops.</p><p>The charge comes back, but it's left its energy behind. In water terms, all the water reaches the bottom but it's lost its height. In a circuit, the charge has lost its voltage.</p></div><div class="med"><figure>
+<div class="scroll"><svg viewBox="0 0 620 254" role="img" aria-label="Water gives up height in stages and arrives at the bottom with nothing left. Charge does the same with voltage. The drops add up to the push.">
+<text x="150" y="24" text-anchor="middle" class="sname">the same water, different heights</text><path d="M46 200 V56 H150 V112 H236 V200" class="pipe wide"></path><path d="M46 198 V56 H150 V112 H236 V198" class="wflow"></path><circle cx="46" cy="140" r="16" class="comp"></circle><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(46,133) rotate(270)"></polygon><text x="68" y="138" text-anchor="start" class="slbl">the pump</text><text x="68" y="152" text-anchor="start" class="slbl">lifts it</text><g><animateTransform attributeName="transform" type="rotate" from="0 150 86" to="360 150 86" dur="4s" repeatCount="indefinite"></animateTransform><circle cx="150" cy="86" r="16" class="wheel"></circle><line x1="166.0" y1="86.0" x2="134.0" y2="86.0" class="comp-line"></line><line x1="161.3" y1="97.3" x2="138.7" y2="74.7" class="comp-line"></line><line x1="150.0" y1="102.0" x2="150.0" y2="70.0" class="comp-line"></line><line x1="138.7" y1="97.3" x2="161.3" y2="74.7" class="comp-line"></line><circle cx="150" cy="86" r="4" class="node"></circle></g><g><animateTransform attributeName="transform" type="rotate" from="0 236 158" to="360 236 158" dur="4s" repeatCount="indefinite"></animateTransform><circle cx="236" cy="158" r="16" class="wheel"></circle><line x1="252.0" y1="158.0" x2="220.0" y2="158.0" class="comp-line"></line><line x1="247.3" y1="169.3" x2="224.7" y2="146.7" class="comp-line"></line><line x1="236.0" y1="174.0" x2="236.0" y2="142.0" class="comp-line"></line><line x1="224.7" y1="169.3" x2="247.3" y2="146.7" class="comp-line"></line><circle cx="236" cy="158" r="4" class="node"></circle></g><text x="174" y="76" text-anchor="start" class="slbl">gives up</text><text x="174" y="90" text-anchor="start" class="slbl">some height</text><text x="212" y="156" text-anchor="end" class="slbl">gives up</text><text x="212" y="170" text-anchor="end" class="slbl">the rest</text><rect x="20" y="200" width="268" height="22" class="wfill"></rect><text x="154" y="242" text-anchor="middle" class="slbl">nothing left to give, but every drop returns</text><line x1="310" y1="20" x2="310" y2="246" class="divr"></line><text x="465" y="24" text-anchor="middle" class="sname">the same charge, different voltages</text><line x1="380" y1="122" x2="380" y2="56" class="wire"></line><line x1="380" y1="56" x2="510" y2="56" class="wire"></line><line x1="510" y1="56" x2="510" y2="72" class="wire"></line><line x1="510" y1="114" x2="510" y2="144" class="wire"></line><line x1="510" y1="186" x2="510" y2="210" class="wire"></line><line x1="510" y1="210" x2="380" y2="210" class="wire"></line><line x1="380" y1="210" x2="380" y2="140" class="wire"></line><line x1="367" y1="122" x2="393" y2="122" class="comp-line"></line><line x1="373" y1="128" x2="387" y2="128" class="comp-line"></line><line x1="367" y1="134" x2="393" y2="134" class="comp-line"></line><line x1="373" y1="140" x2="387" y2="140" class="comp-line"></line><text x="360" y="121" text-anchor="middle" class="sval">+</text><text x="360" y="147" text-anchor="middle" class="sval">−</text><rect x="497" y="72" width="26" height="42" class="comp"></rect><text x="534" y="90" text-anchor="start" class="sval">drops 6 V</text><text x="534" y="105" text-anchor="start" class="slbl">→ heat</text><rect x="497" y="144" width="26" height="42" class="comp"></rect><text x="534" y="162" text-anchor="start" class="sval">drops 3 V</text><text x="534" y="177" text-anchor="start" class="slbl">→ light</text><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(450,56) rotate(0)"></polygon><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(440,210) rotate(180)"></polygon><text x="445" y="46" text-anchor="middle" class="sval">9 V</text><text x="486" y="133" text-anchor="end" class="sval">3 V left</text><text x="445" y="200" text-anchor="middle" class="sval">0 V</text><circle cx="510" cy="129" r="3.5" class="node"></circle><text x="465" y="240" text-anchor="middle" class="scop">6 V + 3 V = 9 V</text>
+</svg></div>
+<figcaption>Water gives up height in stages and arrives at the bottom with nothing left. Charge does the same with voltage. The drops add up to the push.</figcaption>
+</figure></div><div class="tb txt"><p>The voltage lost across each part is called a <em class="term">voltage drop</em>. Add up the drops around the loop and you get the battery's voltage.</p></div></div></div></section><section id="power" class="band pink"><div class="in"><h2>Power is energy per second</h2><div class="row solo"><div class="ta txt"><p>Voltage is how much energy each bit of charge carries. Current is how much charge goes past each second. Multiply them and you get energy per second, which is called <em class="term">power</em>. It's measured in <strong>watts (W)</strong>.</p><div class="formula">voltage × current = <span class="hl">power</span></div><p>That energy turns into something else:</p><ul class="principles">
+    <li><strong>Heat.</strong> Moving charge bumps into the metal's atoms and shakes them. Shaking atoms is heat.</li>
+    <li><strong>Movement.</strong> In a speaker, current through a coil near a magnet moves the cone, and the cone moves the air.</li>
+  </ul><p>Most speakers only turn one to five percent of the energy into sound. Nearly all the rest ends up as heat.</p></div></div><div class="row"><div class="ta txt"><h3 id="kettle">Inside a kettle</h3><p>You might expect the coil in the bottom of a kettle to have a lot of resistance. It has very little. Here it is next to an old 60 watt light bulb:</p></div><div class="med"><div class="tabw"><table>
+    <tbody><tr><th></th><th>Kettle</th><th>60 W bulb</th></tr>
+    <tr><td>Power</td><td>2200 W</td><td>60 W</td></tr>
+    <tr><td>Current</td><td>9.6 A</td><td>0.26 A</td></tr>
+    <tr><td>Resistance</td><td><strong>24 Ω</strong></td><td><strong>880 Ω</strong></td></tr>
+  </tbody></table></div></div><div class="tb txt"><p>They both get 230 volts from the wall. The kettle holds the current back less, so more flows, and more current means more power.</p></div></div><div style="grid-column: 1 / -1;"><details>
+    <summary>Go deeper: why the cord doesn't get hot too</summary>
+    <p>The same 9.6 amps goes through the cord and the coil. The heat in each one depends on its resistance:</p>
+    <div class="formula">heat = current × current × <span class="hl">resistance</span></div>
+    <p>The cord and house wiring come to perhaps 0.1 Ω. The coil has about 240 times more, so about 99.6% of the heat goes into the water.</p>
+<figure>
+<div class="scroll"><svg viewBox="0 0 620 254" role="img" aria-label="The same current goes through the cord and the coil (marked element here). The coil has roughly 240 times the resistance of the cord, so nearly all the voltage drops there and nearly all the heat goes into the water.">
+<text x="310" y="24" text-anchor="middle" class="sname">where the 230 V is spent</text><line x1="90" y1="70" x2="170" y2="70" class="wire"></line><path d="M170 70 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8" class="comp-line"></path><line x1="218" y1="70" x2="360" y2="70" class="wire"></line><rect x="360" y="48" width="70" height="44" class="comp" style="stroke:#A9662F;stroke-width:2.4"></rect><path d="M368 70 q5 -20 10 0 t10 0 t10 0 t10 0 t10 0 h4" class="sig"></path><line x1="430" y1="70" x2="530" y2="70" class="wire"></line><line x1="530" y1="70" x2="530" y2="150" class="wire"></line><line x1="530" y1="150" x2="90" y2="150" class="wire"></line><line x1="90" y1="150" x2="90" y2="70" class="wire"></line><circle cx="90" cy="110" r="14" class="comp"></circle><path d="M82 110 q4 -9 8 0 t8 0" class="comp-line"></path><text x="68" y="108" text-anchor="end" class="sval">230 V</text><text x="68" y="122" text-anchor="end" class="slbl">mains</text><text x="194" y="52" text-anchor="middle" class="sval">wiring 0.1 Ω</text><text x="395" y="40" text-anchor="middle" class="scop">element 24 Ω</text><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(300,70) rotate(0)"></polygon><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(300,150) rotate(180)"></polygon><text x="310" y="174" text-anchor="middle" class="sval">9.6 A, the same everywhere in the loop</text><text x="40" y="206" text-anchor="start" class="sname">voltage dropped</text><rect x="40" y="214" width="2.3" height="16" fill="#1C2B33"></rect><rect x="42.3" y="214" width="537.7" height="16" fill="#A9662F"></rect><text x="40" y="246" text-anchor="start" class="slbl">wiring 0.4%</text><text x="580" y="246" text-anchor="end" class="slbl">element 99.6%</text>
+</svg></div>
+<figcaption>The same current goes through the cord and the coil (marked element here). The coil has roughly 240 times the resistance of the cord, so nearly all the voltage drops there and nearly all the heat goes into the water.</figcaption>
+</figure>
+    <p>If the coil were only 0.1 Ω too, you'd have a short circuit. The current would try to go past 1000 amps, and a fuse or breaker would cut it off.</p>
+    <p>The coil is usually a metal called nichrome. A copper wire would have to be far too long and thin.</p>
+  </details></div></div></section><section id="ground" class="band deep"><div class="in"><h2>Ground is the zero mark</h2><div class="row"><div class="ta txt"><p>We measure the height of a hill from sea level. We measure the voltages in a circuit from <em class="term">ground</em>. It's the point we call 0 volts, and it's usually the path the current takes back.</p></div><div class="med"><figure>
+<div class="scroll"><svg viewBox="0 0 620 218" role="img" aria-label="Left: the pump lifts water above sea level, it does some work on the way down, and it returns to the sea. Right: the same loop as a circuit. The three stacked lines are the symbol for ground.">
+<text x="150" y="24" text-anchor="middle" class="sname">the pump and the sea</text><rect x="20" y="168" width="268" height="24" class="wfill"></rect><text x="154" y="208" text-anchor="middle" class="slbl">sea level = zero</text><path d="M56 168 V56 H230 V168" class="pipe wide"></path><path d="M56 166 V56 H230 V166" class="wflow"></path><circle cx="56" cy="118" r="16" class="comp"></circle><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(56,111) rotate(270)"></polygon><text x="80" y="122" text-anchor="start" class="slbl">pump</text><g><animateTransform attributeName="transform" type="rotate" from="0 230 108" to="360 230 108" dur="4s" repeatCount="indefinite"></animateTransform><circle cx="230" cy="108" r="20" class="wheel"></circle><line x1="250.0" y1="108.0" x2="210.0" y2="108.0" class="comp-line"></line><line x1="244.1" y1="122.1" x2="215.9" y2="93.9" class="comp-line"></line><line x1="230.0" y1="128.0" x2="230.0" y2="88.0" class="comp-line"></line><line x1="215.9" y1="122.1" x2="244.1" y2="93.9" class="comp-line"></line><circle cx="230" cy="108" r="4" class="node"></circle></g><text x="204" y="112" text-anchor="end" class="slbl">work</text><line x1="310" y1="20" x2="310" y2="214" class="divr"></line><text x="465" y="24" text-anchor="middle" class="sname">the battery and ground</text><line x1="380" y1="104" x2="380" y2="56" class="wire"></line><line x1="380" y1="56" x2="550" y2="56" class="wire"></line><line x1="550" y1="56" x2="550" y2="90" class="wire"></line><path d="M550 90 v4 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-8 4 v0" class="comp-line"></path><line x1="550" y1="134" x2="550" y2="166" class="wire"></line><line x1="550" y1="166" x2="380" y2="166" class="wire"></line><line x1="380" y1="166" x2="380" y2="122" class="wire"></line><line x1="367" y1="104" x2="393" y2="104" class="comp-line"></line><line x1="373" y1="110" x2="387" y2="110" class="comp-line"></line><line x1="367" y1="116" x2="393" y2="116" class="comp-line"></line><line x1="373" y1="122" x2="387" y2="122" class="comp-line"></line><text x="360" y="103" text-anchor="middle" class="sval">+</text><text x="360" y="129" text-anchor="middle" class="sval">−</text><line x1="465" y1="166" x2="465" y2="178" class="wire"></line><line x1="452" y1="178" x2="478" y2="178" class="comp-line"></line><line x1="457" y1="183" x2="473" y2="183" class="comp-line"></line><line x1="462" y1="188" x2="468" y2="188" class="comp-line"></line><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(470,56) rotate(0)"></polygon><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(520,166) rotate(180)"></polygon><text x="465" y="46" text-anchor="middle" class="sval">9 V</text><text x="570" y="116" text-anchor="start" class="slbl">work</text><text x="484" y="190" text-anchor="start" class="slbl">ground = 0 V</text>
+</svg></div>
+<figcaption>Left: the pump lifts water above sea level, it does some work on the way down, and it returns to the sea. Right: the same loop as a circuit. The three stacked lines are the symbol for ground.</figcaption>
+</figure></div></div><div class="row"><div class="ta txt"><h3>Sending some to ground</h3><p>Give water two ways down and it takes both. More goes through the wide one and less through the narrow one. Current does the same.</p><p>So if you connect part of a circuit to ground, some of the current goes that way and the rest carries on. The smaller the resistance to ground, the more you lose. The volume and tone knobs on a guitar both work like this.</p></div><div class="med"><figure>
+<div class="scroll"><svg viewBox="0 0 620 218" role="img" aria-label="Left: a branch down to the sea takes some of the flow. Right: a resistor to ground takes a chosen share of the current.">
+<text x="150" y="24" text-anchor="middle" class="sname">some goes down, the rest goes on</text><path d="M24 62 H276 M24 92 H138 V168 M162 168 V92 H276" class="pipe"></path><path d="M28 70 H272" class="wflow"></path><path d="M28 83 H150 V166" class="wflow"></path><polygon points="0,0 -11,-5 -11,5" class="arrw" transform="translate(292,70) rotate(0)"></polygon><rect x="20" y="168" width="268" height="22" class="wfill"></rect><text x="176" y="132" text-anchor="start" class="slbl">the leak</text><text x="150" y="206" text-anchor="middle" class="slbl">the sea</text><line x1="310" y1="20" x2="310" y2="210" class="divr"></line><text x="465" y="24" text-anchor="middle" class="sname">a resistor to ground</text><line x1="350" y1="70" x2="574" y2="70" class="wire"></line><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(586,70) rotate(0)"></polygon><circle cx="460" cy="70" r="3.5" class="node"></circle><line x1="460" y1="70" x2="460" y2="92" class="wire"></line><path d="M460 92 v4 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-8 4 v0" class="comp-line"></path><line x1="460" y1="136" x2="460" y2="160" class="wire"></line><line x1="447" y1="160" x2="473" y2="160" class="comp-line"></line><line x1="452" y1="165" x2="468" y2="165" class="comp-line"></line><line x1="457" y1="170" x2="463" y2="170" class="comp-line"></line><text x="352" y="58" text-anchor="start" class="slbl">in</text><text x="574" y="58" text-anchor="end" class="slbl">on to the output</text><polygon points="0,0 -11,-5 -11,5" class="arrk" transform="translate(460,90) rotate(90)"></polygon><text x="478" y="112" text-anchor="start" class="slbl">smaller resistor,</text><text x="478" y="126" text-anchor="start" class="slbl">bigger share</text><text x="460" y="192" text-anchor="middle" class="scop">this share goes home early</text>
+</svg></div>
+<figcaption>Left: a branch down to the sea takes some of the flow. Right: a resistor to ground takes a chosen share of the current.</figcaption>
+</figure><div class="leak">
+    <p class="lh">Ground and earth</p>
+    <p>People mix these words up, but they do different jobs. Ground is the zero mark in a circuit. A guitar has a ground, and it isn't connected to the planet.</p>
+    <p>The earth wire in your house keeps you safe. It connects the metal case of an appliance back to the switchboard. If a live wire touches the case, a lot of current flows down the earth wire at once and trips the breaker. Never cut or disconnect an earth to get rid of a hum.</p>
+  </div></div></div></div></section><section class="band plain pool"><div class="in"><h2>Try it</h2><div class="txt"><p>Unplug your kettle, make sure it's empty and cool, and look for the label underneath. Divide the watts by the volts to get the current in amps. 2200 ÷ 230 is about 9.6. Do the same with a phone charger or an amp. You don't need to open anything.</p></div></div></section><section class="band tk deep"><div class="in"><p class="no">Take this with you</p><p class="dis">The charge goes round and comes back. The energy gets left behind as heat, movement or sound.</p></div></section><nav class="band next pool"><div class="in"><p class="no">Next, lesson 4</p><a class="dis" href="lesson-4-sound-becomes-signal.html">How sound becomes a signal</a><p class="more"><a href="lesson-2-voltage-current-resistance.html">Back to lesson 2</a><a href="lessons.html">All fourteen lessons</a></p></div></nav></main><footer class="ft"><div class="in"><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer></div></div>
+<script>
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());
+(function(){var d=document.querySelector('.jump details');if(!d)return;document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus();}});})();
+</script>
+<script>(function(){var s=document.querySelector('.sd'),c=s&&s.querySelector('.on'),d=document.querySelector('.mb details');
+if(c&&c.offsetTop+260>s.clientHeight)s.scrollTop=c.offsetTop-90;
+if(d){d.addEventListener('click',function(e){if(e.target.closest('nav a'))d.open=false;});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus();}});}
+var m=[].slice.call(document.querySelectorAll('main section[id]')),w=0;function f(){w=0;var n='';m.forEach(function(x){if(x.getBoundingClientRect().top<innerHeight*.4)n=x.id;});document.querySelectorAll('.here a').forEach(function(a){a.classList.toggle('now',!!n&&a.getAttribute('href')==='#'+n);});}
+if(m.length){addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f);},{passive:true});f();}})();
+</script>
+</body>
+</html>
