@@ -285,6 +285,31 @@ summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
     <tr><td>Resistance</td><td><strong>24 &#8486;</strong></td><td><strong>880 &#8486;</strong></td></tr>
   </table>
   <p>They both get 230 volts from the wall. The kettle holds the current back less, so more flows, and more current means more power.</p>
+  <div class="demo" id="pwr">
+    <p class="lh">Change one and watch the power</p>
+    <p>The height the water falls is the voltage and the amount of water is the current. Together they decide how hard the wheel gets turned, which is the power.</p>
+    <svg viewBox="0 40 490 312" role="img" aria-label="Water falls from a bucket onto a wheel. The wheel turns and lights a lamp. A pump lifts the water back up.">
+      <style>#pwr text{font:400 14px Poppins,"Century Gothic",sans-serif;fill:#5b4038;pointer-events:none}#pwr text.o-n{font-weight:500;font-size:19px;fill:var(--copper)}#pwr text.p-tp{font-size:26px}#pwr .o-l{fill:none;stroke:var(--deep);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}#pwr .o-w{fill:#7FB4C6}#pwr .o-dots{pointer-events:none}#pwr .o-dots circle{fill:#1F6685}#pwr .o-dots .o-r{fill:#9CCBDA}#pwr .p-fall,#pwr .p-out,#pwr .o-pour{fill:none;stroke:#7FB4C6}#pwr .p-rays path{stroke:#E0922E;stroke-width:5;stroke-linecap:round}#pwr .p-spin path{fill:none;stroke:var(--deep);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}#pwr .o-sum{font:400 1.45rem/1.3 Caprasimo,"Cooper Black",Poppins,serif;margin:.5em 0 .1em}#pwr .o-sum b{font-weight:400;color:var(--copper)}#pwr .o-say{min-height:3em;margin:0 0 .6em}#pwr output{border-radius:12px;padding:2px 8px;white-space:nowrap}#pwr output.calc{background:var(--mustard);color:var(--deep)}#pwr .p-res{min-height:1.5em}@media(max-width:600px){#pwr text{font-size:17px}#pwr text.o-n{font-size:23px}#pwr text.p-tp{font-size:30px}#pwr label{grid-template-columns:88px minmax(0,1fr) 92px}}</style>
+      <path class="o-back o-l" style="stroke-width:11"/><path class="o-pour" stroke-width="7"/>
+      <path class="o-l" d="M200 262H385V222" style="stroke-width:5"/>
+      <path class="p-out"/><path class="p-fall"/>
+      <path class="o-w" d="M131 310H269V338H131Z"/><path class="o-l" d="M130 300V339H270V300"/>
+      <circle cx="80" cy="326" r="16" fill="var(--panel)" stroke="var(--deep)" stroke-width="2.6"/><path d="M87 317v18l-15 -9z" fill="var(--deep)"/>
+      <g class="p-spin" transform="translate(200 262)"></g><circle cx="200" cy="262" r="9" fill="var(--deep)"/>
+      <g class="p-rays"></g><circle cx="385" cy="176" r="44" fill="#E6E1D3"/><circle class="p-hot" cx="385" cy="176" r="44" fill="#F0A62B"/><circle class="o-l" cx="385" cy="176" r="44"/><path d="M369 218h32v16h-32z" fill="var(--deep)"/>
+      <g class="o-dots"></g>
+      <g class="o-bucket knb"><rect x="40" y="-14" width="112" height="56" fill="transparent"/><path class="o-w" d="M50 0H140V34H50Z"/><path class="o-l" d="M49 -11V35H141V29M141 19V-11"/><path d="M95 8v17M90 12l5 -5 5 5M90 21l5 5 5 -5" fill="none" stroke="var(--deep)" stroke-width="2"/></g>
+      <path class="o-tall" fill="none" stroke="var(--copper)" stroke-width="2"/>
+      <text class="o-n o-tv" x="208" y="140"></text><text class="o-n o-ti" x="146" y="288" text-anchor="end"></text><text class="o-n p-tp" x="385" y="296" text-anchor="middle"></text><text x="385" y="320" text-anchor="middle">energy per second</text>
+    </svg>
+    <p class="o-sum" aria-live="polite"></p>
+    <p class="o-say">This is the kettle: 230 volts and 9.6 amps.</p>
+    <label>Voltage <input type="range" id="pw-v" min="12" max="240" step="1" value="230"><output></output></label>
+    <label>Current <input type="range" id="pw-i" min="0" max="10" step="0.01" value="9.57"><output></output></label>
+    <label>Power <input type="range" id="pw-p" min="0" max="2400" step="10" value="2200"><output></output></label>
+    <button type="button" class="play" id="pw-k">Kettle</button> <button type="button" class="play alt" id="pw-b">60 W bulb</button>
+    <p class="small p-res"></p>
+  </div>
   <details>
     <summary>Go deeper: why the cord doesn't get hot too</summary>
     <p>The same 9.6 amps goes through the cord and the coil. The heat in each one depends on its resistance:</p>
@@ -335,7 +360,77 @@ summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
 </div>
 <footer class="foot"><div><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer>
 <script>
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());// ---- lesson 2: voltage, current and resistance as a bucket, a squeeze and a stream
+(function(){var b=document.getElementById('ohm');if(!b)return;
+var q=function(s){return b.querySelector(s);},vi=q('#oh-v'),ri=q('#oh-r'),ai=q('#oh-i'),PY=235,HV=18,RL=300,RH=1800,IH=.06,S={V:9,R:900},still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var I=function(){return S.V/S.R;},gap=function(){return 32*Math.pow(RL/S.R,.8);},top=function(){return 212-S.V*7.4;};
+var fv=function(v){return +v.toFixed(1)+' V';},fr=function(r){return Math.round(r)+' \u03A9';},fi=function(i){return +i.toPrecision(2)+' A';};
+// half the height of the pipe at x, narrowing smoothly into the squeeze
+var half=function(x){var d=Math.abs(x-256),t=d<26?0:d>60?1:(d-26)/34;t=t*t*(3-2*t);return gap()/2+(17-gap()/2)*t;};
+var D=[],n,r;for(n=0;n<26;n++)for(r=-1;r<2;r++)D.push({u:(n+(r?.5:0))/26,r:r,x:0});
+// where a dot is after its share of the water has gone by: the same amount passes every point, so it's quicker where the pipe is narrow
+var M=[],map=function(){var s=0,x;M=[];for(x=85;x<=386;x+=3){M.push(s);s+=3*half(x)/17;}M.push(s);},at=function(u){var t=u*M[M.length-1],a=0,z=M.length-1,m;while(z-a>1){m=(a+z)>>1;if(M[m]<=t)a=m;else z=m;}return 85+3*(a+(t-M[a])/(M[z]-M[a]));};
+var F=[];for(n=0;n<9;n++)F.push(n/9);var L=[];for(n=0;n<16;n++)L.push(n/16);
+var dots=function(){var s='';D.forEach(function(p){p.x=at(p.u);s+='<circle cx="'+p.x.toFixed(1)+'" cy="'+(PY+p.r*half(p.x)*.58).toFixed(1)+'" r="'+Math.min(2.6,half(p.x)*.34).toFixed(1)+'"/>';});
+  var y0=top()+28;F.forEach(function(f){var y=y0+f*(PY-y0);if(y<PY-14&&y>y0)s+='<circle cx="'+(f*9%1>.5?91:99)+'" cy="'+y.toFixed(1)+'" r="2.6"/>';});
+  // the way back: tub, pump, up and over into the bucket
+  var t=top()-24,a=350,c=318-t,d=46,T=a+c+d;if(S.V>0)L.forEach(function(f){var z=f*T,x,y;if(z<a){x=372-z;y=318;}else if(z<a+c){x=22;y=318-(z-a);}else{x=22+z-a-c;y=t;}s+='<circle class="o-r" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.2"/>';});q('.o-dots').innerHTML=s;};
+var draw=function(how){map();var i=I(),y=top(),g=gap()/2,w=i>0?3+25*Math.pow(i/IH,.7):0,x1=400+36*Math.sqrt(i/IH),up='',dn='',x;
+  for(x=83;x<=390;x+=4){up+=(x>83?'L':'M')+x+' '+(PY-half(x)).toFixed(1);dn='L'+x+' '+(PY+half(x)).toFixed(1)+dn;}
+  q('.o-water').setAttribute('d',up+dn+'Z');q('.o-wall').setAttribute('d',up+'M83 252L83 252'+dn.replace('L','M'));
+  q('.o-down').setAttribute('d','M83 '+(y+34)+'V219H107V'+(y+34)+'Z');q('.o-down').style.display=y+34<219?'':'none';q('.o-dw').setAttribute('d',y+34<219?'M83 '+(y+34)+'V252M107 '+(y+34)+'V218':'');
+  q('.o-bucket').setAttribute('transform','translate(0 '+y.toFixed(1)+')');
+  q('.o-back').setAttribute('d','M372 318H22V'+(y-24).toFixed(1)+'H68V'+(y-12).toFixed(1));
+  q('.o-pour').setAttribute('d',S.V>0?'M68 '+(y-12).toFixed(1)+'V'+y.toFixed(1):'');
+  q('.o-jet').setAttribute('d','M388 '+PY+'Q'+x1.toFixed(1)+' '+(PY+2)+' '+x1.toFixed(1)+' 304');q('.o-jet').setAttribute('stroke-width',w.toFixed(1));
+  q('.o-t').setAttribute('transform','translate(0 '+(-g).toFixed(1)+')');q('.o-b').setAttribute('transform','translate(0 '+g.toFixed(1)+')');
+  q('.o-tall').setAttribute('d',S.V>1?'M164 '+y.toFixed(1)+'V212M158 '+y.toFixed(1)+'h12M158 212h12':'');
+  var tv=q('.o-tv');tv.setAttribute('y',(Math.min(200,(y+212)/2)+5).toFixed(1));tv.textContent=fv(S.V);q('.o-tr').textContent=fr(S.R);q('.o-tr').setAttribute('y',(200-g).toFixed(1));q('.o-ti').textContent=fi(i);
+  vi.value=S.V;ri.value=S.R;ai.value=i;[[vi,fv(S.V)],[ri,fr(S.R)],[ai,fi(i)]].forEach(function(k){k[0].nextElementSibling.textContent=k[1];k[0].setAttribute('aria-valuetext',k[1]);});
+  var calc=how==='i'?vi:ai;[vi,ri,ai].forEach(function(e){e.nextElementSibling.classList.toggle('calc',e===calc);});
+  q('.o-sum').innerHTML=how==='i'?fi(i)+' \u00D7 '+fr(S.R)+' = <b>'+fv(S.V)+'</b>':fv(S.V)+' \u00F7 '+fr(S.R)+' = <b>'+fi(i)+'</b>';if(still)dots();};
+var say=function(t){q('.o-say').textContent=t;};
+var setV=function(v){var o=S.V;S.V=Math.max(0,Math.min(HV,v));draw('v');if(S.V===0)say('No height, no push, so nothing flows.');else if(S.V!==o)say(S.V>o?'The bucket goes up, so it pushes harder. More gets through the same squeeze.':'The bucket comes down, so it pushes less. Less gets through the same squeeze.');};
+var setR=function(r){var o=S.R;S.R=Math.max(RL,Math.min(RH,Math.round(r/50)*50));draw('r');if(S.V===0)say('There\'s no push, so nothing flows, however wide it is.');else if(S.R!==o)say(S.R>o?'The squeeze gets tighter. The push is the same, so less gets through.':'The squeeze opens up. The push is the same, so more gets through.');};
+var setI=function(i){var o=S.V,v=i*S.R;S.V=Math.min(HV,v);draw('i');if(v>HV+.05)say('That\'s as high as the bucket goes. To get more flow, open up the squeeze.');else if(S.V===0)say('No flow means no push.');else if(Math.abs(S.V-o)>.01)say(S.V>o?'To get that much through the same squeeze, the bucket has to go up.':'You need less push to get that much through, so the bucket comes down.');};
+vi.addEventListener('input',function(){setV(+vi.value);});ri.addEventListener('input',function(){setR(+ri.value);});ai.addEventListener('input',function(){setI(+ai.value);});
+// drag the bucket, or either side of the squeeze
+var svg=q('svg'),drag=function(e,f){var on=false,off=0,at=function(ev){var m=svg.getScreenCTM().inverse();return m.b*ev.clientX+m.d*ev.clientY+m.f;};e.addEventListener('pointerdown',function(ev){on=true;off=f.from()-at(ev);e.setPointerCapture(ev.pointerId);ev.preventDefault();});e.addEventListener('pointermove',function(ev){if(on)f.to(at(ev)+off);});['pointerup','pointercancel'].forEach(function(k){e.addEventListener(k,function(){on=false;});});};
+drag(q('.o-bucket'),{from:top,to:function(y){setV(Math.round((212-y)/7.4*10)/10);}});
+var pinch=function(s){return {from:function(){return PY+s*gap()/2;},to:function(y){var g=Math.max(4,Math.min(32,2*s*(y-PY)));setR(RL*Math.pow(32/g,1.25));}};};drag(q('.o-t'),pinch(-1));drag(q('.o-b'),pinch(1));
+var raf=0,seen=true,last=0,tick=function(t){raf=0;if(!seen)return;var d=Math.min(.05,(t-last)/1000)*I()*4200;last=t;
+  D.forEach(function(p){p.u=(p.u+d/M[M.length-1])%1;});F=F.map(function(f){return (f+d/110)%1;});L=L.map(function(f){return (f+d/420)%1;});dots();go();},go=function(){if(!raf&&seen&&!still)raf=requestAnimationFrame(tick);};
+draw('v');dots();if(!still&&window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen){last=performance.now();go();}}).observe(b);else go();
+b.S=function(){return {V:S.V,R:S.R,I:I(),gap:gap(),x:D[0].x};};})();
+// ---- lesson 3: power as water falling onto a wheel. The height is the voltage, the amount is the current
+(function(){var b=document.getElementById('pwr');if(!b)return;
+var q=function(s){return b.querySelector(s);},vi=q('#pw-v'),ai=q('#pw-i'),pi=q('#pw-p'),HV=240,HI=10,HP=2400,V=230,I=2200/230,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var top=function(){return 214-V/HV*134;},r2=function(x){return x>=100?Math.round(x/10)*10:x>=10?Math.round(x):+x.toFixed(1);},fv=function(){return Math.round(V)+' V';},fi=function(){return (I>=1?+I.toFixed(1):+I.toFixed(2))+' A';},fp=function(){return r2(V*I)+' W';};
+var ry='',n;for(n=0;n<12;n++)if(n!==6)ry+='<path transform="rotate('+n*30+' 385 176)"/>';q('.p-rays').innerHTML=ry;var W='';for(n=0;n<8;n++)W+='<path transform="rotate('+n*45+')" d="M0 -9V-40M-9 -40H5"/>';q('.p-spin').innerHTML=W;
+var drops=[];for(n=0;n<7;n++)drops.push(n/7);var L=[];for(n=0;n<12;n++)L.push(n/12);
+var dots=function(){var s='',y0=top()+24,h=238-y0;if(I>0)drops.forEach(function(f){var y=y0+f*f*h;if(h>8)s+='<circle cx="'+(164+(f*7%1-.5)*3).toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2"/>';});
+  var t=top()-24,a=108,c=326-t,T=a+c+46;if(I>0)L.forEach(function(f){var z=f*T,x,y;if(z<a){x=130-z;y=326;}else if(z<a+c){x=22;y=326-(z-a);}else{x=22+z-a-c;y=t;}s+='<circle class="o-r" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.2"/>';});q('.o-dots').innerHTML=s;};
+var draw=function(how){var y=top(),P=V*I,w=I>0?2.5+19*Math.pow(I/HI,.75):0,g=Math.pow(P/HP,.5);
+  q('.o-bucket').setAttribute('transform','translate(0 '+y.toFixed(1)+')');q('.o-back').setAttribute('d','M130 326H22V'+(y-24).toFixed(1)+'H68V'+(y-12).toFixed(1));q('.o-pour').setAttribute('d',I>0?'M68 '+(y-12).toFixed(1)+'V'+y.toFixed(1):'');
+  q('.p-fall').setAttribute('d','M140 '+(y+24).toFixed(1)+'H150Q164 '+(y+24).toFixed(1)+' 164 '+Math.min(246,y+38).toFixed(1)+'V250');q('.p-fall').setAttribute('stroke-width',w.toFixed(1));q('.p-out').setAttribute('d','M170 282V312');q('.p-out').setAttribute('stroke-width',(w*.8).toFixed(1));
+  q('.o-tall').setAttribute('d',V>24?'M196 '+(y+24).toFixed(1)+'V214M190 '+(y+24).toFixed(1)+'h12M190 214h12':'');var tv=q('.o-tv');tv.setAttribute('y',Math.min(206,(y+24+214)/2+6).toFixed(1));tv.textContent=fv();q('.o-ti').textContent=fi();q('.p-tp').textContent=fp();
+  q('.p-hot').setAttribute('opacity',g.toFixed(2));q('.p-rays').style.opacity=P>0?1:0;b.querySelectorAll('.p-rays path').forEach(function(e){e.setAttribute('d','M385 126V'+(122-30*g).toFixed(1));});
+  vi.value=V;ai.value=I;pi.value=P;[[vi,fv()],[ai,fi()],[pi,fp()]].forEach(function(k){k[0].nextElementSibling.textContent=k[1];k[0].setAttribute('aria-valuetext',k[1]);});var calc=how==='p'?ai:pi;[vi,ai,pi].forEach(function(e){e.nextElementSibling.classList.toggle('calc',e===calc);});
+  q('.o-sum').innerHTML=how==='p'&&V>0?fp()+' \u00F7 '+fv()+' = <b>'+fi()+'</b>':fv()+' \u00D7 '+fi()+' = <b>'+fp()+'</b>';
+  var R=I>0?V/I:0,m=Math.pow(10,Math.max(0,Math.floor(Math.log10(R||1))-1));q('.p-res').textContent=R>0?'To get that, the resistance has to be about '+Math.round(R/m)*m+' \u03A9.':'';if(still)dots();};
+var say=function(t){q('.o-say').textContent=t;};
+var setV=function(v){var o=V;V=Math.max(12,Math.min(HV,v));draw('v');if(I===0)say('Nothing\'s falling on the wheel, so there\'s no power.');else if(V!==o)say(V>o?'The water falls further, so each bit hits the wheel harder.':'The water doesn\'t fall as far, so each bit carries less energy.');};
+var setI=function(i){var o=I;I=Math.max(0,Math.min(HI,i));draw('i');if(V*I===0)say('Nothing\'s falling on the wheel, so there\'s no power.');else if(I!==o)say(I>o?'More water falls from the same height, so the wheel gets more energy.':'Less water falls from the same height, so the wheel gets less energy.');};
+var setP=function(p){var o=I,i=p/V;I=Math.min(HI,i);draw('p');if(i>HI+.01)say('That\'s all the current there is here. To get more power, raise the voltage.');else if(Math.abs(I-o)>1e-6)say(I>o?'The voltage stays the same, like it does at the wall. More power means more current.':'The voltage stays the same, like it does at the wall. Less power means less current.');};
+vi.addEventListener('input',function(){setV(+vi.value);});ai.addEventListener('input',function(){setI(+ai.value);});pi.addEventListener('input',function(){setP(+pi.value);});
+q('#pw-k').addEventListener('click',function(){V=230;I=2200/230;draw('p');say('The kettle and the bulb get the same height. The kettle lets a lot more water through.');});
+q('#pw-b').addEventListener('click',function(){V=230;I=60/230;draw('p');say('Same height as the kettle, but only a trickle. That\'s 60 watts.');});
+var svg=q('svg'),e=q('.o-bucket'),on=false,off=0,at=function(ev){var m=svg.getScreenCTM().inverse();return m.b*ev.clientX+m.d*ev.clientY+m.f;};e.addEventListener('pointerdown',function(ev){on=true;off=top()-at(ev);e.setPointerCapture(ev.pointerId);ev.preventDefault();});e.addEventListener('pointermove',function(ev){if(on)setV(Math.round((214-at(ev)-off)/134*HV));});['pointerup','pointercancel'].forEach(function(k){e.addEventListener(k,function(){on=false;});});
+var raf=0,seen=true,last=0,ang=0,tick=function(t){raf=0;if(!seen)return;var d=Math.min(.05,(t-last)/1000);last=t;ang=(ang-d*260*Math.pow(V*I/HP,.6))%360;q('.p-spin').setAttribute('transform','translate(200 262) rotate('+ang.toFixed(1)+')');
+  drops=drops.map(function(f){return (f+d*1.5)%1;});L=L.map(function(f){return (f+d*(.03+.25*I/HI))%1;});dots();go();},go=function(){if(!raf&&seen&&!still)raf=requestAnimationFrame(tick);};
+draw('i');dots();if(!still&&window.IntersectionObserver)new IntersectionObserver(function(x){seen=x[0].isIntersecting;if(seen){last=performance.now();go();}}).observe(b);else go();
+b.S=function(){return {V:V,I:I,P:V*I,ang:ang};};})();
+
 (function(){var d=document.querySelector('.jump details');if(!d)return;document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus();}});})();
 </script>
 </body>
