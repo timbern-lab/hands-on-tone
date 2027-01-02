@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cheat sheet | Hands on Tone</title>
+<meta name="description" content="The formulas from the lessons with sliders to try, and what the words mean.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Poppins:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --paper:#E7E3D8;--panel:#F4F2EB;--ink:#1C2B33;--ink-soft:#5E6E74;
+    --copper:#A9662F;--teal:#0F6E6A;--water:#2C7DA0;--rule:#CFCABB;--grid:#D7D2C4;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;font-size:18px;line-height:1.62;padding:0 20px}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 0 96px}
+
+  header{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:14px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--water);margin:0 0 14px}
+  h1{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(30px,6vw,52px);
+    line-height:1.02;letter-spacing:-.02em;margin:0 0 12px}
+  .lede{font-size:19px;color:var(--ink-soft);max-width:62ch;margin:0}
+  .sig-line{width:100%;height:26px;margin:22px 0 0}
+
+  section{margin:48px 0}
+  .sechead{display:flex;align-items:baseline;gap:14px;margin:0 0 6px;
+    border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .desig{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:13px;
+    color:var(--panel);background:var(--ink);padding:3px 9px;border-radius:2px;
+    letter-spacing:.04em;flex:none;transform:translateY(-2px)}
+  h2{font-family:"Archivo",sans-serif;font-weight:700;font-size:23px;letter-spacing:-.01em;margin:0}
+  h3{font-family:"Archivo",sans-serif;font-weight:600;font-size:16px;margin:26px 0 0}
+  p{margin:14px 0}
+  strong{font-weight:700}
+  em.term{font-style:normal;border-bottom:1.5px dotted var(--water);color:var(--ink)}
+  .k{font-family:"IBM Plex Mono",monospace;color:var(--copper);font-size:.94em}
+
+  figure{margin:22px 0;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 16px 10px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-soft);margin-top:8px;line-height:1.5}
+
+  .formula{font-family:"IBM Plex Mono",monospace;background:var(--ink);color:var(--panel);
+    padding:14px 18px;border-radius:5px;font-size:16px;margin:18px 0;overflow-x:auto;white-space:nowrap}
+  .formula .hl{color:#E7B778}
+
+  .twin{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+  @media(max-width:640px){.twin{grid-template-columns:1fr}}
+  .twin figure{margin:0}
+
+  .principles{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--water);
+    border-radius:6px;padding:8px 24px}
+  .principles li{margin:14px 0;padding-left:4px}
+  .principles li::marker{color:var(--water);font-family:"IBM Plex Mono",monospace;font-size:.8em}
+
+  .leak{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--copper);
+    border-radius:6px;padding:2px 22px;margin:22px 0}
+  .leak .lh{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--copper);margin:14px 0 0}
+
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:16px}
+  th{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;text-align:left;
+    border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+  td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+  td:first-child{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--copper);white-space:nowrap}
+
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+  .next{display:inline-block;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+    color:var(--copper)}
+
+  /* schematic + water primitives */
+  .wire{stroke:var(--ink);stroke-width:1.7;fill:none;stroke-linecap:round}
+  .comp{stroke:var(--ink);stroke-width:1.7;fill:var(--panel)}
+  .comp-line{stroke:var(--ink);stroke-width:1.7;fill:none;stroke-linecap:round}
+  .node{fill:var(--ink)}
+  .pipe{stroke:#8B98A0;stroke-width:2;fill:none}
+  .pipefill{fill:#DCE6EA}
+  .water{stroke:var(--water);stroke-width:5;fill:none;stroke-linecap:round}
+  .wflow{stroke:var(--water);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:3 8;animation:flow 1s linear infinite}
+  .wflow.slow{animation-duration:2.4s}
+  .wflow.fast{animation-duration:.5s}
+  .wflow.thin{stroke-width:2.5}
+  .wfill{fill:var(--water);opacity:.7}
+  .memb{stroke:#7A4B3A;stroke-width:3.5;fill:none;stroke-linecap:round}
+  .arrw{fill:var(--water)}
+  .arrk{fill:var(--ink)}
+  .arrc{fill:var(--copper)}
+  .slbl{font-family:"IBM Plex Mono",monospace;font-size:11px;fill:var(--ink-soft)}
+  .sval{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--ink);font-weight:500}
+  .sname{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;fill:var(--ink)}
+  .scop{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--copper);font-weight:500}
+  .divr{stroke:var(--rule);stroke-width:1.4;stroke-dasharray:3 4}
+  .spin{transform-box:fill-box;transform-origin:center;animation:spin 5s linear infinite}
+  .spin.slow{animation-duration:11s}
+  .pulse{animation:pulse 2.4s ease-in-out infinite}
+  .sig{stroke:var(--copper);stroke-width:2.6;fill:none;stroke-linecap:round}
+  .sigt{stroke:var(--teal);stroke-width:2.6;fill:none;stroke-linecap:round}
+  @keyframes flow{to{stroke-dashoffset:-11}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+  @media(prefers-reduced-motion:reduce){.wflow,.spin,.pulse{animation:none}}
+
+  .wflow.fast{animation-duration:.5s}
+  .pipe.wide{stroke-width:12;stroke:#C6D3D8}
+  .stand{fill:var(--rule)}
+  .wheel{stroke:var(--ink);stroke-width:1.7;fill:var(--panel);fill-opacity:.75}
+  .cur{stroke:var(--copper);stroke-width:3.4;fill:none;stroke-linecap:round;stroke-dasharray:3 8;animation:flow .3s linear infinite}
+  .wflow.pale{stroke:#DCE6EA;stroke-width:3}
+  .onc{font-family:"IBM Plex Mono",monospace;font-size:14px;fill:#F4F2EB;font-weight:500}
+  .sthin{stroke-width:1.6}
+  .divr.dk{stroke:var(--ink-soft)}
+  .neg{fill:#2C7DA0} .pos{fill:#A9662F} .elec{fill:var(--teal)} .arrt{fill:var(--teal)}
+  .steal{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--teal);font-weight:500}
+  .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px 28px;margin:26px 0 0}
+  .toc a{display:flex;gap:12px;align-items:baseline;padding:6px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.35}
+  .toc a:hover,.toc a:focus-visible{color:var(--copper)}
+  .toc span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--copper);min-width:30px}
+  section{scroll-margin-top:16px}
+  @media(max-width:640px){.scroll{overflow-x:auto}.scroll svg{min-width:560px}}
+  @media(prefers-reduced-motion:reduce){.cur{animation:none}}
+
+  a{color:var(--teal)}
+  section>h2{margin:0 0 6px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .sechead h2{border:0;padding:0;margin:0}
+  .take,.hear,.try{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:4px 22px 8px;margin:32px 0}
+  .try{border-left:4px solid var(--teal)} .try h2{border:0;padding:12px 0 0;font-size:19px;margin:0}
+  .take{border-left:4px solid var(--ink)} .take p:last-child{font-size:21px;line-height:1.4;margin:8px 0 16px}
+  .hear{border-left:4px solid var(--teal)}
+  .lh{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin:14px 0 0}
+  .small{font-size:16px;color:var(--ink-soft)}
+  .tones{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .tones button{font:inherit;font-size:15px;line-height:1.35;text-align:left;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:10px 12px;cursor:pointer}
+  .tones strong{display:block;font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:500;color:var(--teal)}
+  .tones button:hover,.tones button.on{border-color:var(--teal)} .tones button.on{background:#DDE8E2}
+  .tones button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  details{border:1px solid var(--rule);border-radius:6px;padding:0 22px;margin:22px 0}
+  summary{cursor:pointer;font-family:"Archivo",sans-serif;font-weight:600;font-size:16px;padding:14px 0}
+  .demo{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--teal);border-radius:6px;padding:4px 22px 18px;margin:28px 0}
+  .demo svg{display:block;width:100%;height:auto;margin:8px 0}
+  .demo label{display:grid;grid-template-columns:120px 1fr 84px;gap:12px;align-items:center;font-size:16px;margin:8px 0}
+  .demo output{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--copper);text-align:right}
+  .demo input[type=range]{width:100%;accent-color:var(--teal)} .demo select{font:inherit;font-size:16px;padding:4px 8px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
+  .play{font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;color:var(--panel);background:var(--teal);border:0;border-radius:5px;padding:9px 22px;margin:4px 0 8px;cursor:pointer}
+  .play:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .hair{stroke-width:1;opacity:.7} .faint{opacity:.35} .hil{stroke:var(--teal);stroke-width:3;fill:none;stroke-dasharray:3 7;stroke-linecap:round;animation:flow2 1s linear infinite}
+  @keyframes flow2{to{stroke-dashoffset:-10}}
+  .sigw{stroke:var(--water);stroke-width:2.6;fill:none} .swat{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--water);font-weight:500}
+  .steps{padding-left:24px} .steps li{margin:12px 0} .steps li::marker{font-family:"IBM Plex Mono",monospace;font-size:.8em;color:var(--copper)}
+  .part{font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;margin:22px 0 2px}
+  @media(max-width:560px){.demo label{grid-template-columns:92px 1fr 70px;gap:8px}}
+  @media(prefers-reduced-motion:reduce){.hil{animation:none}}
+  .eyebrow a{color:inherit;text-underline-offset:4px}
+  .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+:root{--copper:#A3431F;--teal:#17443B;--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--blush:#F6DDD1}
+body{padding:0;color:#2B1A16;--ink:#2B1A16;--ink-soft:#665650}
+.wrap{max-width:900px;padding:0 20px 72px}
+h1,section>h2,.try h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;text-wrap:balance}
+.top{background:var(--pink);color:var(--deep);padding:0 20px;overflow:hidden}
+.top nav{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:22px 0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.top nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav [aria-current]{border-color:currentColor}
+.top nav .home{font:400 21px/1.3 Caprasimo,"Cooper Black",Poppins,serif;margin-right:auto;border:0}
+.top .t{max-width:860px;margin:auto;padding:clamp(28px,5vw,60px) 0 0}
+.top .n{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;margin:0 0 10px}
+.top h1{font-size:clamp(44px,8.6vw,88px);line-height:.98;margin:0 0 18px}
+.top .lede{color:var(--deep);font-size:22px;line-height:1.4}
+.top .sig-line{display:block;height:26px;margin:34px 0 26px;overflow:visible}
+.top .pipe{stroke:var(--deep);opacity:.35}.top .wflow{stroke:var(--deep)}
+section>h2{font-size:clamp(28px,4vw,36px);line-height:1.1;border:0;padding:0;margin:0 0 12px}
+section{margin:60px 0}
+.lh{font:500 15px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+.try{background:var(--teal);color:var(--blush);border:0;border-radius:6px;padding:14px 28px 16px}
+.try h2{font-size:28px;padding:10px 0 0;margin:0}
+.take{background:var(--mustard);color:var(--deep);border:0;padding:14px 28px 10px}
+.take p:last-child{font-size:24px}
+.x{border:0;margin-top:48px;padding:0;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.pn>span:empty{display:none}
+.foot{background:var(--deep);color:var(--blush);padding:34px 20px;font:400 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.foot div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 32px}.foot span{margin-right:auto}.foot a{color:inherit;text-underline-offset:.2em}
+@media(max-width:480px){.top nav{gap:6px 20px;font-size:15px}.top nav .home{font-size:18px;flex-basis:100%}}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.try a,.take a{color:inherit}
+.sechead{border:0;padding:0;margin:0 0 12px}.sechead h2{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;font-size:clamp(28px,4vw,36px);line-height:1.1}
+.desig{background:var(--deep)}
+.play{background:var(--deep);color:var(--blush);border-radius:30px;font:500 16px/1.2 Poppins,"Century Gothic",sans-serif;padding:12px 26px}
+.hear>p.lh,.demo>p.lh,.leak .lh{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--copper)}
+summary{font:500 16px/1.4 Poppins,"Century Gothic",sans-serif}
+.wrap .pn{margin-top:48px;font:500 16px/1.5 Poppins,"Century Gothic",sans-serif}
+.play.alt{background:none;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}.tpw{stroke:var(--deep);stroke-width:2.2;fill:none}.tpb{fill:#E6E1D3;stroke:var(--deep);stroke-width:2.2}.tpl{fill:#CFC8B4;stroke:var(--deep);stroke-width:1.4}.tpt,.tpu{fill:none;stroke:#BDB6A2;stroke-width:9}.tpu{stroke:#E08A4F}.tpa{stroke:var(--deep);stroke-width:5;stroke-linecap:round}#tp-can,.knb{cursor:grab;touch-action:none}.spb{stroke:#D8D1BE;stroke-width:17;fill:none;stroke-linejoin:round}.spc{stroke:var(--deep);stroke-width:3}#split .tpt,#split .tpu{stroke-width:15}#split .tpu{stroke:#F3CDB2}#split .lo{stroke:#C98A00}#split i.lo{background:#C98A00}#sp-flow{pointer-events:none}.tpf{fill:none;stroke-width:4;stroke-dasharray:6 6;animation:tpgo .9s linear infinite}.tpf.hi{stroke:#2FB58A}.tpf.lo{stroke:#E0A02C}.tpf.mi{stroke:#C2557E}@keyframes tpgo{to{stroke-dashoffset:-24}}@media (prefers-reduced-motion:reduce){.tpf{animation:none}}#tpot svg,#split svg,.tri svg{max-width:560px;display:block;margin:0 auto}.tpx text{font:12px "IBM Plex Mono",monospace;fill:#5b524b}.tpx .big{font-size:15px;fill:var(--copper)}.tpk{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.95em}.tpk i{display:inline-block;width:20px;height:4px;margin-right:7px;vertical-align:middle;background:#2FB58A}.tpk i.lo{background:#E0A02C}.tpk i.mi{background:#C2557E}.tri .tpt,.tri .tpu{stroke-width:15}.tri .tpu{stroke:#F3CDB2}.tri .lo{stroke:#C98A00}.tri i.lo{background:#C98A00}#band .wide .spb{stroke-width:28}#band .sel{fill:var(--copper);font-weight:600}.tpf.f5{stroke:#2C7FB0}.tpk i.f5{background:#2C7FB0}.tpf.f0{stroke:#C98A00}.tpf.f1{stroke:#D8602C}.tpf.f2{stroke:#C2557E}.tpf.f3{stroke:#6D62B5}.tpf.f4{stroke:#2FB58A}.tpk i.f0{background:#C98A00}.tpk i.f1{background:#D8602C}.tpk i.f2{background:#C2557E}.tpk i.f3{background:#6D62B5}.tpk i.f4{background:#2FB58A}.tui{fill:none;stroke-width:4;stroke-linecap:round}.ppb{stroke:#8F85DB!important}.tuf{fill:none;stroke:#2FB58A;stroke-width:5;stroke-dasharray:6 8}.v-flow,#bd-flow,#bd-top{pointer-events:none}.pul1,.pul2{fill:none;stroke:#C98A00;stroke-width:1.6;stroke-dasharray:5 4}.pul2{stroke:#6D62B5}.cmi{fill:#17443B}.cmg{fill:#D8D1BE}.cmo{fill:#2FB58A}.cmf{fill:#E2572B}.el,.fl,.tp{pointer-events:none}.cml rect{fill:#54332B!important}.cml .a{fill:#FFB62E!important}.gst{font:600 14px Poppins,sans-serif;fill:var(--deep)}.gsc{fill:none;stroke:#E2572B;stroke-width:4.5;stroke-linecap:round}.gsm{fill:none;stroke:var(--copper);stroke-width:2}#gst svg{max-width:560px;display:block;margin:0 auto}.gss{min-height:3.2em}.gsl rect{fill:#D8D1BE}#gsv .gsl rect{fill:#54332B}#gsv .gsl .g{fill:#45D08A}#gsv .gsl .a{fill:#FFB62E}#gsv .gsl .r{fill:#FF4A32}.gsl .g{fill:#2FB58A}.gsl .a{fill:#F0A51E}.gsl .r{fill:#D8321C}.pkw{stroke:var(--teal);stroke-width:3;fill:none;stroke-linejoin:round}.pkf{stroke:var(--copper);stroke-width:1.2;stroke-dasharray:2 3;fill:none;opacity:.75}
+.pk-s,.pk-g{fill:var(--water)}.pkk{fill:var(--deep)}.pkp{stroke:var(--mustard);stroke-width:3;stroke-linecap:round}.pkc{fill:var(--paper);stroke:var(--ink);stroke-width:1.7}
+#pick svg .slbl{font-size:9.5px}#pick svg .sname{font-size:12px}
+@media(max-width:600px){#pick svg .slbl,#pick svg .sname{font-size:16px}}
+.fdw{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;margin:10px 0}.fdw svg{width:250px;max-width:100%;flex:none}.fdw>div{flex:1 1 170px}.fdn{font:600 2.3em/1.1 Poppins,sans-serif;color:var(--deep);margin:0}#fd-say{margin:4px 0 16px;min-height:3.2em}.fdt{font:600 14px Poppins,sans-serif;fill:#F6DDD1}.fds{font:11px Poppins,sans-serif;fill:#C9A79A}.fdp{font:14px Poppins,sans-serif;fill:#34150F}#fd{cursor:grab;touch-action:none;outline:none}#fd:focus-visible #fd-cap rect{stroke:#E3AE43;stroke-width:4}#fd-cap{transition:transform .11s cubic-bezier(.3,1.7,.6,1)}#fd-leds rect{fill:#54332B}#fd-leds .g{fill:#45D08A}#fd-leds .a{fill:#FFB62E}@media (prefers-reduced-motion:reduce){#fd-cap{transition:none}}
+.foot,.top{margin:0;border:0}.top{padding-bottom:0}
+@media(max-width:480px){.top h1{font-size:40px}}
+
+.side{display:none}.lay{position:relative}
+.side a,.jump nav a{display:flex;gap:10px;padding:6px 10px;border-radius:5px;color:var(--ink);text-decoration:none;font:400 14px/1.35 Poppins,"Century Gothic",sans-serif}
+.side a span,.jump nav a span{flex:0 0 18px;text-align:right;color:var(--copper);font-variant-numeric:tabular-nums}
+.side nav>div+div,.jump nav>div+div{margin-top:8px;padding-top:8px;border-top:1px solid var(--rule)}
+.side a:hover,.jump nav a:hover{background:var(--blush)}
+.side a[aria-current],.jump nav a[aria-current]{background:var(--deep);color:var(--blush);font-weight:500}
+.side a[aria-current] span,.jump nav a[aria-current] span{color:var(--mustard)}
+.jump{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--deep);color:var(--blush);padding:0 20px;font:500 15px/1.4 Poppins,"Century Gothic",sans-serif}
+.jump>a{color:inherit;text-decoration:none;padding:12px 0}.jump>a:last-child{text-align:right}.jump>a:hover{text-decoration:underline}
+.jump details{margin:0;padding:0;border:0;background:none}.jump summary{cursor:pointer;padding:12px 14px;color:inherit;font:inherit;text-align:center;list-style:none}.jump summary::-webkit-details-marker{display:none}
+.jump summary::after{content:"";display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 0 3px 9px}.jump details[open] summary::after{transform:rotate(225deg);margin-bottom:-1px}
+.jump nav{position:absolute;left:50%;transform:translateX(-50%);top:100%;width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 70px);overflow:auto;background:var(--panel);border:1px solid var(--rule);border-radius:0 0 8px 8px;padding:10px;box-shadow:0 10px 24px rgba(52,21,15,.25)}
+.jump nav a{padding:9px 10px;font-size:15px}.top .n .tn{display:none}html{scroll-padding-top:60px}
+.jump a:focus-visible,.jump summary:focus-visible,.side a:focus-visible{outline:3px solid var(--mustard);outline-offset:-3px}
+@media (min-width:1150px){.jump{display:none}html{scroll-padding-top:16px}
+.side{display:block;position:absolute;top:0;bottom:0;left:max(20px,calc(50% - 620px));width:215px;margin:0;border:0;background:none;padding:0 0 72px}.side nav{margin:0;padding:0;border:0;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.lay .wrap{margin-left:max(240px,calc(50% - 410px));margin-right:0}.top .t{margin-left:max(240px,calc(50% - 390px))}
+.top .n .tn{display:inline}.top .n .tn a{color:inherit;margin-left:22px;text-decoration:none;border-bottom:2px solid transparent}.top .n .tn a:hover{border-color:currentColor}}
+@media (max-width:370px){.wrap table{display:block;overflow-x:auto}.hl{white-space:normal}}
+@media print{.jump,.side{display:none}}
+
+#smp svg text{font:400 14px Poppins,"Century Gothic",sans-serif;fill:#5b4038;pointer-events:none}#smp .s-sum{font:400 1.45rem/1.3 Caprasimo,"Cooper Black",Poppins,serif;margin:.5em 0 .1em}#smp .s-sum b{font-weight:400;color:var(--copper)}#smp .s-say{min-height:3em;margin:0 0 .6em}#smp output{white-space:nowrap}#smp .l{fill:none;stroke:var(--deep);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#smp .w{fill:none;stroke:var(--copper);stroke-width:3.4;stroke-linejoin:round}#smp .g{fill:none;stroke:#BDB6A2;stroke-width:2;stroke-dasharray:3 5;stroke-linecap:round}#smp .m-out.bad{stroke:#6D62B5}#smp .m-dots circle{fill:var(--deep)}#smp .tpk i.g1{background:#BDB6A2}#smp .tpk i.w1{background:var(--copper)}#smp .m-in{stroke-width:2.4}@media(max-width:600px){#smp svg text{font-size:17px}#smp label{grid-template-columns:86px minmax(0,1fr) 96px}}:root{--pink:#DDA593;--deep:#34150F;--mustard:#E3AE43;--green:#17443B;--clay:#B9532F;--pool:#7FBDBB;--blush:#F6DDD1;--panel:#FBF4EC;--paper:#F1E4D8}
+html{padding:0}body{margin:0;padding:0;background:var(--pink);color:var(--deep);font:400 18px/1.6 Poppins,"Century Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+.nw *{box-sizing:border-box}
+.nw h1,.nw h2,.nw h3,.nw .dis{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-weight:400;letter-spacing:0;line-height:1.04;margin:0;border:0;padding:0;text-wrap:balance;color:inherit}
+.nw p{margin:0 0 1.1em;max-width:58ch}.nw p:last-child{margin-bottom:0}
+.nw a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+.nw .in{width:min(1240px,100% - 48px);margin-inline:auto;max-width:none}
+.nw .nav{display:flex;flex-wrap:wrap;gap:6px 30px;align-items:baseline;padding:24px 0;font-weight:500;font-size:16px;border:0;margin-top:0;margin-bottom:0}
+.nw .nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}.nw .nav .cur{border-color:currentColor}
+.nw .nav .home{font-family:Caprasimo,"Cooper Black",Poppins,serif;font-size:21px;font-weight:400;margin-right:auto}
+.nw .hero{overflow:hidden}
+.nw .htop{display:grid;grid-template-columns:7fr 5fr;gap:24px clamp(32px,6vw,96px);align-items:end;padding:clamp(12px,3vw,40px) 0 0}
+.nw .hero h1{font-size:clamp(3.4rem,8.6vw,7.8rem);line-height:.92;margin:0}
+.nw .hero .no{font-weight:500;margin:0 0 18px}
+.nw .hero .big{max-width:30ch;margin:0 0 .5em}
+.nw .big,.nw .intro p:first-child{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.5}
+.nw .wave{display:block;width:100%;height:clamp(130px,19vw,250px);margin:18px 0 0}
+.nw .band{padding:clamp(64px,8.4vw,116px) 0;margin:0}
+.nw .pink{background:var(--pink)}.nw .mustard{background:var(--mustard)}.nw .blush{background:var(--blush)}.nw .pool{background:var(--pool)}
+.nw .green{background:var(--green)}.nw .deep{background:var(--deep)}
+.nw .pink,.nw .mustard,.nw .blush,.nw .pool{color:var(--deep)}.nw .green,.nw .deep{color:var(--blush)}
+.nw .band h2{font-size:clamp(2.3rem,5vw,4.1rem);max-width:17ch;margin-bottom:clamp(28px,3.6vw,52px)}
+.nw .band h3{font-size:1.6rem;margin:1.4em 0 .5em}.nw .txt>h3:first-child{margin-top:0}
+.nw .intro .in,.nw .plain .in{display:grid;grid-template-columns:5fr 6fr;gap:24px clamp(32px,6vw,96px);align-items:start}
+.nw .intro .in{grid-template-columns:1fr 1fr}.nw .intro .in.one{grid-template-columns:1fr}.nw .plain h2{margin:0}
+.nw .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-areas:"a m" "b m";grid-template-rows:auto 1fr;gap:0 clamp(32px,5vw,72px)}
+.nw .row+.row{margin-top:clamp(48px,6vw,84px)}
+.nw .ta{grid-area:a}.nw .tb{grid-area:b;padding-top:1.1em}.nw .med{grid-area:m;display:grid;gap:24px;align-content:start}
+.nw .row.only{grid-template-columns:1fr;grid-template-areas:"m"}
+.nw .med>*{margin:0;border:0;border-radius:30px;background:var(--panel);color:var(--deep);padding:28px 32px;max-width:none}
+.nw figcaption{font:400 15px/1.45 Poppins,sans-serif;color:#5f463e;padding:12px 0 0;margin:0}
+.nw .lh,.nw .demo>p.lh,.nw .hear>p.lh,.nw .leak .lh{font:400 1.45rem/1.15 Caprasimo,"Cooper Black",Poppins,serif;letter-spacing:0;text-transform:none;color:var(--clay);margin:0 0 .5em}
+.nw .demo p,.nw .leak p,.nw .hear p{font-size:16.5px;line-height:1.5}
+.nw .demo label{font-size:16px;margin:12px 0}.nw .demo input[type=range]{accent-color:var(--deep);height:26px}
+.nw .demo output{font:500 15px Poppins,sans-serif;color:var(--clay)}
+.nw .demo select{font:400 16px Poppins,sans-serif;border:2px solid var(--deep);border-radius:24px;padding:8px 14px;background:none;color:var(--deep)}
+.nw .play{font:500 16px/1.2 Poppins,sans-serif;background:var(--deep);color:var(--blush);border:0;border-radius:40px;padding:14px 26px;margin:10px 6px 10px 0;min-height:44px}
+.nw .play.alt{background:none;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
+.nw .small{font-size:15px;color:#5f463e}
+.nw .tones button{border:2px solid var(--deep);border-radius:20px;background:none;font-family:Poppins,sans-serif}.nw .tones strong{font-family:Poppins,sans-serif;color:var(--clay)}
+.nw em.term{color:inherit;font-weight:500;border-bottom:3px dotted currentColor}
+.nw .principles{list-style:none;background:none;border:0;border-radius:0;margin:1.1em 0;padding:0;border-bottom:2px solid}
+.nw .principles li{margin:0;padding:14px 0;border-top:2px solid;line-height:1.5}
+.nw .principles strong{font-weight:500}
+.nw .plain .principles{margin-top:0}
+.nw .steps{padding-left:1.4em}.nw .steps li{margin:10px 0}.nw .steps li::marker{font:400 1em Caprasimo,"Cooper Black",serif;color:inherit}
+.nw .formula{font:400 clamp(1.2rem,2vw,1.6rem)/1.35 Caprasimo,"Cooper Black",Poppins,serif;background:none;color:inherit;padding:0;margin:0 0 1em;border:0}.nw .formula .hl{color:inherit;border-bottom:3px solid}
+.nw .med>table{display:table;width:100%;border-collapse:separate;border-spacing:0;overflow:hidden}.nw .med>.tabw{padding:16px 32px}
+.nw table{margin:0;font-size:17px;color:inherit}.nw th{font:500 16px Poppins,sans-serif;color:inherit;text-transform:none;letter-spacing:0}
+.nw details{background:none;border:0;border-top:2px solid;border-bottom:2px solid;border-radius:0;padding:0;margin:clamp(40px,5vw,64px) 0 0}
+.nw summary{display:flex;justify-content:space-between;align-items:center;list-style:none;padding:18px 0;font:400 clamp(1.4rem,2.2vw,1.9rem)/1.2 Caprasimo,"Cooper Black",Poppins,serif}
+.nw summary::-webkit-details-marker{display:none}
+.nw summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center/100% 3px no-repeat,linear-gradient(currentColor,currentColor) center/3px 100% no-repeat}
+.nw .toc{gap:0 40px;margin:0 0 26px!important}.nw .toc a{color:inherit;font-size:17px;border-bottom:2px solid;padding:10px 0}.nw .toc span{font:400 1.1rem Caprasimo,"Cooper Black",serif;color:inherit}
+.nw .part{font:400 1.5rem/1.2 Caprasimo,"Cooper Black",Poppins,serif;margin:0 0 4px}
+.nw .tk p.dis{font-size:clamp(1.7rem,3.3vw,2.7rem);line-height:1.22;max-width:30ch}.nw .tk .no{font-weight:500}
+.nw .next .dis{display:block;font-size:clamp(2.6rem,6.6vw,5.6rem);line-height:1;text-decoration-thickness:5px;margin:0 0 .5em}.nw .next .more{display:flex;flex-wrap:wrap;gap:10px 34px}
+.nw .ft{background:var(--deep);color:var(--blush);padding:44px 0;font-size:16px;margin:0;border:0}.nw .ft .in{display:flex;flex-wrap:wrap;gap:10px 36px}.nw .ft .in>:first-child{margin-right:auto}
+.nw .deep+.ft{border-top:1px solid #8a5a4c}
+.nw .li{display:grid;grid-template-columns:90px minmax(0,6fr) minmax(0,5fr);gap:12px 32px;align-items:center;border-top:2px solid;padding:26px 0;text-decoration:none}
+.nw .li:last-child{border-bottom:2px solid}.nw .li .n{font:400 3.4rem/1 Caprasimo,"Cooper Black",serif}.nw .li h3{font-size:clamp(1.5rem,2.6vw,2.2rem);margin:0 0 .3em}.nw .li svg{display:block;width:100%;height:84px}.nw .li p{font-size:17px}
+@media(max-width:820px){.nw .htop,.nw .intro .in,.nw .plain .in{grid-template-columns:1fr}.nw .row{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "m" "b";grid-template-rows:auto;gap:28px}.nw .tb{padding:0}.nw .med>*{padding:20px 18px;border-radius:22px}.nw .li{grid-template-columns:56px 1fr}.nw .li svg{grid-column:1/-1;height:60px}}
+.nw header,.nw main,.nw section,.nw nav,.nw footer{border:0;margin:0;max-width:none;box-shadow:none}
+.nw .in{margin-inline:auto}.nw .hero{padding:0}.nw .hero .nav{margin-inline:auto}
+.nw .next{display:block;font:400 18px/1.6 Poppins,"Century Gothic",sans-serif;width:auto}.nw .next .no{font-weight:500}.nw .ft{font-family:Poppins,"Century Gothic",sans-serif;font-size:16px}
+.nw .band{padding:clamp(56px,7vw,92px) 0}
+.nw .med{grid-template-columns:minmax(0,1fr)}.nw .med>*{min-width:0;overflow-x:auto}.nw svg.plot{max-width:460px;margin-inline:auto}
+.nw .li .n{font-family:Caprasimo,"Cooper Black",Poppins,serif}
+.nw table td:first-child,.nw table tbody th{font:500 16px/1.4 Poppins,sans-serif;color:inherit}
+@media(max-width:820px){.nw .demo label{grid-template-columns:86px minmax(0,1fr) 66px;gap:8px}.nw .demo select{min-width:0;max-width:100%}.nw .next .dis{overflow-wrap:anywhere;font-size:2.5rem}}
+@media(max-width:820px){.nw .wave path{stroke-width:8px}.nw .hero h1{font-size:clamp(2.7rem,12.4vw,6rem)}.nw .li svg path{stroke-width:5px}}
+.nw .row.solo{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b"}
+@media(min-width:821px){.nw .row.solo .ta{columns:2;column-gap:clamp(32px,5vw,72px)}.nw .row.solo .ta>*{break-inside:avoid}}
+.nw.sb{display:grid;grid-template-columns:292px minmax(0,1fr)}.nw.sb .col{min-width:0}
+.nw .sd,.nw .mb{background:#FBF4EC;color:var(--deep)}.nw .mb{display:none}
+.nw .sd{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:30px 20px 36px 28px;font-size:15.5px;line-height:1.35}
+.nw.sb{background:#FBF4EC}
+.nw .logo{display:block;font:400 23px/1.2 Caprasimo,"Cooper Black",Poppins,serif;text-decoration:none;margin-bottom:22px}
+.nw.sb nav.next{display:block}.nw .sd nav,.nw .mb nav{display:block;padding:0;border:0}
+.nw .all{display:inline-block;font-weight:500;margin-bottom:6px}
+.nw .pt{display:flex;align-items:center;gap:9px;font:400 1.08rem/1.2 Caprasimo,"Cooper Black",Poppins,serif;margin:18px 0 5px!important}
+.nw .pt a{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none;border-radius:6px}.nw .pt a:hover{text-decoration:underline}.nw .mb .pt a{padding-block:6px}
+.nw .pt i{width:13px;height:13px;border-radius:50%;flex:none}.nw .pt i.blush{background:var(--clay)}
+.nw .sd ul,.nw .mb ul{list-style:none;margin:0;padding:0}
+.nw .ln{display:grid;grid-template-columns:22px 1fr;gap:4px;text-decoration:none;padding:6px 12px 6px 10px;margin-left:-10px;border-radius:18px}.nw .ln b{font-weight:500}
+.nw .ln:hover span{text-decoration:underline}.nw .ln.on{font-weight:500}.nw .ln.on.blush{background:var(--mustard)}
+.nw ul.here{margin:5px 0 8px 15px!important;border-left:2px solid var(--deep)}.nw .here a{display:block;text-decoration:none;padding:5px 0 5px 13px;font-size:14.5px}.nw .here a:hover{text-decoration:underline}
+.nw .mo{display:flex;gap:20px;margin:24px 0 0!important;padding-top:18px;border-top:2px solid var(--deep);font-weight:500}
+.nw.sb .in{width:min(1120px,100% - 96px)}.nw.sb .htop{padding-top:52px;grid-template-columns:8fr 5fr}
+.nw.sb .hero h1{font-size:clamp(3.2rem,6.4vw,5.9rem)}.nw.sb .band h2{font-size:clamp(2.2rem,4vw,3.6rem)}
+.nw.sb .next .dis{font-size:clamp(2.5rem,5vw,4.6rem)}
+@media(max-width:1000px){.nw.sb{display:block}.nw .sd{display:none}.nw .mb{display:block;padding:14px 24px;position:relative}.nw .mb .logo{position:absolute;left:24px;top:22px;margin:0;font-size:20px}
+.nw .mb details{border:0;margin:0}.nw .mb summary{justify-content:flex-end;gap:12px;font:500 15.5px/1.2 Poppins,sans-serif;padding:12px 0;min-height:44px;cursor:pointer}.nw .mb nav{padding:8px 0 12px;font-size:17px;line-height:1.35}.nw .mb .ln{padding-block:9px}.nw .mb .here a{font-size:16px;padding-block:7px}
+.nw.sb .in{width:calc(100% - 48px)}.nw.sb .htop{padding-top:28px}.nw.sb .hero h1{font-size:clamp(2.7rem,12vw,6rem)}}
+@media(max-width:820px){.nw.sb .htop{grid-template-columns:1fr}}
+.nw .sd{max-height:none;overflow:visible}
+.nw .mb details[open]>summary::after{background:linear-gradient(currentColor,currentColor) center/100% 3px no-repeat}
+.nw .formula{white-space:normal;overflow:visible}
+.nw.sb .plain h2{font-size:clamp(2.1rem,3.4vw,3.05rem)}
+.nw .sd{position:sticky;top:0;max-height:100vh;max-height:100dvh;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.nw .here a.now{font-weight:500;box-shadow:inset 4px 0 0 var(--deep)}
+.nw a:focus-visible,.nw button:focus-visible,.nw summary:focus-visible,.nw input:focus-visible,.nw select:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;z-index:20;background:var(--deep);color:var(--blush);padding:12px 20px;font:500 16px Poppins,sans-serif}.skip:focus{left:0}
+.nw .play{cursor:pointer}.nw .play:hover{background:var(--clay);color:#fff;box-shadow:none}
+@media(max-width:1000px){html{scroll-padding-top:74px}.nw .mb{position:sticky;top:0;z-index:10;max-height:100vh;max-height:100dvh;overflow-y:auto}.nw .mb .logo{z-index:1}}
+.lz{font-family:Poppins,"Century Gothic",sans-serif}
+.nw section[id]{scroll-margin-top:0}
+@media(min-width:1001px) and (max-width:1250px){.nw.sb .row{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "m" "b";grid-template-rows:auto;gap:28px}.nw.sb .tb{padding:0}.nw.sb .med{max-width:760px}}
+.nw .formula .hl{white-space:nowrap}
+
+.nw .demo select{-webkit-appearance:none;appearance:none;padding-right:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%2334150F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 18px center/13px auto;cursor:pointer}
+.nw .demo label>select{grid-column:2/-1}.nw .demo label>select+:empty{display:none}@media(min-width:821px){.nw .demo label>select{max-width:310px;width:100%}}
+.nw .cf{align-items:start}.nw .cf .ta h3{margin-top:0}.nw .cf .formula{margin:.2em 0 .7em;font-size:clamp(1.1rem,1.5vw,1.3rem)}.nw .cf .formula .hl{display:inline-block;margin-left:.5em}
+.nw .cf .cl{font-weight:500;font-size:16px}
+.nw .cc label{display:grid;grid-template-columns:132px minmax(0,1fr) 92px;gap:12px;align-items:center;margin:10px 0}
+.nw .cc label span{line-height:1.25}.nw .cc output{text-align:right;white-space:nowrap}
+.nw .cc input[type=range]{width:100%;min-width:0;cursor:pointer;touch-action:pan-y}
+.nw .cc .c-say{margin:14px 0 0;padding-top:14px;border-top:2px solid var(--deep);font-size:17px;min-height:3.1em;max-width:none}
+.nw .cc .c-say b{font-weight:500;color:var(--clay)}
+.nw .az{display:flex;flex-wrap:wrap;gap:6px;max-width:none;margin:0 0 clamp(28px,4vw,48px)}
+.nw .az a{display:grid;place-items:center;min-width:44px;min-height:44px;border:2px solid;border-radius:22px;text-decoration:none;font:400 1.15rem/1 Caprasimo,"Cooper Black",Poppins,serif}
+.nw .az a:hover{background:var(--deep);color:var(--blush);border-color:var(--deep)}
+.nw .wg{display:grid;grid-template-columns:90px minmax(0,1fr);gap:0 24px;border-top:2px solid;padding:22px 0 10px;scroll-margin-top:12px}
+.nw .wg h3{font-size:3rem;line-height:1;margin:0}
+.nw .wg dl{margin:0}.nw .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:4px 28px;padding:0 0 18px}
+.nw .w dt{font-weight:500}.nw .w dd{margin:0;max-width:62ch;line-height:1.5}.nw .w dd a{white-space:nowrap;font-weight:500;font-size:16px}
+.nw .pt a[aria-current]{background:var(--mustard);border-radius:18px;padding:6px 12px 6px 10px;margin-left:-10px}
+@media(max-width:1000px){.nw .wg{scroll-margin-top:84px}}
+@media(max-width:820px){.nw .cc label{grid-template-columns:104px minmax(0,1fr) 78px;gap:8px}.nw .wg{grid-template-columns:1fr;gap:10px}.nw .wg h3{font-size:2.4rem}.nw .w{grid-template-columns:1fr;gap:2px}.nw .cf .formula .hl{margin-left:0;display:block;width:max-content;margin-top:.3em}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#lesson">Skip to the cheat sheet</a>
+<div class="nw sb"><aside class="sd"><a class="logo" href="index.html">Hands on Tone</a><nav aria-label="Lessons"><a class="all" href="lessons.html">All the lessons</a><p class="pt"><a href="lesson-1-follow-a-sound.html"><i class="blush"></i>Start</a></p><ul><li><a class="ln" href="lesson-1-follow-a-sound.html"><b>1</b><span>Follow a sound</span></a></li></ul><p class="pt"><a href="lesson-2-voltage-current-resistance.html"><i class="pool"></i>Electricity</a></p><ul><li><a class="ln" href="lesson-2-voltage-current-resistance.html"><b>2</b><span>Voltage, current and resistance</span></a></li><li><a class="ln" href="lesson-3-power-loops-ground.html"><b>3</b><span>Power, loops and ground</span></a></li><li><a class="ln" href="lesson-4-sound-becomes-signal.html"><b>4</b><span>How sound becomes a signal</span></a></li></ul><p class="pt"><a href="lesson-5-sharing-voltage.html"><i class="pink"></i>Shaping a signal</a></p><ul><li><a class="ln" href="lesson-5-sharing-voltage.html"><b>5</b><span>Sharing voltage</span></a></li><li><a class="ln" href="lesson-6-levels-decibels.html"><b>6</b><span>Levels and decibels</span></a></li><li><a class="ln" href="lesson-7-filters.html"><b>7</b><span>Capacitors, inductors and filters</span></a></li><li><a class="ln" href="lesson-8-resonance.html"><b>8</b><span>Resonance</span></a></li><li><a class="ln" href="lesson-9-inside-a-guitar.html"><b>9</b><span>Inside a guitar</span></a></li></ul><p class="pt"><a href="lesson-10-transformers.html"><i class="green"></i>Making it bigger</a></p><ul><li><a class="ln" href="lesson-10-transformers.html"><b>10</b><span>Transformers and balanced cables</span></a></li><li><a class="ln" href="lesson-11-amplifying.html"><b>11</b><span>Tubes, transistors and amplifying</span></a></li><li><a class="ln" href="lesson-12-saturation.html"><b>12</b><span>Saturation and harmonics</span></a></li></ul><p class="pt"><a href="lesson-13-compressors.html"><i class="mustard"></i>Controlling the level</a></p><ul><li><a class="ln" href="lesson-13-compressors.html"><b>13</b><span>Compressors</span></a></li></ul><p class="pt"><a href="lesson-14-into-the-computer.html"><i class="pool"></i>Recording</a></p><ul><li><a class="ln" href="lesson-14-into-the-computer.html"><b>14</b><span>Into the computer</span></a></li></ul><p class="pt"><a href="cheat-sheet.html" aria-current="page"><i class="deep"></i>Cheat sheet</a></p><ul class="here"><li><a href="#electricity">Electricity formulas</a></li><li><a href="#tone">Tone formulas</a></li><li><a href="#levels">Level formulas</a></li><li><a href="#words">Words</a></li></ul></nav><p class="mo"><a href="rack.html">The rack</a><a href="the-lagoon.html">The Lagoon</a></p></aside><div class="mb"><a class="logo" href="index.html">Hands on Tone</a><details><summary>Cheat sheet</summary><nav aria-label="Lessons menu"><a class="all" href="lessons.html">All the lessons</a><p class="pt"><a href="lesson-1-follow-a-sound.html"><i class="blush"></i>Start</a></p><ul><li><a class="ln" href="lesson-1-follow-a-sound.html"><b>1</b><span>Follow a sound</span></a></li></ul><p class="pt"><a href="lesson-2-voltage-current-resistance.html"><i class="pool"></i>Electricity</a></p><ul><li><a class="ln" href="lesson-2-voltage-current-resistance.html"><b>2</b><span>Voltage, current and resistance</span></a></li><li><a class="ln" href="lesson-3-power-loops-ground.html"><b>3</b><span>Power, loops and ground</span></a></li><li><a class="ln" href="lesson-4-sound-becomes-signal.html"><b>4</b><span>How sound becomes a signal</span></a></li></ul><p class="pt"><a href="lesson-5-sharing-voltage.html"><i class="pink"></i>Shaping a signal</a></p><ul><li><a class="ln" href="lesson-5-sharing-voltage.html"><b>5</b><span>Sharing voltage</span></a></li><li><a class="ln" href="lesson-6-levels-decibels.html"><b>6</b><span>Levels and decibels</span></a></li><li><a class="ln" href="lesson-7-filters.html"><b>7</b><span>Capacitors, inductors and filters</span></a></li><li><a class="ln" href="lesson-8-resonance.html"><b>8</b><span>Resonance</span></a></li><li><a class="ln" href="lesson-9-inside-a-guitar.html"><b>9</b><span>Inside a guitar</span></a></li></ul><p class="pt"><a href="lesson-10-transformers.html"><i class="green"></i>Making it bigger</a></p><ul><li><a class="ln" href="lesson-10-transformers.html"><b>10</b><span>Transformers and balanced cables</span></a></li><li><a class="ln" href="lesson-11-amplifying.html"><b>11</b><span>Tubes, transistors and amplifying</span></a></li><li><a class="ln" href="lesson-12-saturation.html"><b>12</b><span>Saturation and harmonics</span></a></li></ul><p class="pt"><a href="lesson-13-compressors.html"><i class="mustard"></i>Controlling the level</a></p><ul><li><a class="ln" href="lesson-13-compressors.html"><b>13</b><span>Compressors</span></a></li></ul><p class="pt"><a href="lesson-14-into-the-computer.html"><i class="pool"></i>Recording</a></p><ul><li><a class="ln" href="lesson-14-into-the-computer.html"><b>14</b><span>Into the computer</span></a></li></ul><p class="pt"><a href="cheat-sheet.html" aria-current="page"><i class="deep"></i>Cheat sheet</a></p><ul class="here"><li><a href="#electricity">Electricity formulas</a></li><li><a href="#tone">Tone formulas</a></li><li><a href="#levels">Level formulas</a></li><li><a href="#words">Words</a></li></ul><p class="mo"><a href="rack.html">The rack</a><a href="the-lagoon.html">The Lagoon</a></p></nav></details></div><div class="col"><header class="hero green"><div class="htop in"><div><p class="no">Formulas and words</p><h1>Cheat sheet</h1></div><p class="big">The formulas from the lessons with sliders to try, and what the words mean.</p></div><svg class="wave" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 130L2 127L4 125L6 123L8 120L10 118L12 117L14 115L16 114L18 114L20 113L22 114L24 114L26 115L28 117L30 118L32 120L34 122L36 125L38 127L40 130L42 133L44 135L46 138L48 140L50 142L52 144L54 145L56 146L58 147L60 147L62 147L64 146L66 145L68 144L70 142L72 140L74 138L76 135L78 133L80 130L82 127L84 125L86 122L88 120L90 118L92 116L94 115L96 114L98 113L100 113L102 113L104 113L106 115L108 116L110 118L112 120L114 122L116 125L118 127L120 130L122 133L124 135L126 138L128 140L130 143L132 144L134 146L136 147L138 148L140 148L142 148L144 147L146 146L148 145L150 143L152 141L154 138L156 136L158 133L160 130L162 127L164 124L166 122L168 119L170 117L172 115L174 114L176 113L178 112L180 112L182 112L184 112L186 113L188 115L190 117L192 119L194 122L196 124L198 127L200 130L202 133L204 136L206 139L208 141L210 143L212 145L214 147L216 148L218 149L220 149L222 149L224 148L226 147L228 146L230 144L232 141L234 139L236 136L238 133L240 130L242 127L244 124L246 121L248 118L250 116L252 114L254 112L256 111L258 110L260 110L262 110L264 111L266 112L268 114L270 116L272 118L274 121L276 124L278 127L280 130L282 133L284 136L286 140L288 142L290 145L292 147L294 149L296 150L298 151L300 151L302 151L304 150L306 149L308 148L310 145L312 143L314 140L316 137L318 133L320 130L322 127L324 123L326 120L328 117L330 114L332 112L334 110L336 108L338 107L340 107L342 107L344 108L346 109L348 111L350 113L352 116L354 119L356 123L358 126L360 130L362 134L364 137L366 141L368 144L370 147L372 150L374 152L376 154L378 155L380 155L382 155L384 154L386 153L388 151L390 148L392 145L394 142L396 138L398 134L400 130L402 126L404 122L406 118L408 114L410 111L412 108L414 106L416 104L418 103L420 102L422 102L424 103L426 105L428 107L430 110L432 113L434 117L436 121L438 125L440 130L442 135L444 139L446 144L448 148L450 152L452 155L454 158L456 160L458 161L460 162L462 161L464 160L466 159L468 156L470 153L472 149L474 145L476 140L478 135L480 130L482 125L484 119L486 114L488 109L490 105L492 101L494 98L496 96L498 94L500 93L502 93L504 94L506 96L508 99L510 103L512 107L514 112L516 118L518 124L520 130L522 136L524 143L526 149L528 155L530 160L532 165L534 168L536 171L538 173L540 174L542 174L544 173L546 171L548 167L550 163L552 158L554 152L556 145L558 138L560 130L562 122L564 114L566 107L568 100L570 93L572 87L574 82L576 79L578 76L580 75L582 75L584 76L586 79L588 83L590 89L592 95L594 103L596 111L598 120L600 130L602 140L604 150L606 159L608 168L610 177L612 184L614 190L616 195L618 199L620 200L622 200L624 198L626 195L628 190L630 183L632 174L634 165L636 154L638 142L640 130L642 117L644 105L646 93L648 81L650 71L652 62L654 54L656 48L658 44L660 42L662 42L664 45L666 49L668 56L670 65L672 75L674 87L676 101L678 115L680 130L682 145L684 160L686 175L688 188L690 200L692 211L694 220L696 226L698 230L700 232L702 231L704 228L706 222L708 214L710 203L712 191L714 177L716 162L718 146L720 130L722 114L724 98L726 83L728 69L730 57L732 46L734 38L736 32L738 29L740 28L742 30L744 34L746 40L748 49L750 60L752 72L754 85L756 100L758 115L760 130L762 145L764 159L766 173L768 185L770 195L772 204L774 211L776 215L778 218L780 218L782 216L784 212L786 206L788 198L790 189L792 179L794 167L796 155L798 143L800 130L802 118L804 106L806 95L808 86L810 77L812 70L814 65L816 62L818 60L820 60L822 61L824 65L826 70L828 76L830 83L832 92L834 101L836 110L838 120L840 130L842 140L844 149L846 157L848 165L850 171L852 177L854 181L856 184L858 185L860 185L862 184L864 181L866 178L868 173L870 167L872 160L874 153L876 146L878 138L880 130L882 122L884 115L886 108L888 102L890 97L892 93L894 89L896 87L898 86L900 86L902 87L904 89L906 92L908 95L910 100L912 105L914 111L916 117L918 124L920 130L922 136L924 142L926 148L928 153L930 157L932 161L934 164L936 166L938 167L940 167L942 166L944 164L946 162L948 159L950 155L952 151L954 146L956 141L958 135L960 130L962 125L964 120L966 115L968 111L970 107L972 104L974 101L976 100L978 99L980 98L982 99L984 100L986 102L988 105L990 108L992 112L994 116L996 121L998 125L1000 130L1002 135L1004 139L1006 143L1008 147L1010 150L1012 153L1014 155L1016 157L1018 158L1020 158L1022 157L1024 156L1026 154L1028 152L1030 149L1032 146L1034 142L1036 138L1038 134L1040 130L1042 126L1044 122L1046 118L1048 115L1050 112L1052 109L1054 107L1056 106L1058 105L1060 105L1062 105L1064 106L1066 108L1068 110L1070 113L1072 116L1074 119L1076 123L1078 126L1080 130L1082 134L1084 137L1086 141L1088 144L1090 147L1092 149L1094 151L1096 152L1098 153L1100 153L1102 153L1104 152L1106 150L1108 148L1110 146L1112 143L1114 140L1116 137L1118 133L1120 130L1122 127L1124 123L1126 120L1128 117L1130 115L1132 112L1134 111L1136 110L1138 109L1140 109L1142 109L1144 110L1146 111L1148 113L1150 115L1152 118L1154 120L1156 124L1158 127L1160 130L1162 133L1164 136L1166 139L1168 142L1170 144L1172 146L1174 148L1176 149L1178 150L1180 150L1182 150L1184 149L1186 148L1188 146L1190 144L1192 142L1194 139L1196 136L1198 133L1200 130L1202 127L1204 124L1206 121L1208 119L1210 116L1212 114L1214 113L1216 112L1218 111L1220 111L1222 111L1224 112L1226 113L1228 115L1230 117L1232 119L1234 121L1236 124L1238 127L1240 130L1242 133L1244 136L1246 138L1248 141L1250 143L1252 145L1254 147L1256 148L1258 148L1260 148L1262 148L1264 147L1266 146L1268 145L1270 143L1272 141L1274 138L1276 136L1278 133L1280 130L1282 127L1284 124L1286 122L1288 119L1290 117L1292 115L1294 114L1296 113L1298 112L1300 112L1302 112L1304 113L1306 114L1308 116L1310 117L1312 120L1314 122L1316 125L1318 127L1320 130L1322 133L1324 135L1326 138L1328 140L1330 142L1332 144L1334 145L1336 147L1338 147L1340 147L1342 147L1344 146L1346 145L1348 144L1350 142L1352 140L1354 138L1356 135L1358 133L1360 130L1362 127L1364 125L1366 122L1368 120L1370 118L1372 116L1374 115L1376 114L1378 113L1380 113L1382 113L1384 114L1386 115L1388 116L1390 118L1392 120L1394 122L1396 125L1398 127L1400 130L1402 133L1404 135L1406 138L1408 140L1410 142L1412 143L1414 145L1416 146L1418 146L1420 147L1422 146L1424 146L1426 145L1428 143L1430 142L1432 140L1434 137L1436 135L1438 133L1440 130" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></header><main id="lesson"><section class="band intro blush"><div class="in one"><p>I've put the formulas first, each with a few sliders. Move one and the others follow. After that are the words from the lessons, in A to Z order. Every one links back to the lesson that explains it.</p></div></section>
+<section class="band blush" id="electricity"><div class="in"><h2>Electricity formulas</h2><div class="row cf"><div class="ta txt"><h3>Ohm's law</h3><div class="formula">current = voltage ÷ resistance <span class="hl">I = V ÷ R</span></div><p>Push harder and more flows. Squeeze tighter and less flows.</p><p class="cl"><a href="lesson-2-voltage-current-resistance.html#current">Lesson 2: Current and resistance</a></p></div><div class="med"><div class="demo cc" id="c-ohm" data-calc="ohm"><p class="lh">Try it</p><label><span>Voltage</span><input type="range" data-k="v" min="0" max="200" step="1"><output></output></label><label><span>Resistance</span><input type="range" data-k="r" min="0" max="200" step="1"><output></output></label><label><span>Current</span><input type="range" data-k="i" min="0" max="200" step="1"><output></output></label><p class="c-say" aria-live="polite"></p></div></div></div><div class="row cf"><div class="ta txt"><h3>Power</h3><div class="formula">power = voltage × current <span class="hl">P = V × I</span></div><p>How much energy gets used each second, in watts.</p><p class="cl"><a href="lesson-3-power-loops-ground.html#power">Lesson 3: Power is energy per second</a></p></div><div class="med"><div class="demo cc" id="c-power" data-calc="power"><p class="lh">Try it</p><label><span>Voltage</span><input type="range" data-k="v" min="0" max="200" step="1"><output></output></label><label><span>Current</span><input type="range" data-k="i" min="0" max="200" step="1"><output></output></label><label><span>Power</span><input type="range" data-k="p" min="0" max="200" step="1"><output></output></label><p class="c-say" aria-live="polite"></p></div></div></div><div class="row cf"><div class="ta txt"><h3>Heat in one part</h3><div class="formula">heat = current × current × resistance <span class="hl">P = I² × R</span></div><p>How much of the power turns into heat in one part. Double the current and you get four times the heat.</p><p class="cl"><a href="lesson-3-power-loops-ground.html#power">Lesson 3: Power is energy per second</a></p></div><div class="med"><div class="demo cc" id="c-heat" data-calc="heat"><p class="lh">Try it</p><label><span>Current</span><input type="range" data-k="i" min="0" max="200" step="1"><output></output></label><label><span>Resistance</span><input type="range" data-k="r" min="0" max="200" step="1"><output></output></label><label><span>Heat</span><input type="range" data-k="p" min="0" max="200" step="1"><output></output></label><p class="c-say" aria-live="polite"></p></div></div></div><div class="row cf"><div class="ta txt"><h3>Voltage divider</h3><div class="formula">output = input × bottom ÷ (top + bottom)</div><p>Two resistors share a voltage, and the bigger one gets the bigger share. The output is the share across the bottom one.</p><p class="cl"><a href="lesson-5-sharing-voltage.html#divider">Lesson 5: Two resistors share the push</a></p></div><div class="med"><div class="demo cc" id="c-div" data-calc="div"><p class="lh">Try it</p><label><span>Input</span><input type="range" data-k="vin" min="0" max="200" step="1"><output></output></label><label><span>Top resistor</span><input type="range" data-k="top" min="0" max="200" step="1"><output></output></label><label><span>Bottom resistor</span><input type="range" data-k="bot" min="0" max="200" step="1"><output></output></label><label><span>Output</span><input type="range" data-k="out" min="0" max="200" step="1"><output></output></label><p class="c-say" aria-live="polite"></p></div></div></div></div></section>
+<section class="band pool" id="tone"><div class="in"><h2>Tone formulas</h2><div class="row cf"><div class="ta txt"><h3>Filter cutoff</h3><div class="formula">cutoff = 1 ÷ (2 × π × R × C)</div><p>Where a resistor and a capacitor have turned the sound down by 3 dB. A bigger resistor or a bigger capacitor moves it lower.</p><p class="cl"><a href="lesson-7-filters.html#filter">Lesson 7: Making a filter</a></p></div><div class="med"><div class="demo cc" id="c-cut" data-calc="cut"><p class="lh">Try it</p><label><span>Resistor</span><input type="range" data-k="r" min="0" max="200" step="1"><output></output></label><label><span>Capacitor</span><input type="range" data-k="c" min="0" max="200" step="1"><output></output></label><label><span>Cutoff</span><input type="range" data-k="f" min="0" max="200" step="1"><output></output></label><p class="c-say" aria-live="polite"></p></div></div></div><div class="row cf"><div class="ta txt"><h3>Resonance</h3><div class="formula">frequency = 1 ÷ (2 × π × √(L × C))</div><p>Where a coil and a capacitor build up, which is where an EQ's bump sits. You need four times the capacitance to halve the frequency.</p><p class="cl"><a href="lesson-8-resonance.html#knobs">Lesson 8: Two things you can change</a></p></div><div class="med"><div class="demo cc" id="c-res" data-calc="res"><p class="lh">Try it</p><label><span>Coil</span><input type="range" data-k="l" min="0" max="200" step="1"><output></output></label><label><span>Capacitor</span><input type="range" data-k="c" min="0" max="200" step="1"><output></output></label><label><span>Frequency</span><input type="range" data-k="f" min="0" max="200" step="1"><output></output></label><p class="c-say" aria-live="polite"></p></div></div></div><div class="row cf"><div class="ta txt"><h3>Transformer turns</h3><div class="formula">voltage × n &nbsp; current ÷ n &nbsp; impedance × n²</div><p>n is the number of turns on the second coil divided by the first. Double it and the voltage doubles, but the load the mic sees drops to a quarter.</p><p class="cl"><a href="lesson-10-transformers.html#why">Lesson 10: What it’s for</a></p></div><div class="med"><div class="demo cc" id="c-trf" data-calc="trf"><p class="lh">Try it</p><label><span>Turns, n</span><input type="range" data-k="n" min="0" max="200" step="1"><output></output></label><label><span>Voltage in</span><input type="range" data-k="v" min="0" max="200" step="1"><output></output></label><label><span>Voltage out</span><input type="range" data-k="vo" min="0" max="200" step="1"><output></output></label><label><span>Load after it</span><input type="range" data-k="z" min="0" max="200" step="1"><output></output></label><label><span>Load the mic sees</span><input type="range" data-k="zs" min="0" max="200" step="1"><output></output></label><p class="c-say" aria-live="polite"></p></div></div></div></div></section>
+<section class="band mustard" id="levels"><div class="in"><h2>Level formulas</h2><div class="row cf"><div class="ta txt"><h3>Decibels</h3><div class="formula">dB = 20 × log(new voltage ÷ old voltage)</div><p>How much bigger or smaller one level is than another. 6 dB is about double the voltage and 20 dB is ten times.</p><p class="cl"><a href="lesson-6-levels-decibels.html#ratio">Lesson 6: A decibel compares two things</a></p></div><div class="med"><div class="demo cc" id="c-db" data-calc="db"><p class="lh">Try it</p><label><span>Times bigger</span><input type="range" data-k="x" min="0" max="200" step="1"><output></output></label><label><span>Decibels</span><input type="range" data-k="db" min="0" max="200" step="1"><output></output></label><p class="c-say" aria-live="polite"></p></div></div></div><div class="row cf"><div class="ta txt"><h3>Compressor ratio</h3><div class="formula">dB over, coming out = dB over, going in ÷ ratio</div><p>Only the part that's over the threshold gets divided. Anything under it comes out the way it went in.</p><p class="cl"><a href="lesson-13-compressors.html#how-hard">Lesson 13: Ratio is how much it turns down</a></p></div><div class="med"><div class="demo cc" id="c-rat" data-calc="rat"><p class="lh">Try it</p><label><span>Goes over by</span><input type="range" data-k="over" min="0" max="200" step="1"><output></output></label><label><span>Ratio</span><input type="range" data-k="ratio" min="0" max="200" step="1"><output></output></label><label><span>Comes out over</span><input type="range" data-k="out" min="0" max="200" step="1"><output></output></label><p class="c-say" aria-live="polite"></p></div></div></div><div class="row cf"><div class="ta txt"><h3>Cable level to computer level</h3><div class="formula">dBFS = dBu − 24</div><p>On the Cranborne 500R8 in my rack, +24 dBu in the cable is 0 dBFS in the computer. Other converters use a different number.</p><p class="cl"><a href="lesson-14-into-the-computer.html#ceiling">Lesson 14: A hard limit</a></p></div><div class="med"><div class="demo cc" id="c-dbu" data-calc="dbu"><p class="lh">Try it</p><label><span>In the cable</span><input type="range" data-k="dbu" min="0" max="200" step="1"><output></output></label><label><span>In the computer</span><input type="range" data-k="dbfs" min="0" max="200" step="1"><output></output></label><p class="c-say" aria-live="polite"></p></div></div></div><div class="row cf"><div class="ta txt"><h3>Sample rate</h3><div class="formula">highest note = a bit under sample rate ÷ 2</div><p>A converter needs a bit more than two measurements for every cycle, so it can capture notes up to nearly half the sample rate.</p><p class="cl"><a href="lesson-14-into-the-computer.html#converter">Lesson 14: Measuring very fast</a></p></div><div class="med"><div class="demo cc" id="c-smp" data-calc="smp"><p class="lh">Try it</p><label><span>Sample rate</span><input type="range" data-k="sr" min="0" max="200" step="1"><output></output></label><p class="c-say" aria-live="polite"></p></div></div></div></div></section>
+<section class="band pink" id="words"><div class="in"><h2>Words</h2><p class="az" aria-label="Jump to a letter"><a href="#w-a">A</a><a href="#w-b">B</a><a href="#w-c">C</a><a href="#w-d">D</a><a href="#w-e">E</a><a href="#w-f">F</a><a href="#w-g">G</a><a href="#w-h">H</a><a href="#w-i">I</a><a href="#w-l">L</a><a href="#w-m">M</a><a href="#w-n">N</a><a href="#w-o">O</a><a href="#w-p">P</a><a href="#w-q">Q</a><a href="#w-r">R</a><a href="#w-s">S</a><a href="#w-t">T</a><a href="#w-u">U</a><a href="#w-v">V</a><a href="#w-w">W</a></p><div class="wg" id="w-a"><h3>A</h3><dl><div class="w"><dt>AC</dt><dd>Alternating current. It’s current that goes back and forth instead of one way. The power in your wall is AC, and so is an audio signal. <a href="lesson-4-sound-becomes-signal.html#acdc">Lesson 4</a></dd></div><div class="w"><dt>AD/DA converter</dt><dd>The box between the gear and the computer. AD is analogue to digital: on the way in, it turns the electrical signal into numbers. DA is digital to analogue: on the way out, it turns the numbers back into an electrical signal for the speakers. <a href="lesson-14-into-the-computer.html#converter">Lesson 14</a></dd></div><div class="w"><dt>Amp (A)</dt><dd>The unit of current. Also short for amplifier. <a href="lesson-2-voltage-current-resistance.html#current">Lesson 2</a></dd></div><div class="w"><dt>Analogue</dt><dd>A signal that is a smooth, changing voltage, like the one in a mic cable. <a href="lesson-14-into-the-computer.html#converter">Lesson 14</a></dd></div><div class="w"><dt>Attack</dt><dd>How long a compressor takes to turn the signal down once it goes over the threshold. With a slow attack, the front of the sound gets through first. <a href="lesson-13-compressors.html#attack">Lesson 13</a></dd></div></dl></div><div class="wg" id="w-b"><h3>B</h3><dl><div class="w"><dt>Balanced</dt><dd>A connection with two signal wires, one carrying the signal upside down. The input flips that one back and adds them, so the signal adds up and any interference picked up on the way cancels. <a href="lesson-10-transformers.html#balanced">Lesson 10</a></dd></div><div class="w"><dt>Bandwidth</dt><dd>How wide an EQ's bump is. Q measures the same thing the other way round, so a high Q is a narrow bump. <a href="lesson-8-resonance.html#knobs">Lesson 8</a></dd></div><div class="w"><dt>Bell</dt><dd>The bump shape an EQ makes when it turns up the frequencies around one point. <a href="lesson-8-resonance.html#swing">Lesson 8</a></dd></div><div class="w"><dt>Bias</dt><dd>The resting point of a tube or transistor. It sits partly open when nothing is playing, so the signal can open or close it from there. <a href="lesson-11-amplifying.html#bias">Lesson 11</a></dd></div><div class="w"><dt>Bit depth</dt><dd>How finely a converter measures. More bits means less noise underneath. <a href="lesson-14-into-the-computer.html#converter">Lesson 14</a></dd></div></dl></div><div class="wg" id="w-c"><h3>C</h3><dl><div class="w"><dt>Capacitor</dt><dd>A part that stores a bit of charge. Inside are two metal plates with a thin gap between them. High notes get through it easily and low notes don't. <a href="lesson-7-filters.html#capacitor">Lesson 7</a></dd></div><div class="w"><dt>Cathode</dt><dd>The heated piece of metal inside a tube that gives off electrons. <a href="lesson-11-amplifying.html#valve">Lesson 11</a></dd></div><div class="w"><dt>Charge</dt><dd>What moves in a wire. In a copper wire it’s carried by electrons. <a href="lesson-1-follow-a-sound.html#cable">Lesson 1</a></dd></div><div class="w"><dt>Class A</dt><dd>An amplifier stage left open far enough that it never shuts. It runs warm, because current flows even in silence. <a href="lesson-11-amplifying.html#bias">Lesson 11</a></dd></div><div class="w"><dt>Class AB</dt><dd>Two tubes or transistors sharing the work. When it’s quiet both are working, and as it gets louder each one rests while the other works. It wastes less power than Class A. <a href="lesson-11-amplifying.html#pushpull">Lesson 11</a></dd></div><div class="w"><dt>Clipping</dt><dd>What happens when a signal asks for more than a circuit's power supply can give. The top of the wave gets cut off flat. <a href="lesson-11-amplifying.html#headroom">Lesson 11</a></dd></div><div class="w"><dt>Compressor</dt><dd>A box that turns the loud bits down, so the loud and quiet parts are closer together. <a href="lesson-13-compressors.html#threshold">Lesson 13</a></dd></div><div class="w"><dt>Current</dt><dd>The flow. It’s how much charge goes past each second, and it’s measured in amps (A). <a href="lesson-2-voltage-current-resistance.html#current">Lesson 2</a></dd></div><div class="w"><dt>Cutoff</dt><dd>The point where a filter has turned the level down by 3 dB. <a href="lesson-7-filters.html#filter">Lesson 7</a></dd></div></dl></div><div class="wg" id="w-d"><h3>D</h3><dl><div class="w"><dt>dBFS</dt><dd>Decibels for digital level. 0 is the loudest level the system can store, so everything else is a minus number. <a href="lesson-14-into-the-computer.html#ceiling">Lesson 14</a></dd></div><div class="w"><dt>dBu</dt><dd>Decibels for voltage in a cable. Zero is 0.775 volts, and studio gear usually runs around +4 dBu. <a href="lesson-6-levels-decibels.html#dbu">Lesson 6</a></dd></div><div class="w"><dt>DC</dt><dd>Direct current. It’s current that goes one way round a loop, like the current from a battery. <a href="lesson-4-sound-becomes-signal.html#acdc">Lesson 4</a></dd></div><div class="w"><dt>Decibel (dB)</dt><dd>A way to say how much bigger or smaller one level is than another. 0 dB means no change, plus is up and minus is down. <a href="lesson-6-levels-decibels.html#ratio">Lesson 6</a></dd></div><div class="w"><dt>Diaphragm</dt><dd>The thin skin in a microphone that the air moves. <a href="lesson-4-sound-becomes-signal.html#mic">Lesson 4</a></dd></div><div class="w"><dt>Digital</dt><dd>Sound stored as a list of numbers instead of a changing voltage. <a href="lesson-14-into-the-computer.html#converter">Lesson 14</a></dd></div><div class="w"><dt>Diode</dt><dd>A part that lets current through in one direction only, once there is enough voltage to push it open. It works like a one-way valve. <a href="lesson-12-saturation.html#iron">Lesson 12</a></dd></div></dl></div><div class="wg" id="w-e"><h3>E</h3><dl><div class="w"><dt>Electrons</dt><dd>The tiny particles that carry charge in a wire. The wire is already full of them. <a href="lesson-1-follow-a-sound.html#cable">Lesson 1</a></dd></div><div class="w"><dt>EQ</dt><dd>Short for equaliser. It turns parts of the sound up or down, like the lows or the highs. <a href="lesson-8-resonance.html#eqs">Lesson 8</a></dd></div></dl></div><div class="wg" id="w-f"><h3>F</h3><dl><div class="w"><dt>Filter</dt><dd>A circuit that lets some frequencies through and holds others back. <a href="lesson-7-filters.html#filter">Lesson 7</a></dd></div><div class="w"><dt>Frequency</dt><dd>The number of cycles each second, measured in hertz (Hz). A higher frequency is a higher note. <a href="lesson-4-sound-becomes-signal.html#frequency">Lesson 4</a></dd></div></dl></div><div class="wg" id="w-g"><h3>G</h3><dl><div class="w"><dt>Gain</dt><dd>How much bigger an amplifier makes the signal. <a href="lesson-11-amplifying.html#valve">Lesson 11</a></dd></div><div class="w"><dt>Grid</dt><dd>The wire between the cathode and the plate in a tube. The signal goes on the grid, and it lets more or fewer electrons past. <a href="lesson-11-amplifying.html#valve">Lesson 11</a></dd></div><div class="w"><dt>Ground</dt><dd>The point in a circuit that gets called 0 volts. The other voltages are measured from it, and it’s usually the path the current takes back. <a href="lesson-3-power-loops-ground.html#ground">Lesson 3</a></dd></div></dl></div><div class="wg" id="w-h"><h3>H</h3><dl><div class="w"><dt>Harmonics</dt><dd>Extra tones at 2, 3, 4 times the frequency of a note, and so on. Change the shape of a wave and you change its harmonics. <a href="lesson-12-saturation.html#harmonics">Lesson 12</a></dd></div><div class="w"><dt>Headroom</dt><dd>The space between your normal level and the point where it clips. <a href="lesson-11-amplifying.html#headroom">Lesson 11</a></dd></div><div class="w"><dt>Hertz (Hz)</dt><dd>The unit of frequency. One hertz is one cycle each second. <a href="lesson-4-sound-becomes-signal.html#frequency">Lesson 4</a></dd></div><div class="w"><dt>High-pass filter</dt><dd>A filter that lets the highs through and holds back the lows. It’s the switch on a mic or preamp that gets rid of rumble. <a href="lesson-7-filters.html#filter">Lesson 7</a></dd></div><div class="w"><dt>Hysteresis</dt><dd>When you stop pushing a piece of iron, some of the magnetism stays behind. So where it’s now depends on where it has just been. <a href="lesson-12-saturation.html#iron">Lesson 12</a></dd></div></dl></div><div class="wg" id="w-i"><h3>I</h3><dl><div class="w"><dt>Impedance</dt><dd>The same idea as resistance, and also measured in ohms, but for signals that go back and forth. It can change with frequency. <a href="lesson-5-sharing-voltage.html#impedance">Lesson 5</a></dd></div><div class="w"><dt>Inductor</dt><dd>A coil of wire, often wound round a piece of iron. It resists any change in the current, so low notes get through easily and high notes don't. <a href="lesson-7-filters.html#inductor">Lesson 7</a></dd></div><div class="w"><dt>Instrument level</dt><dd>The size of signal that comes straight out of a guitar or bass. It sits between mic level and line level. <a href="lesson-6-levels-decibels.html#levels">Lesson 6</a></dd></div></dl></div><div class="wg" id="w-l"><h3>L</h3><dl><div class="w"><dt>Line level</dt><dd>The size of signal that studio gear passes around, which is about a volt. <a href="lesson-6-levels-decibels.html#levels">Lesson 6</a></dd></div><div class="w"><dt>Load</dt><dd>Whatever a signal is plugged into. A high-resistance input is a light load, because it hardly draws any current. A low-resistance input is a heavy load, and it drags the signal down. <a href="lesson-5-sharing-voltage.html#loading">Lesson 5</a></dd></div><div class="w"><dt>Low-pass filter</dt><dd>A filter that lets the lows through and holds back the highs. <a href="lesson-7-filters.html#filter">Lesson 7</a></dd></div></dl></div><div class="wg" id="w-m"><h3>M</h3><dl><div class="w"><dt>Makeup</dt><dd>The volume knob at the end of a compressor that brings the level back up. <a href="lesson-13-compressors.html#makeup">Lesson 13</a></dd></div><div class="w"><dt>Mic level</dt><dd>The size of signal that comes out of a microphone, which is a few thousandths of a volt. It needs a preamp. <a href="lesson-6-levels-decibels.html#levels">Lesson 6</a></dd></div></dl></div><div class="wg" id="w-n"><h3>N</h3><dl><div class="w"><dt>Negative feedback</dt><dd>Sending a little of an amplifier's output back to the input, upside down, so the amplifier corrects itself. It isn't the squeal you get from a mic near a speaker. <a href="lesson-11-amplifying.html#feedback">Lesson 11</a></dd></div></dl></div><div class="wg" id="w-o"><h3>O</h3><dl><div class="w"><dt>Ohm (Ω)</dt><dd>The unit of resistance and impedance. <a href="lesson-2-voltage-current-resistance.html#current">Lesson 2</a></dd></div><div class="w"><dt>Ohm's law</dt><dd>Current is voltage divided by resistance. Push harder and more flows. Squeeze tighter and less flows. <a href="lesson-2-voltage-current-resistance.html#current">Lesson 2</a></dd></div><div class="w"><dt>Op-amp</dt><dd>A ready-made amplifier with far more gain than you need, built to be used with feedback. <a href="lesson-11-amplifying.html#feedback">Lesson 11</a></dd></div></dl></div><div class="wg" id="w-p"><h3>P</h3><dl><div class="w"><dt>Phantom power</dt><dd>48 volts that a preamp sends up both signal wires to power a condenser mic. It’s the same on both wires, so you don't hear it. <a href="lesson-10-transformers.html#balanced">Lesson 10</a></dd></div><div class="w"><dt>Plate</dt><dd>The metal piece inside a tube that the electrons fly across to. <a href="lesson-11-amplifying.html#valve">Lesson 11</a></dd></div><div class="w"><dt>Post-fader</dt><dd>A meter that comes after the fader, so it drops when you pull the fader down. <a href="lesson-14-into-the-computer.html#twojobs">Lesson 14</a></dd></div><div class="w"><dt>Potentiometer</dt><dd>A strip that resists current, with a contact that slides along it. It’s what is inside a volume knob. Pot for short. <a href="lesson-5-sharing-voltage.html#volume">Lesson 5</a></dd></div><div class="w"><dt>Power</dt><dd>Energy per second, measured in watts (W). It’s voltage times current. <a href="lesson-3-power-loops-ground.html#power">Lesson 3</a></dd></div><div class="w"><dt>Preamp</dt><dd>The box that makes a microphone's tiny signal big enough to use, often a few hundred times bigger. <a href="lesson-6-levels-decibels.html#levels">Lesson 6</a></dd></div><div class="w"><dt>Pre-fader</dt><dd>A meter that comes before the fader, so it shows the level that was recorded. <a href="lesson-14-into-the-computer.html#twojobs">Lesson 14</a></dd></div><div class="w"><dt>Push-pull</dt><dd>Two tubes or transistors, with one working on an upside-down copy of the signal, then combined. Both halves of the wave get treated the same. <a href="lesson-11-amplifying.html#pushpull">Lesson 11</a></dd></div></dl></div><div class="wg" id="w-q"><h3>Q</h3><dl><div class="w"><dt>Q</dt><dd>How narrow an EQ's bump is. A high Q is narrow and a low Q is wide. Bandwidth is the same thing measured the other way round. <a href="lesson-8-resonance.html#knobs">Lesson 8</a></dd></div></dl></div><div class="wg" id="w-r"><h3>R</h3><dl><div class="w"><dt>Ratio</dt><dd>How much a compressor turns down the part that goes over the threshold. At 4 to 1, a peak that goes 8 dB over comes out 2 dB over. <a href="lesson-13-compressors.html#how-hard">Lesson 13</a></dd></div><div class="w"><dt>Release</dt><dd>How long a compressor takes to let go once the signal drops back under the threshold. <a href="lesson-13-compressors.html#release">Lesson 13</a></dd></div><div class="w"><dt>Resistance</dt><dd>The squeeze. It’s how much something holds back the current, and it’s measured in ohms (Ω). <a href="lesson-2-voltage-current-resistance.html#current">Lesson 2</a></dd></div><div class="w"><dt>Resistor</dt><dd>A part made to hold current back. It limits how much current another part gets, and it turns a voltage down. <a href="lesson-2-voltage-current-resistance.html#resistance">Lesson 2</a></dd></div><div class="w"><dt>Resonance</dt><dd>A capacitor and an inductor together have their own rhythm, like a swing. A signal at that frequency builds up and other frequencies don't. <a href="lesson-8-resonance.html#swing">Lesson 8</a></dd></div></dl></div><div class="wg" id="w-s"><h3>S</h3><dl><div class="w"><dt>Sample rate</dt><dd>How often a converter measures the signal. 48 kHz means 48,000 times a second. <a href="lesson-14-into-the-computer.html#converter">Lesson 14</a></dd></div><div class="w"><dt>Saturation</dt><dd>Gentle bending of a wave as a circuit gets near its limit. It adds harmonics. <a href="lesson-12-saturation.html#shapes">Lesson 12</a></dd></div><div class="w"><dt>Signal</dt><dd>The electrical copy of a sound, moving in the same pattern as the air. <a href="lesson-1-follow-a-sound.html#cable">Lesson 1</a></dd></div><div class="w"><dt>Single-ended</dt><dd>One tube or transistor doing all the work, so the top and bottom halves of the wave get treated slightly differently. <a href="lesson-11-amplifying.html#pushpull">Lesson 11</a></dd></div></dl></div><div class="wg" id="w-t"><h3>T</h3><dl><div class="w"><dt>Threshold</dt><dd>The level you set on a compressor. When the signal goes over it, the compressor turns it down. <a href="lesson-13-compressors.html#threshold">Lesson 13</a></dd></div><div class="w"><dt>Transformer</dt><dd>Two coils of wire wrapped round a lump of iron. It has no moving parts and needs no power. It can make a voltage bigger, change impedance, and keep two pieces of gear apart. <a href="lesson-10-transformers.html#coils">Lesson 10</a></dd></div><div class="w"><dt>Transistor</dt><dd>A small part that does the same job as a tube. A small signal controls a much bigger current. <a href="lesson-11-amplifying.html#valve">Lesson 11</a></dd></div><div class="w"><dt>Tube</dt><dd>A glass part where a small signal controls a flow of electrons. It works like a valve, which is why it’s also called a valve. <a href="lesson-11-amplifying.html#valve">Lesson 11</a></dd></div></dl></div><div class="wg" id="w-u"><h3>U</h3><dl><div class="w"><dt>Unbalanced</dt><dd>A connection with only one signal wire, like a guitar cable. It’s best kept short. <a href="lesson-10-transformers.html#balanced">Lesson 10</a></dd></div></dl></div><div class="wg" id="w-v"><h3>V</h3><dl><div class="w"><dt>Volt (V)</dt><dd>The unit of voltage. <a href="lesson-2-voltage-current-resistance.html#voltage">Lesson 2</a></dd></div><div class="w"><dt>Voltage</dt><dd>The push. It’s how much energy each bit of charge has to give going from one place to another, and it’s measured in volts (V). <a href="lesson-2-voltage-current-resistance.html#voltage">Lesson 2</a></dd></div><div class="w"><dt>Voltage divider</dt><dd>Two resistors one after the other, sharing a voltage between them. Connect to the point where they join and you get part of it. <a href="lesson-5-sharing-voltage.html#divider">Lesson 5</a></dd></div><div class="w"><dt>Voltage drop</dt><dd>The voltage lost across one part of a loop. Add up the drops round the loop and you get the voltage of the battery. <a href="lesson-3-power-loops-ground.html#loop">Lesson 3</a></dd></div></dl></div><div class="wg" id="w-w"><h3>W</h3><dl><div class="w"><dt>Watt (W)</dt><dd>The unit of power. <a href="lesson-3-power-loops-ground.html#power">Lesson 3</a></dd></div></dl></div></div></section><nav class="band next deep"><div class="in"><p class="no">Back to it</p><a class="dis" href="lessons.html">All the lessons</a><p class="more"><a href="lesson-1-follow-a-sound.html">Start at lesson 1</a><a href="rack.html">What's in the rack</a></p></div></nav></main><footer class="ft"><div class="in"><span>Tim Bern, Auckland</span><a href="mailto:Tim@familiarstrangers.org">Tim@familiarstrangers.org</a><a href="sms:+64221634469">Text 022 163 4469</a></div></footer></div></div>
+<script>// ---- cheat sheet: small calculators. Move one slider and the others follow.
+(function(){
+var M='\u2212',PI2=2*Math.PI;
+var r3=function(x){return x===0?0:Number(x.toPrecision(3));};
+var sig=function(x){return r3(x).toLocaleString('en-NZ',{maximumSignificantDigits:3});};
+var unit=function(steps){return function(x){x=r3(x);for(var i=0;i<steps.length;i++)if(Math.abs(x)<steps[i][0]||i===steps.length-1)return sig(x/steps[i][1])+' '+steps[i][2];};};
+var U={
+ ohm:unit([[1000,1,'\u03A9'],[1e6,1e3,'k\u03A9'],[0,1e6,'M\u03A9']]),
+ volt:unit([[1e-3,1e-6,'\u00B5V'],[1,1e-3,'mV'],[0,1,'V']]),
+ amp:unit([[1e-3,1e-6,'\u00B5A'],[1,1e-3,'mA'],[0,1,'A']]),
+ watt:unit([[1e-3,1e-6,'\u00B5W'],[1,1e-3,'mW'],[0,1,'W']]),
+ farad:unit([[1e-9,1e-12,'pF'],[1e-6,1e-9,'nF'],[0,1e-6,'\u00B5F']]),
+ henry:unit([[1,1e-3,'mH'],[0,1,'H']]),
+ hz:unit([[1000,1,'Hz'],[0,1e3,'kHz']]),
+ db:function(x){x=Math.round(x*10)/10;return (x>0?'+':x<0?M:'')+sig(Math.abs(x))+' dB';},
+ dbo:function(x){return sig(Math.round(x*10)/10)+' dB';},
+ dbu:function(x){x=Math.round(x);return (x>0?'+':x<0?M:'')+Math.abs(x)+' dBu';},
+ dbfs:function(x){x=Math.round(x);return (x<0?M:'')+Math.abs(x)+' dBFS';},
+ times:function(x){return sig(x)+' times';},
+ n:function(x){return sig(x);},
+ ratio:function(x){return sig(x)+' to 1';},
+ pct:function(x){return sig(x)+'%';}
+};
+var cl=function(x,a,b){return Math.max(a,Math.min(b,x));};
+// a slider: lin (min, max, step), log (min, max, rounded to two figures) or a list of values
+var lin=function(min,max,step,f,v){return {t:'lin',min:min,max:max,step:step,f:f,v:v};},
+ log=function(min,max,f,v){return {t:'log',min:min,max:max,f:f,v:v};},
+ list=function(vals,f,v){return {t:'list',vals:vals,min:vals[0],max:vals[vals.length-1],f:f,v:v};};
+var RAT=[1,1.5,2,3,4,6,8,10,12,20],SR=[8000,22050,44100,48000,88200,96000,192000];
+var b=function(s){return '<b>'+s+'</b>';};
+var C={
+ ohm:{vars:{v:lin(1,24,.5,U.volt,9),r:log(10,10000,U.ohm,1000),i:log(1e-4,2.4,U.amp)},
+  solve:function(s,k){if(k==='i')s.v=cl(s.i*s.r,1,24);s.i=s.v/s.r;},
+  say:function(s){return b(U.volt(s.v))+' across '+b(U.ohm(s.r))+' pushes '+b(U.amp(s.i))+' through it.';}},
+ power:{vars:{v:lin(1,240,1,U.volt,230),i:log(.01,15,U.amp,9.6),p:log(.01,3600,U.watt)},
+  solve:function(s,k){if(k==='p')s.i=cl(s.p/s.v,.01,15);s.p=s.v*s.i;},
+  say:function(s){return b(U.volt(s.v))+' times '+b(U.amp(s.i))+' is '+b(U.watt(s.p))+'.';}},
+ heat:{vars:{i:log(.1,15,U.amp,9.6),r:log(.01,100,U.ohm,24),p:log(1e-4,22500,U.watt)},
+  solve:function(s,k){if(k==='p')s.r=cl(s.p/(s.i*s.i),.01,100);s.p=s.i*s.i*s.r;},
+  say:function(s){return b(U.amp(s.i))+' through '+b(U.ohm(s.r))+' makes '+b(U.watt(s.p))+' of heat.';}},
+ div:{vars:{vin:lin(1,48,1,U.volt,9),top:log(100,1e6,U.ohm,1000),bot:log(100,1e6,U.ohm,2000),out:lin(0,48,.1,U.volt)},
+  solve:function(s,k){if(k==='out'){var o=cl(s.out,s.vin*100/(s.top+100),s.vin*1e6/(s.top+1e6));s.bot=cl(s.top*o/(s.vin-o),100,1e6);}s.out=s.vin*s.bot/(s.top+s.bot);},
+  say:function(s){return 'The bottom resistor gets '+b(U.pct(100*s.bot/(s.top+s.bot)))+' of the input, so '+b(U.volt(s.vin))+' comes out as '+b(U.volt(s.out))+'.';}},
+ cut:{vars:{r:log(100,1e6,U.ohm,10000),c:log(1e-10,1e-5,U.farad,1e-8),f:log(20,20000,U.hz)},
+  solve:function(s,k){if(k==='f')s.c=cl(1/(PI2*s.r*s.f),1e-10,1e-5);s.f=1/(PI2*s.r*s.c);},
+  say:function(s){return b(U.ohm(s.r))+' with '+b(U.farad(s.c))+' puts the cutoff at about '+b(U.hz(s.f))+'.';}},
+ res:{vars:{l:log(1e-3,10,U.henry,.027),c:log(1e-9,1e-5,U.farad,1e-8),f:log(20,20000,U.hz)},
+  solve:function(s,k){if(k==='f')s.c=cl(1/(Math.pow(PI2*s.f,2)*s.l),1e-9,1e-5);s.f=1/(PI2*Math.sqrt(s.l*s.c));},
+  say:function(s){return 'A '+b(U.henry(s.l))+' coil with '+b(U.farad(s.c))+' builds up at about '+b(U.hz(s.f))+'.';}},
+ trf:{vars:{n:log(.5,10,U.n,2),v:log(5e-4,.05,U.volt,.005),vo:log(2.5e-4,.5,U.volt),z:log(600,1e5,U.ohm,4800),zs:log(6,4e5,U.ohm)},
+  solve:function(s,k){if(k==='vo')s.n=cl(s.vo/s.v,.5,10);if(k==='zs')s.z=cl(s.zs*s.n*s.n,600,1e5);s.vo=s.v*s.n;s.zs=s.z/(s.n*s.n);},
+  say:function(s){var n=r3(s.n);return b(U.volt(s.v))+' goes in and '+b(U.volt(s.vo))+' comes out, with the current '+(n===1?'the same':n>1?b(sig(n)+' times')+' smaller':b(sig(1/n)+' times')+' bigger')+'. A '+b(U.ohm(s.z))+' load looks like '+b(U.ohm(s.zs))+' to the mic.';}},
+ db:{vars:{x:log(.001,1000,U.times,2),db:lin(-60,60,.5,U.db)},
+  solve:function(s,k){if(k==='db')s.x=Math.pow(10,s.db/20);else s.db=20*Math.log(s.x)/Math.LN10;},
+  say:function(s){var d=Math.round(s.db*10)/10;return b(U.times(s.x))+' the voltage is '+b(U.db(s.db))+'.'+(d>0?' It got bigger.':d<0?' It got smaller.':' Nothing changed.');}},
+ rat:{vars:{over:lin(0,30,1,U.dbo,8),ratio:list(RAT,U.ratio,4),out:lin(0,30,.1,U.dbo)},
+  solve:function(s,k){if(k==='out')s.over=cl(Math.round(s.out*s.ratio),0,30);s.out=s.over/s.ratio;},
+  say:function(s){return 'A peak that goes '+b(U.dbo(s.over))+' over at '+b(U.ratio(s.ratio))+' comes out '+b(U.dbo(s.out))+' over. The compressor turned it down by '+b(U.dbo(s.over-s.out))+'.';}},
+ dbu:{vars:{dbu:lin(-60,24,1,U.dbu,4),dbfs:lin(-84,0,1,U.dbfs)},
+  solve:function(s,k){if(k==='dbfs')s.dbu=s.dbfs+24;else s.dbfs=s.dbu-24;},
+  say:function(s){return b(U.dbu(s.dbu))+' is about '+b(U.volt(.775*Math.pow(10,s.dbu/20)))+' in the cable and '+b(U.dbfs(s.dbfs))+' in the computer.'+(s.dbfs>=0?' That is the limit.':'');}},
+ smp:{vars:{sr:list(SR,U.hz,48000)},solve:function(){},
+  say:function(s){return 'At '+b(U.hz(s.sr))+' it measures '+b(s.sr.toLocaleString('en-NZ'))+' times a second, so it can capture notes up to nearly '+b((s.sr/2).toLocaleString('en-NZ')+' Hz')+'.';}}
+};
+var steps=function(d){return d.t==='lin'?Math.round((d.max-d.min)/d.step):d.t==='log'?200:d.vals.length-1;};
+var toV=function(d,p){if(d.t==='lin')return d.min+p*d.step;if(d.t==='list')return d.vals[p];var x=d.min*Math.pow(d.max/d.min,p/200);return cl(Number(x.toPrecision(2)),d.min,d.max);};
+var toP=function(d,x){var n=steps(d),p;if(d.t==='lin')p=(x-d.min)/d.step;else if(d.t==='list'){p=0;d.vals.forEach(function(v,i){if(Math.abs(v-x)<Math.abs(d.vals[p]-x))p=i;});}else p=200*Math.log(x/d.min)/Math.log(d.max/d.min);return cl(Math.round(p),0,n);};
+var API={};
+document.querySelectorAll('[data-calc]').forEach(function(box){
+ var id=box.getAttribute('data-calc'),c=C[id];if(!c)return;var s={},el={},k;
+ for(k in c.vars)if(c.vars[k].v!==undefined)s[k]=c.vars[k].v;
+ box.querySelectorAll('input[type=range]').forEach(function(inp){var key=inp.getAttribute('data-k'),d=c.vars[key];inp.max=steps(d);el[key]={i:inp,o:inp.parentNode.querySelector('output')};
+  inp.addEventListener('input',function(){s[key]=toV(d,+inp.value);c.solve(s,key);show(key);});});
+ var show=function(moved){for(var key in el){var d=c.vars[key],t=d.f(s[key]);if(key!==moved)el[key].i.value=toP(d,s[key]);el[key].o.textContent=t;el[key].i.setAttribute('aria-valuetext',t);}
+  box.querySelector('.c-say').innerHTML=c.say(s);};
+ c.solve(s,null);show(null);
+ API[id]={get:function(){var o={};for(var key in s)o[key]=s[key];return o;},set:function(key,v){s[key]=v;c.solve(s,key);show(null);},text:function(){var o={};for(var key in el)o[key]=el[key].o.textContent;o.say=box.querySelector('.c-say').textContent;return o;}};
+});
+window.CS=API;
+})();
+</script>
+<script>(function(){var s=document.querySelector('.sd'),c=s&&s.querySelector('.on'),d=document.querySelector('.mb details');
+if(c&&c.offsetTop+260>s.clientHeight)s.scrollTop=c.offsetTop-90;
+if(d){d.addEventListener('click',function(e){if(e.target.closest('nav a'))d.open=false;});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus();}});}
+var m=[].slice.call(document.querySelectorAll('main section[id]')),w=0;function f(){w=0;var n='';m.forEach(function(x){if(x.getBoundingClientRect().top<innerHeight*.4)n=x.id;});document.querySelectorAll('.here a').forEach(function(a){a.classList.toggle('now',!!n&&a.getAttribute('href')==='#'+n);});}
+if(m.length){addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f);},{passive:true});f();}})();
+</script>
+</body>
+</html>
